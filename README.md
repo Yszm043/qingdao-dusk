@@ -82,3 +82,7 @@ MIT © 2026 Yszm043
 操作补充：`C` 收藏册 · 长按 `E` 钓鱼抛竿 · 长按 `F` 拍照 · 对话中 `1/2/3` 选选项。
 
 *EN: 2.1 adds a 4-step tutorial, single-source objective navigation, validated v2 saves with corruption recovery, six city-memory cards, a collection album (C), floating contextual prompts with highlight rings, NPC dialog choices, hold-E fishing / hold-F photo, view culling and tab-hidden pause.*
+
+[![make.fun](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+![rank](https://make.fun/badge/best-open-world-game-20261224-0000/Yszm043/qingdao-dusk/rank.svg)
+![reward](https://make.fun/badge/best-open-world-game-20261224-0000/Yszm043/qingdao-dusk/reward.svg)
