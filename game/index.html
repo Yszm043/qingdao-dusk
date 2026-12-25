@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>青岛暮色 · Qingdao Dusk — 开放世界小游戏</title>
+<title>青岛暮色 · Qingdao Dusk v4.0 冠军版 — 18地点 · 8章主线 · 委托 · 图鉴 · 装备升级 · 配乐 · 暮色冲刺</title>
 <style>
   /* ===== Design tokens (ui-ux-pro-max / hallmark / oil-ui) ===== */
   :root{--amber:#D97706;--amber2:#F59E0B;--amber-soft:#FDE68A;--teal:#2DD4BF;--indigo:#6366F1;--bg:#0B1220;--card:#141E33;--ink:#0F172A;--muted:#9FB0C3;--text:#F4EFE6;--line:rgba(244,239,230,.14);--radius:14px;--font:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Songti SC","STSong","SimSun",serif}
@@ -142,7 +142,10 @@
   #levelBadge{font-weight:800;color:#0F172A;background:linear-gradient(145deg,#FDE68A,#F59E0B);border-radius:8px;padding:1px 8px;box-shadow:0 0 12px rgba(245,158,11,.55)}
   #coinCount{color:#FDE68A}
   #hearts{color:#FB7185;letter-spacing:2px;font-size:15px;text-shadow:0 0 8px rgba(251,113,133,.6)}
-  #questTracker{position:fixed;left:16px;top:316px;width:292px;padding:13px 16px;z-index:5}
+  #questTracker{position:fixed;left:16px;top:354px;width:292px;padding:13px 16px;z-index:5}
+  #questTracker .chapter{color:#5EEAD4;font-weight:800}
+  #tideState{color:#7DD3FC}#bikeState{color:#FDE68A}
+  #hud .round2Row{font-size:13px;white-space:nowrap}#hud .round2Row .label{width:40px}#hud .round2Row .label2{margin-left:6px}
   #questTracker .qt{color:var(--amber2);font-weight:800;font-size:15px;display:flex;justify-content:space-between}
   #questTracker .qo{color:#F1F5F9;font-size:13.5px;line-height:1.6;margin:5px 0 2px}
   #questTracker .qo b{color:var(--amber-soft)}
@@ -210,12 +213,56 @@
   #dlgChoices.show{display:flex}
   .dlgChoice{padding:8px 15px;font-size:14px;border-radius:999px;background:#1B2742;color:#FDE68A;border:1px solid rgba(245,158,11,.55);box-shadow:none}
   .dlgChoice:hover{background:rgba(245,158,11,.28);color:#fff}
+  /* ===== Practice upgrade: cover vista / objective banner / clean view ===== */
+  #hud,#questTracker,#actionBar,#compassWrap,#objective,#minimapWrap,#muteBtn,#achBtn,#tapBtn{transition:opacity .45s ease}
+  body.cover #hud,body.cover #questTracker,body.cover #actionBar,body.cover #compassWrap,body.cover #objective,body.cover #minimapWrap,body.cover #muteBtn,body.cover #achBtn,body.cover #tapBtn,
+  body.clean #hud,body.clean #questTracker,body.clean #actionBar,body.clean #compassWrap,body.clean #objective,body.clean #minimapWrap,body.clean #muteBtn,body.clean #achBtn,body.clean #tapBtn,body.clean #hintBar{opacity:0!important;pointer-events:none!important}
+  body.cover::before,body.cover::after{content:"";position:fixed;left:0;right:0;height:5.5vh;z-index:9;pointer-events:none}
+  body.cover::before{top:0;background:linear-gradient(180deg,rgba(4,7,16,.92),transparent)}
+  body.cover::after{bottom:0;background:linear-gradient(0deg,rgba(4,7,16,.92),transparent)}
+  #startScreen{justify-content:flex-start;align-items:center;padding:4vh 5vw;background:linear-gradient(90deg,rgba(8,12,24,.78) 0%,rgba(8,12,24,.42) 46%,rgba(8,12,24,.04) 78%),linear-gradient(0deg,rgba(8,12,24,.72),transparent 42%),radial-gradient(ellipse 55% 42% at 76% 62%,rgba(245,158,11,.20),transparent 65%)}
+  #startScreen .card{width:min(570px,94vw);padding:34px 40px 30px;text-align:left;background:rgba(13,20,38,.72);backdrop-filter:blur(14px);border-color:rgba(253,230,138,.34);box-shadow:0 34px 90px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.14)}
+  .coverEyebrow{font-size:12.5px;font-weight:800;letter-spacing:5px;color:var(--amber-soft);margin-bottom:10px}
+  .coverEyebrow::before{content:"";display:inline-block;width:34px;height:2px;background:var(--amber2);vertical-align:middle;margin-right:12px;border-radius:2px}
+  #startScreen .card h1{font-size:76px;line-height:1.08;letter-spacing:15px;margin-bottom:8px;background:linear-gradient(96deg,#FFF7D6 8%,#FDE68A 42%,#F59E0B 78%,#FB923C);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 22px rgba(245,158,11,.35))}
+  #startScreen .card h2{letter-spacing:4px;text-transform:uppercase;color:#E7DCC4}
+  #startScreen .rule{margin:14px 0 16px;width:76px}
+  #startScreen .chips{justify-content:flex-start}
+  #startScreen .chip{background:rgba(15,23,42,.42)}
+  #startBtn{font-size:19px;padding:16px 52px;border-radius:999px}
+  .coverCaption{position:absolute;right:5vw;bottom:7.5vh;text-align:right;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.75)}
+  .coverCaption .cc1{font-family:var(--serif);font-size:25px;letter-spacing:6px;color:#FFF3D6}
+  .coverCaption .cc2{margin-top:6px;font-size:12.5px;letter-spacing:3px;color:rgba(244,239,230,.82)}
+  #objective{top:64px;padding:11px 26px 10px;border-radius:999px;font-size:16px;background:rgba(13,20,38,.86);backdrop-filter:blur(10px);border:1px solid rgba(245,158,11,.55);box-shadow:0 16px 44px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.14);white-space:nowrap}
+  #objective .objK{color:var(--amber2);font-weight:800;letter-spacing:2px;margin-right:9px}
+  #objective .objDist{color:#5EEAD4;font-weight:800;font-variant-numeric:tabular-nums}
+  #objective .objProg{color:var(--muted);font-size:13px;margin-left:11px;padding-left:11px;border-left:1px solid var(--line)}
+  #toast{top:140px}
+  @media (max-width:1280px){#objective .objProg{display:none}}
+  @media (max-height:820px){#startScreen .card{padding:22px 34px 18px}#startScreen .card h1{font-size:52px;letter-spacing:10px}#startScreen .keys{margin:12px 0 14px;gap:6px 18px}#startScreen .chips{margin:10px 0 2px}}
+  @media (max-width:1100px){.coverCaption{display:none}#startScreen .card h1{font-size:58px;letter-spacing:10px}}
+  @media (max-width:900px){#startScreen{justify-content:center;padding:2vh 3vw}#startScreen .card{padding:24px 24px 20px}#startScreen .card h1{font-size:44px;letter-spacing:7px}#objective{font-size:13.5px;top:58px;padding:9px 16px;max-width:96vw;white-space:normal}#objective .objProg{display:none}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   }
+
+#sysTicker{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:30;padding:6px 14px;font-size:13px;color:#FDE68A;white-space:nowrap}
+#journalPanel,#craftPanel{position:fixed;inset:0;margin:auto;width:min(860px,94vw);height:min(640px,90vh);z-index:60;padding:20px 24px;overflow:auto;display:none}
+#journalPanel.show,#craftPanel.show{display:block}
+.sysGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sysCard{background:rgba(255,255,255,.06);border:1px solid rgba(253,230,138,.25);border-radius:12px;padding:12px 14px}
+.sysCard h4{margin:0 0 8px;color:#FDE68A}
+.sysCard div{font-size:13px;line-height:1.7}
+.craftBtn{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border-radius:10px;background:rgba(245,158,11,.16);color:#FFF7ED;border:1px solid rgba(245,158,11,.4);cursor:pointer}
+.craftBtn:disabled{opacity:.4;cursor:default}
+#kiteUI{position:fixed;left:50%;transform:translateX(-50%);bottom:140px;z-index:55;width:min(520px,90vw);padding:14px 18px;display:none;text-align:center}
+#kiteUI.show{display:block}
+#kiteTrack{height:18px;background:rgba(255,255,255,.15);border-radius:9px;position:relative;margin:10px 0}
+#kiteZone{position:absolute;left:42%;width:16%;top:0;bottom:0;background:#34D399;border-radius:9px}
+#kiteMark{position:absolute;top:-3px;width:6px;height:24px;background:#FDE68A;border-radius:3px}
 </style>
 </head>
-<body>
+<body class="cover">
 <canvas id="game"></canvas>
 
 <div id="hud" class="panel">
@@ -223,15 +270,18 @@
   <div class="row"><span class="label">精力</span><div class="bar"><i id="energyFill" style="width:100%"></i></div></div>
   <div class="row"><span class="label">贝壳</span><span id="shellCount" class="num">0 / 12</span><span class="label2">地标</span><span id="markCount" class="num">0 / 6</span><span class="label2">金海星</span><span id="starCount" class="num">0 / 6</span></div>
   <div class="row"><span class="label">相册</span><span id="photoCount" class="num">0 / 5</span><span class="label2">渔获</span><span id="fishCount" class="num">0</span><span class="label2">时间</span><span id="timer" class="num">00:00</span></div>
+  <div class="row round2Row"><span class="label">地点</span><span id="placeCount" class="num">0 / 18</span><span class="label2">潮汐</span><span id="tideState" class="num">涨潮</span><span class="label2">载具</span><span id="bikeState" class="num">步行 · B骑车</span></div>
+  <div class="row"><span class="label">天气</span><span id="weatherState" class="num">晴·海风</span><span class="label2">时段</span><span id="dayPhase" class="num">黄昏</span><span class="label2">好感</span><span id="favorTotal" class="num">0/60</span></div>
+  <div class="row"><span class="label">背包</span><span id="invState" class="num">鱼0·壳0·食0</span><span class="label2">摄影分</span><span id="photoScore" class="num">0</span><span class="label2">套装</span><span id="setState" class="num">0/4</span></div>
   <div class="row"><span class="label">得分</span><span id="score" class="num">0</span><span id="combo"></span></div>
   <div class="row"><span id="levelBadge">Lv.1</span><div class="bar"><i id="xpFill" style="width:0%"></i></div><span id="xpText" class="num">0/100</span></div>
   <div class="row"><span class="label">海币</span><span id="coinCount" class="num">0</span><span class="label2">生命</span><span id="hearts">♥♥♥♥♥</span></div>
 </div>
 
 <div id="questTracker" class="panel">
-  <div class="qt"><span>主线 · 点亮青岛六座地标灯火</span><span id="beaconCount">0/6</span></div>
+  <div class="qt"><span>海岸主线 · 8章</span><span id="beaconCount">灯火 0/6</span></div>
   <div class="beacons" id="beaconDots"></div>
-  <div class="qo" id="questObjective">前往任意地标，按 <b>E</b> 点亮它的灯火；集齐 12 枚贝壳完成今夜。</div>
+  <div class="qo" id="questObjective">第1章 · 初到栈桥 0/1<br>前往任意地标，按 <b>E</b> 点亮它的灯火。</div>
   <div id="questLine"></div>
 </div>
 
@@ -242,11 +292,15 @@
   <button class="actBtn" id="actShop"><span class="ic">店</span>商店 <span class="kk">摊位 E</span></button>
   <button class="actBtn" id="actAch"><span class="ic">成</span>成就 <span class="kk">Tab</span></button>
   <button class="actBtn" id="actAlbum"><span class="ic">册</span>收藏册 <span class="kk">C</span></button>
+  <button class="actBtn" id="actJournal"><span class="ic">志</span>任务日志 <span class="kk">L</span></button>
+  <button class="actBtn" id="actCraft"><span class="ic">作</span>制作市集 <span class="kk">K</span></button>
+  <button class="actBtn" id="actKite"><span class="ic">筝</span>放风筝 <span class="kk">G</span></button>
+  <button class="actBtn" id="actBike"><span class="ic">车</span>自行车 <span class="kk">B</span></button>
 </div>
 
 <div id="worldMap"><div class="mapCard panel">
   <h3>青岛湾 · 世界地图</h3>
-  <div class="mapSub">点击地标设定路线路标（金色箭头指引）· 按 M / Esc 关闭</div>
+  <div class="mapSub">18地点：6座地标灯火 + 12个微地点打卡 · 点击地标设定路线路标 · 按 M / Esc 关闭</div>
   <canvas id="mapCanvas" width="1080" height="706"></canvas>
   <button id="mapClose">关闭地图</button>
 </div></div>
@@ -259,7 +313,7 @@
 </div>
 
 <div id="compassWrap" class="panel"><canvas id="compass" width="360" height="30"></canvas></div>
-<div id="objective" class="panel">主线：<b>点亮青岛六座地标灯火</b> · 收集 <b>12 枚贝壳</b></div>
+<div id="objective" class="panel">海岸主线 <b>8章</b> · <b>18地点</b> · 天气潮汐 · 市场好感 · 制作烹饪 · 22成就</div>
 
 <div id="minimapWrap" class="panel"><canvas id="minimap" width="190" height="128"></canvas><div class="cap">青岛湾 · 按 M 世界地图</div>
 <div class="skillBox">
@@ -310,22 +364,34 @@
 <button id="achBtn" class="btnGhost" title="成就（Tab）">成就</button>
 <button id="muteBtn" class="btnGhost" title="静音开关">声音：开</button>
 
+
+<div id="sysTicker" class="panel">系统：天气·潮汐·市场·好感·制作·套装 运行中</div>
+<div id="journalPanel" class="panel"><h3>任务日志 · 青岛暮色</h3><div id="journalBody"></div><p style="text-align:center"><button class="btnGhost" onclick="toggleJournal(false)">关闭（L）</button></p></div>
+<div id="craftPanel" class="panel"><h3>制作 · 烹饪 · 海鲜市集</h3><div id="craftBody"></div><p style="text-align:center"><button class="btnGhost" onclick="toggleCraft(false)">关闭（K）</button></p></div>
+<div id="kiteUI" class="panel"><b>放风筝小游戏</b><div id="kiteTrack"><div id="kiteZone"></div><div id="kiteMark"></div></div><div>标记进绿区时再按 <b>G</b> 收线 · Esc 放弃</div></div>
 <div id="startScreen" class="overlay">
   <div class="card panel">
+    <div class="coverEyebrow">黄昏入海 · 夜幕点灯</div>
     <h1>青岛暮色</h1>
     <h2>Qingdao dusk · 开放世界漫游</h2><div class="rule"></div>
-    <p>黄昏的海风吹过栈桥，六座地标的灯火还未点亮。你是一位刚到青岛的旅人——主线任务：<b>点亮青岛六座地标灯火</b>（栈桥、五四广场、八大关、第一海水浴场、小青岛灯塔、啤酒街），并收集 12 枚贝壳；顺路钓鱼赚钱、拍照打卡、逛商店、帮街坊跑腿、赶走沙滩小螃蟹，升级成为青岛通。</p>
-    <div class="chips"><span class="chip">主线 · 点亮六座灯火</span><span class="chip">世界地图</span><span class="chip">等级 · 海币 · 商店</span><span class="chip">赶螃蟹</span><span class="chip">6 处地标</span><span class="chip">12 枚贝壳</span><span class="chip">6 颗金海星</span><span class="chip">钓鱼 · 拍照</span><span class="chip">3 个街坊任务</span><span class="chip">黄昏到夜幕</span><span class="chip">随机事件</span><span class="chip">渔船接驳</span><span class="chip">存档恢复</span><span class="chip">离线可玩</span></div>
+    <p>黄昏的海风吹过栈桥，六座地标的灯火还未点亮。沿 <b>8章海岸主线</b>漫游青岛：点亮 6 座地标、打卡 12 个微地点、收集 12 枚贝壳；骑自行车赶路，看潮汐涨退，顺路钓鱼、拍照、逛商店、帮街坊跑腿，升级成为青岛通。</p>
+    <div class="chips"><span class="chip">18地点 · 6地标+12微地点</span><span class="chip">8章海岸主线</span><span class="chip">12贝壳</span><span class="chip">6金海星</span><span class="chip">自行车载具</span><span class="chip">潮汐系统</span><span class="chip">钓鱼 · 拍照</span><span class="chip">3个街坊任务</span><span class="chip">世界地图</span><span class="chip">等级 · 海币 · 商店</span><span class="chip">赶螃蟹</span><span class="chip">黄昏到夜幕</span><span class="chip">随机事件</span><span class="chip">渔船接驳</span><span class="chip">存档恢复</span><span class="chip">4种天气×潮汐</span><span class="chip">6位街坊好感</span><span class="chip">5种市集行情</span><span class="chip">8道制作烹饪</span><span class="chip">摄影评分S/A/B</span><span class="chip">3个小游戏</span><span class="chip">4套收藏套装</span><span class="chip">22个成就</span><span class="chip">自行车·渔船·观光巴士</span><span class="chip">任务日志L·制作K</span><span class="chip">离线可玩</span></div>
     <div class="keys">
       <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 / 点击 移动</span><span><kbd>Shift</kbd> 疾跑（耗体力）</span>
       <span><kbd>E</kbd> 互动 / 钓鱼提竿</span><span><kbd>F</kbd> 在拍照点拍照</span>
       <span><kbd>Tab</kbd> 成就 · <kbd>C</kbd> 收藏册</span><span><kbd>M</kbd> 世界地图 · <kbd>Esc</kbd> 暂停</span>
-      <span><kbd>空格</kbd> 赶走沙滩螃蟹</span><span>摊位按 <kbd>E</kbd> 逛商店</span>
+      <span><kbd>B</kbd> 上 / 下自行车（速度×1.9）</span><span>退潮/低潮：贝壳更醒目，钓鱼海币·经验+50%</span>
+      <span><kbd>空格</kbd> 赶走沙滩螃蟹</span><span>摊位按 <kbd>E</kbd> 逛商店 · 走近微地点自动打卡</span>
+      <span><kbd>P</kbd> 净屏截图（隐藏界面）</span><span>跟随光柱与金色箭头找目标</span>
     </div>
+    <div class="v3note">v3.0 完全版 · 新增 <b>复制中心</b> <kbd>X</kbd> · <b>个人档案</b> <kbd>U</kbd> · <b>帮助</b> <kbd>H</kbd> · <b>一键截图</b> <kbd>Y</kbd></div>
     <button id="startBtn">开始漫游</button>
     <p style="text-align:center;margin-top:12px"><button id="continueBtn" class="btnGhost hidden">继续上次漫游（恢复存档）</button></p>
+    <p style="text-align:center;margin-top:10px"><button id="sprintBtn">⏱ 暮色冲刺 · 8 分钟计时挑战</button></p>
+    <div id="sprintBest"></div>
     <div class="bestLine" id="bestStart"></div>
   </div>
+  <div class="coverCaption"><div class="cc1">栈桥 · 回澜阁</div><div class="cc2">18地点 · 8章主线 · 六座灯火等你点亮</div></div>
 </div>
 
 <div id="pauseScreen" class="overlay hidden">
@@ -336,6 +402,11 @@
       <button id="soundToggle" class="btnGhost">声音：开</button>
       <button id="qualityToggle" class="btnGhost">粒子质量：高</button>
       <label class="volRow">音量 <input id="volumeSlider" type="range" min="0" max="100" value="80"></label>
+    </div>
+    <div class="setRow">
+      <button id="pauseCopy" class="btnGhost">复制中心（X）</button>
+      <button id="pauseProfile" class="btnGhost">个人档案（U）</button>
+      <button id="pauseHelp" class="btnGhost">帮助（H）</button>
     </div>
     <button id="resumeBtn">继续漫游</button>
     <p style="text-align:center;margin-top:16px"><button id="clearSaveBtn" class="btnGhost">清除存档（保留最佳纪录）</button></p>
@@ -427,6 +498,61 @@ const FISH_TABLE=[
 const SHELL_SPOTS=[[1180,1130],[1330,1150],[1420,1110],[560,1140],[330,1160],[1820,1060],[1990,1030],[860,760],[1040,420],[2360,612],[660,900],[1520,880]];
 const STAR_SPOTS=[[430,1322],[176,1336],[1886,752],[822,292],[2332,382],[2452,1112]];
 const KITE_POS={x:1086,y:792};
+/* Round 2: 12 named micro-places. Coordinates stay on land / roads and are
+   added to keepClearPoints(), so random buildings and trees cannot wall them off. */
+const MICRO_PLACES=[
+ {id:'huilan',name:'回澜阁',x:560,y:980,icon:'阁',color:'#F59E0B',mapDy:-38},
+ {id:'signal',name:'信号山',x:650,y:650,icon:'山',color:'#34D399'},
+ {id:'daxue',name:'大学路网红墙',x:760,y:860,icon:'墙',color:'#F472B6'},
+ {id:'qinyu',name:'琴屿路',x:610,y:1040,icon:'琴',color:'#38BDF8'},
+ {id:'luxun',name:'鲁迅公园',x:820,y:1015,icon:'园',color:'#4ADE80'},
+ {id:'xiaoyushan',name:'小鱼山',x:1080,y:650,icon:'鱼',color:'#A78BFA'},
+ {id:'governor',name:'德国总督楼',x:1240,y:360,icon:'楼',color:'#FBBF24'},
+ {id:'pichai',name:'劈柴院',x:300,y:650,icon:'院',color:'#FB923C'},
+ {id:'taidong',name:'台东步行街',x:1880,y:300,icon:'街',color:'#F87171'},
+ {id:'aofan',name:'奥帆中心',x:1620,y:930,icon:'帆',color:'#2DD4BF',mapDx:-20,mapDy:34},
+ {id:'qingrenba',name:'情人坝',x:2050,y:1010,icon:'坝',color:'#F9A8D4'},
+ {id:'yanerdao',name:'燕儿岛',x:2380,y:940,icon:'岛',color:'#7DD3FC'}
+];
+const TOTAL_PLACES=LANDMARKS.length+MICRO_PLACES.length; /* 6 + 12 = 18 */
+let BIKE_SPEED_MULT=1.9;
+const TIDE_CYCLE_SECONDS=120;
+const TIDE_PHASES=[
+ {id:'rising',name:'涨潮',seconds:30,bonus:false},
+ {id:'high',name:'高潮',seconds:30,bonus:false},
+ {id:'ebbing',name:'退潮',seconds:30,bonus:true},
+ {id:'low',name:'低潮',seconds:30,bonus:true}
+];
+function tideStateAt(seconds){
+  let t=((Number(seconds)||0)%TIDE_CYCLE_SECONDS+TIDE_CYCLE_SECONDS)%TIDE_CYCLE_SECONDS;
+  for(const phase of TIDE_PHASES){
+    if(t<phase.seconds)return {...phase,remaining:Math.ceil(phase.seconds-t),elapsedInPhase:t};
+    t-=phase.seconds;
+  }
+  return {...TIDE_PHASES[0],remaining:TIDE_PHASES[0].seconds,elapsedInPhase:0};
+}
+function currentTide(){return tideStateAt(typeof elapsed==='number'?elapsed:0);}
+function placeCount(){return visited.size+microGot.size;}
+/* 8-chapter coastal mainline. Every numerator is a live game counter;
+   chapters can progress out of order, tracker shows first unfinished chapter. */
+const CHAPTERS=[
+ {name:'初到栈桥',goal:'点亮 1 座地标灯火',target:1,progress:()=>visited.size},
+ {name:'街坊人情',goal:'完成 1 个街坊任务',target:1,progress:()=>questsDone()},
+ {name:'潮汐贝壳',goal:'收集 12 枚贝壳',target:12,progress:()=>shellGot},
+ {name:'微地点巡游',goal:'打卡 6 个微地点',target:6,progress:()=>microGot.size},
+ {name:'海钓时光',goal:'钓上 3 条渔获（破靴子不算）',target:3,progress:()=>fishGot},
+ {name:'暮色相册',goal:'拍满 5 处拍照点',target:5,progress:()=>photoGot},
+ {name:'六灯齐明',goal:'点亮全部 6 座地标灯火',target:6,progress:()=>visited.size},
+ {name:'十八地点',goal:'打卡全部 18 个地点',target:18,progress:()=>placeCount()}
+];
+function chapterState(){
+  for(let i=0;i<CHAPTERS.length;i++){
+    const ch=CHAPTERS[i],raw=ch.progress(),value=Math.min(raw,ch.target);
+    if(raw<ch.target)return {index:i,number:i+1,chapter:ch,value,target:ch.target,done:false};
+  }
+  const ch=CHAPTERS[CHAPTERS.length-1];
+  return {index:CHAPTERS.length,number:8,chapter:ch,value:ch.target,target:ch.target,done:true};
+}
 const STALL_DEFS=[
  {id:'beerShop',name:'啤酒铺',x:2026,y:528,w:92,h:56,c:'#D97706',sign:'散啤'},
  {id:'food',name:'蛤蜊烧烤摊',x:2186,y:528,w:92,h:56,c:'#DC2626',sign:'烧烤'},
@@ -447,6 +573,8 @@ const ACH_DEFS=[
  {id:'perfect',name:'完美之夜',desc:'以 S 评级通关',medal:'S'}
 ];
 
+[['weather','观天者','经历3种天气','天'],['market','市集达人','市集交易5次','市'],['chef','海边大厨','制作3道料理','厨'],['friend','街坊之友','好感总和达到20','友'],['kite','风筝高手','放风筝成功3次','筝'],['bus','巴士漫游','乘观光巴士2次','巴'],['lens','镜头大师','摄影总分达到400','镜'],['sets','套装收藏家','集齐2套收藏套装','套']].forEach(a=>ACH_DEFS.push({id:a[0],name:a[1],desc:a[2],medal:a[3]}));
+[['sharer','分享达人','复制一次分享文案','享'],['archivist','存档大师','导出一份存档码','存'],['snapper','截图达人','保存一张游戏截图','截'],['curator','档案管理员','打开个人档案','档']].forEach(a=>ACH_DEFS.push({id:a[0],name:a[1],desc:a[2],medal:a[3]}));
 const MEMORY_CARDS={
  zhanqiao:{title:'栈桥 · 海边相遇',lines:'海鸥在桥头盘旋，浪花一下下拍着礁石。\n你想起第一次来青岛的人，多半都是从这里开始认识这座城。\n灯火亮起时，桥像一条伸向海里的金色丝带。'},
  wusi:{title:'五四广场 · 青春与城市',lines:'火红的「五月的风」在夜色里旋转向上。\n广场上有人跑步，有人拍照，年轻人的笑声混着海风。\n这座城的青春，一直朝着海的方向生长。'},
@@ -477,6 +605,8 @@ let camLook={x:0,y:0},trackerTimer=0,saveTimer=0;
 let dynEvent=null,eventTimer=38,eventSeq=0,ferryDocked=false,ferryTimer=0;
 let memories=new Set(),albumOpen=false,memoryOpen=false,memTimer=null;
 let objective=null,lastObjectiveKey='',saveCorrupted=false,saveDisabled=false,tabHidden=false;
+let cleanView=false,miniDrawAt=-1; /* P = clean screenshot view; minimap/compass throttle */
+let microGot=new Set(),bikeOn=false,chapterSeen=null; /* Round 2 places / vehicle / chapter toast */
 let tutorialDone=false,tutorialInteracted=false,holdAction=null,npcChoiceRewarded=new Set();
 const texC=document.createElement('canvas');texC.width=texC.height=256;
 {const t=texC.getContext('2d');let seed=7;const sr=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
@@ -519,6 +649,7 @@ function drawGlow(x,y,r,hex,alpha){
 function keepClearPoints(){
   const pts=[[430,980],[KITE_POS.x,KITE_POS.y]];
   LANDMARKS.forEach(l=>pts.push([l.x,l.y]));
+  MICRO_PLACES.forEach(m=>pts.push([m.x,m.y]));
   NPC_DEFS.forEach(n=>pts.push([n.x,n.y]));
   PHOTO_SPOTS.forEach(p=>pts.push([p.x,p.y]));
   FISH_SPOTS.forEach(p=>pts.push([p.x,p.y]));
@@ -613,7 +744,7 @@ function bestText(){
   const b=loadBest();
   return b?('最佳纪录：<b>'+b.score+' 分</b> · 最快 <b>'+fmtTime(b.time)+'</b> · 评级 <b>'+b.grade+'</b>'):'还没有纪录，来创造你的青岛之夜吧';
 }
-const SAVE_VERSION=2;
+const SAVE_VERSION=2; /* Round 2 adds optional fields only, so older builds can still read the save */
 function saveProgress(){
   if(saveDisabled)return;
   if(state!=='playing'&&state!=='paused')return;
@@ -625,11 +756,12 @@ function saveProgress(){
     px:Math.round(player.x),py:Math.round(player.y),ach:[...achGot],
     kiteGot,hasBeer,sprintTime:Math.floor(sprintTime),
     memories:[...memories],objective,tutorialDone,tutorialStep:hintStep,won,
+    micro:[...microGot],bikeOn,
     npcChoiceRewarded:[...npcChoiceRewarded]}));}catch(e){/* quota / private mode: keep playing */}
 }
 function validateSave(d){
   if(!d||typeof d!=='object'||Array.isArray(d))return null;
-  if(d.version!==undefined&&d.version!==1&&d.version!==SAVE_VERSION)return null;
+  if(d.version!==undefined&&![1,2,SAVE_VERSION].includes(d.version))return null;
   const boolArr=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>typeof v==='boolean');
   if(!Array.isArray(d.visited)||!d.visited.every(id=>LANDMARKS.some(l=>l.id===id)))return null;
   if(!boolArr(d.shells,12)||!boolArr(d.stars,6)||!boolArr(d.photos,5))return null;
@@ -646,6 +778,10 @@ function validateSave(d){
   if(d.ach!==undefined&&(!Array.isArray(d.ach)||!d.ach.every(id=>ACH_DEFS.some(a=>a.id===id))))return null;
   if(d.memories!==undefined&&(!Array.isArray(d.memories)||!d.memories.every(id=>MEMORY_CARDS[id])))return null;
   if(d.won!==undefined&&typeof d.won!=='boolean')return null;
+  /* Round 2 fields are optional: v1/v2 saves load with no micro check-ins. */
+  if(d.micro!==undefined&&(!Array.isArray(d.micro)||!d.micro.every(id=>MICRO_PLACES.some(m=>m.id===id))))return null;
+  if(d.bikeOn!==undefined&&typeof d.bikeOn!=='boolean')return null;
+  d.micro=[...new Set(d.micro||[])];d.bikeOn=!!d.bikeOn;
   /* counts are re-derived from arrays so a tampered counter cannot desync */
   d.shellGot=d.shells.filter(Boolean).length;
   d.starGot=d.stars.filter(Boolean).length;
@@ -684,6 +820,7 @@ function applySave(d){
   tutorialDone=!!d.tutorialDone||visited.size>0||shellGot>0;
   hintStep=tutorialDone?99:(d.tutorialStep|0);
   npcChoiceRewarded=new Set(d.npcChoiceRewarded||[]);
+  microGot=new Set(d.micro||[]);bikeOn=!!d.bikeOn;chapterSeen=null;
   won=!!d.won;
   cam.x=clamp(player.x-W/2,0,Math.max(0,WORLD.w-W));cam.y=clamp(player.y-H/2,0,Math.max(0,WORLD.h-H));
   ensureObjective(false);
@@ -714,6 +851,7 @@ function reset(restoreData){
   PHOTO_SPOTS.forEach(p=>p.taken=false);
   hintStep=0;hintTimer=0;tutorialDone=false;tutorialInteracted=false;
   memories=new Set();albumOpen=false;holdAction=null;cancelHold();npcChoiceRewarded=new Set();
+  microGot=new Set();bikeOn=false;chapterSeen=null;
   objective=null;lastObjectiveKey='';saveDisabled=false;
   cam.x=clamp(player.x-W/2,0,Math.max(0,WORLD.w-W));cam.y=clamp(player.y-H/2,0,Math.max(0,WORLD.h-H));
   hideMemoryCard();document.getElementById('albumPanel').classList.remove('show');
@@ -729,7 +867,9 @@ function reset(restoreData){
 }
 buildWorld();placeShells();placeNpcs();initParticles();
 player={x:430,y:980,r:16,speed:215,stamina:100,energy:100,dir:1,moving:false,walkP:0,face:-Math.PI/2};
-visited=new Set();shellGot=0;starGot=0;photoGot=0;fishGot=0;score=0;quests=freshQuests();placeCrabs();updateTracker();
+visited=new Set();shellGot=0;starGot=0;photoGot=0;fishGot=0;score=0;quests=freshQuests();microGot=new Set();bikeOn=false;chapterSeen=null;placeCrabs();updateTracker();
+/* cover framing: open already composed on pier/sea, no pan-in from world origin */
+cam.x=clamp(player.x-W/2,0,Math.max(0,WORLD.w-W));cam.y=clamp(player.y-H/2,0,Math.max(0,WORLD.h-H));
 document.getElementById('bestStart').innerHTML=bestText();
 
 /* ================= Audio / toast / dialog / hints ================= */
@@ -901,7 +1041,7 @@ function renderAlbum(){
     '<'+(onclick?'button':'div')+' class="albItem'+(got?' got':'')+'"'+(onclick?' onclick="'+onclick+'"':'')+
     '><span class="ai">'+(got?icon:'？')+'</span>'+(got?name:'未收集')+'<br>'+sub+'</'+(onclick?'button':'div')+'>';
   document.getElementById('albumSub').textContent=
-    '贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 城市记忆 '+memories.size+'/6 · 拍照 '+photoGot+'/5 · 按 C 关闭';
+    '地点 '+placeCount()+'/18 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 城市记忆 '+memories.size+'/6 · 拍照 '+photoGot+'/5 · 按 C 关闭';
   document.getElementById('albumBody').innerHTML=
     '<div class="albSec"><h4>贝壳 '+shellGot+' / 12</h4><div class="albGrid">'+
       shells.map((sh,i)=>item('贝','贝壳 '+(i+1),sh.got?'已收入风铃':SHELL_HINTS[i],sh.got)).join('')+'</div></div>'+
@@ -910,6 +1050,8 @@ function renderAlbum(){
     '<div class="albSec"><h4>城市记忆 '+memories.size+' / 6（点已收集卡片重温）</h4><div class="albGrid">'+
       LANDMARKS.map(l=>item(l.icon,MEMORY_CARDS[l.id].title,memories.has(l.id)?'点击重温':'点亮'+l.name+'灯火解锁',memories.has(l.id),
         memories.has(l.id)?"showMemoryCard('"+l.id+"')":null)).join('')+'</div></div>'+
+    '<div class="albSec"><h4>微地点打卡 '+microGot.size+' / 12（总地点 '+placeCount()+' / 18）</h4><div class="albGrid">'+
+      MICRO_PLACES.map(m=>item(m.icon,m.name,microGot.has(m.id)?'已打卡':'走近标识牌自动打卡',microGot.has(m.id))).join('')+'</div></div>'+
     '<div class="albSec"><h4>拍照点 '+photoGot+' / 5</h4><div class="albGrid">'+
       PHOTO_SPOTS.map(pp=>item('拍',pp.name,pp.taken?'已拍下':'长按 F 拍照',pp.taken)).join('')+'</div></div>';
 }
@@ -931,17 +1073,25 @@ function gainXP(n){
 }
 function gainCoins(n){if(n>0){coins+=n;updateHUD();}}
 function updateTracker(){
+  const cs=chapterState();
+  if(chapterSeen!==null&&cs.index>chapterSeen){
+    const finished=CHAPTERS[chapterSeen];
+    toast(cs.done?'海岸主线完成：第8章 · 十八地点 18/18':'主线推进：完成第'+(chapterSeen+1)+'章「'+finished.name+'」→ 第'+cs.number+'章「'+cs.chapter.name+'」');
+    beep(880,.16,'triangle');
+  }
+  chapterSeen=cs.index;
   const dots=document.getElementById('beaconDots');
   if(dots)dots.innerHTML=LANDMARKS.map(l=>
     '<div class="beacon'+(visited.has(l.id)?' lit':'')+'" title="'+l.name+'">'+l.icon+'</div>').join('');
   const bc=document.getElementById('beaconCount');
-  if(bc)bc.textContent=visited.size+'/6';
+  if(bc)bc.textContent='灯火 '+visited.size+'/6';
   const qo=document.getElementById('questObjective');
   if(qo){
     const o=getObjective();
-    if(!o)qo.innerHTML='主线完成：青岛的夜被你点亮了。';
-    else qo.innerHTML='当前目标：<b>'+o.name+'</b> · 距离 <b>'+o.dist+'m</b> · 奖励 '+o.reward+
-      '<br>贝壳 <b>'+shellGot+'/12</b> · 灯火 <b>'+visited.size+'/6</b>（金色箭头指引 · M 世界地图）';
+    const chapterLine='<span class="chapter">第'+cs.number+'章 · '+cs.chapter.name+' '+cs.value+'/'+cs.target+'</span> · '+cs.chapter.goal;
+    if(!o)qo.innerHTML=chapterLine+'<br>灯火与贝壳完成：继续打卡微地点，集齐 <b>地点 '+placeCount()+'/18</b>。';
+    else qo.innerHTML=chapterLine+'<br>当前目标：<b>'+o.name+'</b> · 距离 <b>'+o.dist+'m</b> · 奖励 '+o.reward+
+      '<br>地点 <b>'+placeCount()+'/18</b> · 贝壳 <b>'+shellGot+'/12</b> · 灯火 <b>'+visited.size+'/6</b>（M 世界地图）';
   }
 }
 
@@ -960,7 +1110,7 @@ function unlockAch(id){
   if(achGot.has(id))return;
   achGot.add(id);
   const def=ACH_DEFS.find(a=>a.id===id);
-  if(def){toast('成就解锁：'+def.name+'（'+achGot.size+'/10）');
+  if(def){toast('成就解锁：'+def.name+'（'+achGot.size+'/'+ACH_DEFS.length+'）');
     [784,988,1175].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle'),i*110));}
   renderAchievements();
 }
@@ -1320,6 +1470,22 @@ function drawWorldMap(){
     g.beginPath();g.arc(n.x*sx,n.y*sy,11,0,6.29);g.fill();
     g.fillStyle='#0F172A';g.font='bold 14px sans-serif';g.textBaseline='middle';
     g.fillText(mark,n.x*sx,n.y*sy+1);});
+  /* Round 2 micro places: named dots, checked once visited */
+  MICRO_PLACES.forEach((m,i)=>{
+    const x=m.x*sx,y=m.y*sy,got=microGot.has(m.id);
+    g.fillStyle=got?'#34D399':m.color;
+    g.beginPath();g.arc(x,y,7.5,0,6.29);g.fill();
+    g.strokeStyle='#F8FAFC';g.lineWidth=1.8;g.stroke();
+    g.fillStyle='#0F172A';g.font='bold 10px sans-serif';g.textAlign='center';g.textBaseline='middle';
+    g.fillText(got?'✓':m.icon,x,y+.5);
+    g.font='bold 12.5px sans-serif';
+    const tw=g.measureText(m.name).width+14;
+    const labelY=y+(m.mapDy||(i%2?24:-24)),labelX=x+(m.mapDx||0);
+    g.fillStyle='rgba(15,23,42,.82)';
+    g.beginPath();g.roundRect(clamp(labelX-tw/2,6,mw-tw-6),labelY-11,tw,22,11);g.fill();
+    g.fillStyle=got?'#A7F3D0':'#E0F2FE';
+    g.fillText(m.name,clamp(labelX,6+tw/2,mw-6-tw/2),labelY+.5);
+  });
   /* landmarks with names */
   LANDMARKS.forEach(l=>{
     const x=l.x*sx,y=l.y*sy,lit=visited.has(l.id);
@@ -1375,13 +1541,23 @@ function drawWorldMap(){
   g.restore();
   /* legend */
   g.textAlign='left';g.font='14px sans-serif';
-  const leg=[['#F59E0B','地标灯火（点击设路标）'],['#FDE68A','贝壳'],['#2DD4BF','拍照点'],['#7DD3FC','钓鱼点'],['#818CF8','你的位置']];
+  const leg=[['#F59E0B','地标灯火 '+visited.size+'/6（点击设路标）'],['#2DD4BF','微地点 '+microGot.size+'/12 · 总地点 '+placeCount()+'/18'],['#FDE68A','贝壳'],['#2DD4BF','拍照点'],['#7DD3FC','钓鱼点'],['#818CF8','你的位置']];
   g.fillStyle='rgba(15,23,42,.78)';
-  g.beginPath();g.roundRect(16,16,238,leg.length*25+18,12);g.fill();
+  g.beginPath();g.roundRect(16,16,300,leg.length*25+18,12);g.fill();
   leg.forEach((it,i)=>{
     g.fillStyle=it[0];g.beginPath();g.arc(38,40+i*25,7,0,6.29);g.fill();
     g.fillStyle='#F1F5F9';g.fillText(it[1],54,41+i*25);});
   g.strokeStyle='rgba(253,230,138,.5)';g.lineWidth=3;g.strokeRect(4,4,mw-8,mh-8);
+}
+
+/* ================= Bicycle vehicle ================= */
+function toggleBike(){
+  if(state!=='playing'||dialogOpen||fishing||mapOpen||shopOpen||albumOpen)return;
+  bikeOn=!bikeOn;
+  toast(bikeOn?'骑上自行车：速度 ×1.9，按 B 下车':'下车步行：按 B 随时骑车');
+  beep(bikeOn?740:520,.12,'triangle');
+  burst(player.x,player.y+12,bikeOn?'#FDE68A':'#94A3B8',12);
+  updateHUD();saveProgress();
 }
 
 /* ================= Input ================= */
@@ -1392,6 +1568,10 @@ addEventListener('keydown',e=>{
   if(k==='tab'&&(state==='playing'||state==='paused'))toggleAchievements();
   if(k==='c'&&(state==='playing'||state==='paused'))toggleAlbum();
   if(k==='m'&&(state==='playing'||state==='paused'))toggleWorldMap();
+  if(k==='p'&&!e.repeat&&(state==='playing'||state==='paused')){
+    cleanView=!cleanView;document.body.classList.toggle('clean',cleanView);
+    toast(cleanView?'净屏截图模式：界面已隐藏，再按 P 恢复':'界面已恢复');
+  }
   if((k===' '||k==='e')&&memoryOpen&&!dialogOpen){hideMemoryCard();return;}
   if(dialogOpen&&['1','2','3'].includes(k)){
     const btns=document.querySelectorAll('#dlgChoices .dlgChoice');
@@ -1413,6 +1593,7 @@ addEventListener('keydown',e=>{
   if(k===' '&&!dialogOpen&&!fishing&&shooCrab())return;
   if(k==='e'||k===' ')interact();
   if(k==='f')takePhoto();
+  if(k==='b'&&!e.repeat)toggleBike();
 });
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
 canvas.addEventListener('pointerdown',e=>{
@@ -1441,13 +1622,14 @@ function syncSoundButtons(){
   document.getElementById('muteBtn').textContent=label;
   document.getElementById('soundToggle').textContent=label;
 }
+document.getElementById('actBike').onclick=()=>toggleBike();
 document.getElementById('startBtn').onclick=()=>{
-  initAudio();
+  initAudio();document.body.classList.remove('cover');
   document.getElementById('startScreen').classList.add('hidden');
   clearSave();reset();beep(660,.12);toast('海风正好，出发吧！栈桥就在眼前');
 };
 document.getElementById('continueBtn').onclick=()=>{
-  initAudio();
+  initAudio();document.body.classList.remove('cover');
   const d=loadSave();if(!d)return;
   document.getElementById('startScreen').classList.add('hidden');
   reset(d);beep(660,.12);toast('欢迎回来，继续你的青岛之夜');
@@ -1724,14 +1906,15 @@ function hookFish(){
   let roll=Math.random()*100,catchFish=FISH_TABLE[0];
   for(const f of FISH_TABLE){if(roll<f.w){catchFish=f;break;}roll-=f.w;}
   const pts=addScore(catchFish.pts,true);
-  if(catchFish.name!=='破靴子'){gainCoins(Math.round(catchFish.pts/10));gainXP(Math.round(catchFish.pts/5));}
+  const tide=currentTide(),tideMult=tide.bonus?1.5:1;
+  if(catchFish.name!=='破靴子'){gainCoins(Math.round(catchFish.pts/10*tideMult));gainXP(Math.round(catchFish.pts/5*tideMult));}
   if(catchFish.name!=='破靴子'){
     fishGot++;
     if(fishGot>=5)unlockAch('fisher');
   }
   burst(spot.x,spot.y-16,catchFish.name==='金色锦鲤'?'#FDE68A':'#7DD3FC',catchFish.name==='金色锦鲤'?42:20);
   [659,880,1108].forEach((f,i)=>setTimeout(()=>beep(f,.15),i*100));
-  showDialog('钓到了：'+catchFish.name,catchFish.desc+'（+'+pts+' 分 · 渔获 '+fishGot+'）');
+  showDialog('钓到了：'+catchFish.name,catchFish.desc+'（+'+pts+' 分 · 渔获 '+fishGot+(tide.bonus&&catchFish.name!=='破靴子'?' · '+tide.name+'奖励：海币/经验 +50%':'')+'）');
   updateHUD();
 }
 
@@ -1780,9 +1963,9 @@ function checkWin(){
   document.getElementById('gradeBig').textContent=grade;
   document.getElementById('gradeLabel').textContent={S:'完美之夜',A:'青岛通',B:'海滨旅人',C:'初来乍到'}[grade];
   const stats=[   // 12 stat tiles + 1 big final-score tile = 13-stat breakdown
-    ['用时',fmtTime(elapsed)],['时间奖励','+'+timeBonus],['地标','6 / 6'],['贝壳','12 / 12'],
+    ['用时',fmtTime(elapsed)],['时间奖励','+'+timeBonus],['地点',placeCount()+' / 18'],['贝壳','12 / 12'],
     ['金海星',starGot+' / 6'],['相册照片',photoGot+' / 5'],['渔获',fishGot+' 条'],['街坊任务',questsDone()+' / 3'],
-    ['成就',achGot.size+' / 10'],['等级','Lv.'+level],['海币',coins],['赶走螃蟹',crabsShooed+' 只']
+    ['成就',achGot.size+' / '+ACH_DEFS.length],['等级','Lv.'+level],['海币',coins],['赶走螃蟹',crabsShooed+' 只']
   ];
   document.getElementById('winStats').innerHTML=
     stats.map(r=>'<div class="winStat"><div class="v">'+r[1]+'</div><div class="k">'+r[0]+'</div></div>').join('')+
@@ -1806,40 +1989,52 @@ function checkWin(){
 
 /* ================= HUD ================= */
 let prevShell=-1,prevMark=-1,prevObj='';
-function popNum(id){const el=document.getElementById(id);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
+const HUD_EL={},HUD_TXT={};
+function hudEl(id){return HUD_EL[id]||(HUD_EL[id]=document.getElementById(id));}
+function hudText(id,v){v=String(v);if(HUD_TXT[id]!==v){HUD_TXT[id]=v;hudEl(id).textContent=v;}}
+function hudWidth(id,pct){const v=Math.round(pct)+'%';if(HUD_TXT[id+'W']!==v){HUD_TXT[id+'W']=v;hudEl(id).style.width=v;}}
+function popNum(id){const el=hudEl(id);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
 function updateHUD(){
   if(!player)return;
-  document.getElementById('staminaFill').style.width=player.stamina+'%';
-  document.getElementById('staminaFill').classList.toggle('low',player.stamina<28);
-  document.getElementById('energyFill').style.width=player.energy+'%';
+  hudWidth('staminaFill',player.stamina);
+  hudEl('staminaFill').classList.toggle('low',player.stamina<28);
+  hudWidth('energyFill',player.energy);
   if(shellGot!==prevShell){if(prevShell>=0)popNum('shellCount');prevShell=shellGot;}
   if(visited.size!==prevMark){if(prevMark>=0)popNum('markCount');prevMark=visited.size;}
-  document.getElementById('shellCount').textContent=shellGot+' / 12';
-  document.getElementById('markCount').textContent=visited.size+' / 6';
-  document.getElementById('starCount').textContent=starGot+' / 6';
-  document.getElementById('photoCount').textContent=photoGot+' / 5';
-  document.getElementById('fishCount').textContent=fishGot;
-  document.getElementById('score').textContent=score;
-  document.getElementById('levelBadge').textContent='Lv.'+level;
-  document.getElementById('xpFill').style.width=clamp(xp/xpNext*100,0,100)+'%';
-  document.getElementById('xpText').textContent=xp+'/'+xpNext;
-  document.getElementById('coinCount').textContent=coins;
+  hudText('shellCount',shellGot+' / 12');
+  hudText('markCount',visited.size+' / 6');
+  hudText('starCount',starGot+' / 6');
+  hudText('photoCount',photoGot+' / 5');
+  hudText('fishCount',fishGot);
+  hudText('placeCount',placeCount()+' / 18');
+  const tide=currentTide();
+  hudText('tideState',tide.name+tide.remaining+'s'+(tide.bonus?'·+50%':''));
+  hudText('bikeState',bikeOn?'骑行×1.9·B下车':'步行·B骑车');
+  hudText('score',score);
+  hudText('levelBadge','Lv.'+level);
+  hudWidth('xpFill',clamp(xp/xpNext*100,0,100));
+  hudText('xpText',xp+'/'+xpNext);
+  hudText('coinCount',coins);
   const hearts=Math.max(0,Math.round(player.energy/20));
-  document.getElementById('hearts').textContent='♥'.repeat(hearts)+'♡'.repeat(5-hearts);
-  document.getElementById('timer').textContent=fmtTime(elapsed);
-  const comboEl=document.getElementById('combo');
-  comboEl.textContent=comboTimer>0&&comboChain>1
-    ?('连击 x'+comboMult()+' · '+Math.ceil(comboTimer)+'s'):'';
-  const obj=document.getElementById('objective');
-  if(visited.size>=6&&shellGot<12)obj.innerHTML='地标集齐！还差 <b>'+(12-shellGot)+' 枚贝壳</b>，去海滩边找找';
-  else if(shellGot>=12&&visited.size<6)obj.innerHTML='贝壳集齐！还差 <b>'+(6-visited.size)+' 处地标</b>，看小地图金色标记';
-  else if(visited.size<6||shellGot<12)obj.innerHTML='主线：点亮地标灯火 <b>'+visited.size+'/6</b> · 收集贝壳 <b>'+shellGot+'/12</b>（M 看世界地图）';
-  if(obj.innerHTML!==prevObj){
+  hudText('hearts','\u2665'.repeat(hearts)+'\u2661'.repeat(5-hearts));
+  hudText('timer',fmtTime(elapsed));
+  hudText('combo',comboTimer>0&&comboChain>1?('连击 x'+comboMult()+' · '+Math.ceil(comboTimer)+'s'):'');
+  /* objective banner: one glance = where + how far + what to press + progress */
+  const o=(typeof shells!=='undefined'&&shells.length)?getObjective():null;
+  let html;
+  if(!o)html='<span class="objK">灯火完成</span>继续打卡微地点 · 地点 '+placeCount()+'/18';
+  else{
+    const act=o.kind==='landmark'?(o.dist<=9?'就在眼前 · 按 <b>E</b> 点亮灯火':'跟随光柱前往 · 按 <b>E</b> 点亮')
+                               :(o.dist<=4?'就在脚边 · 走过去拾取':'跟随金色箭头拾取');
+    html='<span class="objK">当前目标</span>前往 <b>'+o.name+'</b> <span class="objDist">'+o.dist+'m</span> · '+act+
+      '<span class="objProg">地点 '+placeCount()+'/18 · 贝壳 '+shellGot+'/12</span>';
+  }
+  if(html!==prevObj){
+    const obj=hudEl('objective');obj.innerHTML=html;
     if(prevObj){obj.classList.remove('changed');void obj.offsetWidth;obj.classList.add('changed');}
-    prevObj=obj.innerHTML;
+    prevObj=html;
   }
 }
-
 /* ================= Collision ================= */
 /* skipNpc=true tests static geometry only: NPCs use it for their own movement
    (else they would block themselves/each other) and the nav grid uses it so
@@ -2071,7 +2266,7 @@ function update(dt){
     }
   }
   player.moving=!!(dx||dy)&&!dialogOpen&&!fishing;
-  const sprint=!!keys['shift']&&player.moving&&player.stamina>1;
+  const sprint=!bikeOn&&!!keys['shift']&&player.moving&&player.stamina>1;
   if(sprint){
     player.stamina=Math.max(0,player.stamina-30*dt);
     player.energy=Math.max(20,player.energy-4*dt);
@@ -2081,7 +2276,7 @@ function update(dt){
   player.energy=Math.min(100,player.energy+1.6*dt);
 
   if(player.moving){
-    const len=Math.hypot(dx,dy)||1,sp=player.speed*(sprint?1.65:1);
+    const len=Math.hypot(dx,dy)||1,sp=player.speed*(bikeOn?BIKE_SPEED_MULT:(sprint?(1.65+QD_SPRINT_BONUS):1));
     const nx=player.x+dx/len*sp*dt,ny=player.y+dy/len*sp*dt;
     const ox=player.x,oy=player.y;
     /* diagonal first: pure axis-separated movement can trap the player in a
@@ -2117,10 +2312,10 @@ function update(dt){
     }
     if(dx)player.dir=dx<0?-1:1;
     player.face=Math.atan2(dy,dx);
-    player.walkP+=dt*(sprint?13:9);
+    player.walkP+=dt*(bikeOn?16:(sprint?13:9));
     stepTimer-=dt;
     if(stepTimer<=0&&!reducedMotion){
-      stepTimer=sprint?.16:.26;sfxStep(sprint);
+      stepTimer=bikeOn?.13:(sprint?.16:.26);if(!bikeOn)sfxStep(sprint);
       bursts.push({x:player.x+rand(-7,7),y:player.y+19,vx:rand(-14,14),vy:rand(-24,-6),
         life:.5,t:0,color:'rgba(203,213,225,.8)',r:rand(2.4,4.6),dust:true});
     }
@@ -2130,7 +2325,7 @@ function update(dt){
 
   /* pickups: shells, golden starfish, lost kite */
   shells.forEach(s=>{
-    if(!s.got&&Math.hypot(player.x-s.x,player.y-s.y)<34){
+    if(!s.got&&Math.hypot(player.x-s.x,player.y-s.y)<(currentTide().bonus?46:34)){
       s.got=true;shellGot++;
       const pts=addScore(100,true);gainCoins(5);gainXP(10);
       burst(s.x,s.y,'#FDE68A',18);beep(1046,.14);setTimeout(()=>beep(1318,.16),90);
@@ -2148,6 +2343,16 @@ function update(dt){
       toast('找到隐藏金海星！（'+starGot+'/6）+'+pts+' 分');
       if(starGot>=6)unlockAch('stars');
       saveProgress();updateHUD();
+    }
+  });
+  MICRO_PLACES.forEach(m=>{
+    if(!microGot.has(m.id)&&Math.hypot(player.x-m.x,player.y-m.y)<58){
+      microGot.add(m.id);
+      const pts=addScore(80,true);gainCoins(8);gainXP(15);
+      burst(m.x,m.y-24,m.color,24);beep(1174,.14,'triangle');
+      setTimeout(()=>beep(1568,.16,'triangle'),90);
+      toast('微地点打卡：'+m.name+' · 地点 '+placeCount()+'/18（微地点 '+microGot.size+'/12）+'+pts+' 分');
+      updateTracker();saveProgress();updateHUD();
     }
   });
   if(quests.kite.stage==='active'&&Math.hypot(player.x-KITE_POS.x,player.y-KITE_POS.y)<40){
@@ -2175,6 +2380,7 @@ function starPath(x,y,r){
 /* ================= Draw: ground / sea / streets ================= */
 function drawGround(){
   const n=night;
+  const vx0=Math.max(0,cam.x-140),vx1=Math.min(WORLD.w,cam.x+W+140); /* cull off-screen sea detail */
   /* land */
   const gnd=ctx.createLinearGradient(0,0,0,WORLD.h);
   gnd.addColorStop(0,mix('#36466B','#1B2742',n));
@@ -2212,7 +2418,7 @@ function drawGround(){
   ctx.fillStyle=prom;ctx.fill();
   ctx.save();ctx.clip();
   ctx.strokeStyle='rgba(244,239,230,.13)';ctx.lineWidth=1.4;
-  for(let x=0;x<=WORLD.w;x+=64){ctx.beginPath();ctx.moveTo(x,SEA_Y-190);ctx.lineTo(x,SEA_Y);ctx.stroke();}
+  for(let x=Math.floor(vx0/64)*64;x<=vx1;x+=64){ctx.beginPath();ctx.moveTo(x,SEA_Y-190);ctx.lineTo(x,SEA_Y);ctx.stroke();}
   ctx.beginPath();ctx.moveTo(0,SEA_Y-88);
   for(let x=0;x<=WORLD.w;x+=40)ctx.lineTo(x,shoreY(x)-88);
   ctx.stroke();
@@ -2261,14 +2467,15 @@ function drawGround(){
   ctx.strokeStyle='rgba(186,230,253,.35)';ctx.lineWidth=2;
   for(let row=0;row<7;row++){
     ctx.beginPath();
-    for(let x=0;x<=WORLD.w;x+=36){
+    for(let x=Math.floor(vx0/36)*36;x<=vx1;x+=36){
       const y=SEA_Y+70+row*62+Math.sin(x*.02+tGlobal*2.2+row)*5;
-      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      x<=vx0+36?ctx.moveTo(x,y):ctx.lineTo(x,y);
     }ctx.stroke();
   }
   const sparkleN=particleQuality==='high'?130:55;
   for(let i=0;i<sparkleN;i++){
     const sx=((i*197.3)%WORLD.w),sy=SEA_Y+56+((i*89.7)%430);
+    if(sx<vx0||sx>vx1)continue;
     const tw=.25+.75*Math.abs(Math.sin(tGlobal*2.4+i*1.7));
     ctx.fillStyle='rgba(253,230,138,'+(.34*tw)+')';ctx.fillRect(sx,sy,7+tw*9,1.8);
   }
@@ -2291,6 +2498,7 @@ function drawGround(){
   for(let i=0;i<shimN;i++){
     const t=((i*53)%100)/100,sy=SEA_Y+52+t*440;
     const cx=430+Math.sin(i*7.3+tGlobal*1.6)* (26+t*150);
+    if(cx<vx0-90||cx>vx1+90)continue;
     const wdt=(14+t*64)*(.55+.45*Math.abs(Math.sin(tGlobal*2.6+i*2.1)));
     ctx.fillStyle='rgba(253,224,130,'+(.5*(1-t)*(.4+.6*Math.abs(Math.sin(tGlobal*3+i)))*(1-.55*n))+')';
     ctx.fillRect(cx-wdt/2,sy,wdt,2.4);
@@ -2299,11 +2507,11 @@ function drawGround(){
   for(let band=0;band<5;band++){
     const by=SEA_Y+86+band*84;
     ctx.fillStyle='rgba(125,211,252,'+(.05+band*.012)+')';
-    ctx.beginPath();ctx.moveTo(0,by);
-    for(let x=0;x<=WORLD.w;x+=44)ctx.lineTo(x,by+Math.sin(x*.012+tGlobal*(1.1+band*.22)+band*1.7)*7);
-    ctx.lineTo(WORLD.w,by+34);ctx.lineTo(0,by+34);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(vx0,by);
+    for(let x=Math.floor(vx0/44)*44;x<=vx1;x+=44)ctx.lineTo(x,by+Math.sin(x*.012+tGlobal*(1.1+band*.22)+band*1.7)*7);
+    ctx.lineTo(vx1,by+34);ctx.lineTo(vx0,by+34);ctx.closePath();ctx.fill();
     ctx.strokeStyle='rgba(224,242,254,'+(.34-band*.05)+')';ctx.lineWidth=2;
-    for(let x=band*90;x<WORLD.w;x+=230){
+    for(let x=band*90+Math.max(0,Math.floor((vx0-band*90)/230)*230);x<vx1;x+=230){
       const fx=x+Math.sin(tGlobal*.8+band)*16,fy=by+16+Math.sin(x*.02+tGlobal*1.8)*4;
       ctx.beginPath();ctx.arc(fx,fy,26,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
     }
@@ -2639,8 +2847,15 @@ function drawSculpture(){
 }
 function drawShell(s){
   const bob=Math.sin(tGlobal*3+s.phase)*3;
+  const tideBonus=currentTide().bonus;
   ctx.save();ctx.translate(s.x,s.y+bob);
-  ctx.shadowColor='#F59E0B';ctx.shadowBlur=15;
+  if(tideBonus){
+    const pulse=1+Math.sin(tGlobal*4+s.phase)*.16;
+    drawGlow(0,0,42*pulse,'#FDE68A',.72);
+    ctx.strokeStyle='rgba(253,230,138,.9)';ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.ellipse(0,8,30*pulse,11*pulse,0,0,6.29);ctx.stroke();
+  }
+  ctx.shadowColor='#F59E0B';ctx.shadowBlur=tideBonus?24:15;
   if(s.star){
     ctx.fillStyle='#FB923C';starPath(0,0,14);ctx.fill();
   }else{
@@ -2760,6 +2975,61 @@ function drawPerson(x,y,color,dir,bob,name,isPlayer){
   }
   ctx.restore();
 }
+function drawMicroPlaces(){
+  MICRO_PLACES.forEach(m=>{
+    if(m.x<cam.x-170||m.x>cam.x+W+170||m.y<cam.y-190||m.y>cam.y+H+190)return;
+    const got=microGot.has(m.id),bob=Math.sin(tGlobal*2.7+m.x*.01)*2.5;
+    ctx.save();ctx.translate(m.x,m.y);
+    drawGlow(0,-34+bob,got?34:48,got?'#34D399':m.color,got?.42:.58);
+    ctx.strokeStyle=got?'rgba(52,211,153,.85)':'rgba(45,212,191,.9)';
+    ctx.lineWidth=2.4;ctx.beginPath();ctx.ellipse(0,12,34,12,0,0,6.29);ctx.stroke();
+    ctx.strokeStyle='#8A6D4B';ctx.lineWidth=5;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(0,14);ctx.lineTo(0,-28+bob);ctx.stroke();
+    ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const label=(got?'✓ ':'')+m.name,tw=ctx.measureText(label).width+30;
+    ctx.fillStyle=got?'rgba(6,78,59,.92)':'rgba(15,23,42,.88)';
+    roundRect(-tw/2,-58+bob,tw,30,15);ctx.fill();
+    ctx.strokeStyle=got?'#34D399':m.color;ctx.lineWidth=1.8;
+    roundRect(-tw/2,-58+bob,tw,30,15);ctx.stroke();
+    ctx.fillStyle=got?'#A7F3D0':'#F8FAFC';ctx.fillText(label,0,-42+bob);
+    ctx.fillStyle=got?'#34D399':m.color;
+    ctx.beginPath();ctx.arc(0,-20+bob,10,0,6.29);ctx.fill();
+    ctx.fillStyle='#0F172A';ctx.font='bold 11px sans-serif';
+    ctx.fillText(got?'✓':m.icon,0,-19+bob);
+    ctx.restore();
+  });
+}
+function drawBicycle(){
+  if(!bikeOn||!player)return;
+  const dir=player.dir||1,spin=player.walkP*2.4;
+  ctx.save();ctx.translate(player.x,player.y+17);ctx.scale(dir,1);
+  ctx.fillStyle='rgba(0,0,0,.35)';
+  ctx.beginPath();ctx.ellipse(0,17,42,7,0,0,6.29);ctx.fill();
+  ctx.strokeStyle='#E2E8F0';ctx.lineWidth=3.2;ctx.lineCap='round';
+  [-27,27].forEach(wx=>{
+    ctx.beginPath();ctx.arc(wx,8,15,0,6.29);ctx.stroke();
+    for(let i=0;i<3;i++){
+      const a=spin+i*Math.PI/3;
+      ctx.beginPath();ctx.moveTo(wx-Math.cos(a)*13,8-Math.sin(a)*13);
+      ctx.lineTo(wx+Math.cos(a)*13,8+Math.sin(a)*13);ctx.stroke();
+    }
+    ctx.fillStyle='#F59E0B';ctx.beginPath();ctx.arc(wx,8,3.4,0,6.29);ctx.fill();
+  });
+  ctx.strokeStyle='#2DD4BF';ctx.lineWidth=4.2;
+  ctx.beginPath();
+  ctx.moveTo(-27,8);ctx.lineTo(-8,-13);ctx.lineTo(17,-11);ctx.lineTo(27,8);
+  ctx.moveTo(-8,-13);ctx.lineTo(2,8);ctx.lineTo(17,-11);
+  ctx.moveTo(2,8);ctx.lineTo(-27,8);
+  ctx.stroke();
+  ctx.strokeStyle='#F8FAFC';ctx.lineWidth=3.4;
+  ctx.beginPath();ctx.moveTo(17,-11);ctx.lineTo(23,-22);ctx.lineTo(31,-20);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-13,-18);ctx.lineTo(-3,-18);ctx.stroke();
+  ctx.fillStyle='#F59E0B';roundRect(-15,-22,15,5,2.5);ctx.fill();
+  ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='rgba(15,23,42,.82)';roundRect(-35,25,70,19,9);ctx.fill();
+  ctx.fillStyle='#FDE68A';ctx.fillText('自行车 ×1.9',0,35);
+  ctx.restore();
+}
 function drawQuestMarks(){
   npcs.forEach(n=>{
     const mark=questMarkerFor(n.id);
@@ -2775,21 +3045,25 @@ function drawQuestMarks(){
   });
 }
 function drawLandmarkPins(){
+  const objPin=state==='playing'?getObjective():null;
   LANDMARKS.forEach(l=>{
     const done=visited.has(l.id),pulse=1+Math.sin(tGlobal*3.4)*.14;
     ctx.save();ctx.translate(l.x,l.y-56);
+    drawGlow(0,0,42,done?'#34D399':'#F59E0B',.55);
     ctx.fillStyle=done?'rgba(52,211,153,.92)':'rgba(245,158,11,.95)';
-    ctx.shadowColor=done?'#34D399':'#F59E0B';ctx.shadowBlur=16;
-    ctx.beginPath();ctx.arc(0,0,15*pulse,0,6.29);ctx.fill();ctx.shadowBlur=0;
+    ctx.beginPath();ctx.arc(0,0,15*pulse,0,6.29);ctx.fill();
     ctx.fillStyle='#0F172A';ctx.font='bold 14px sans-serif';
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(done?'✓':l.icon,0,1);
     ctx.beginPath();ctx.moveTo(-7,12);ctx.lineTo(7,12);ctx.lineTo(0,25);ctx.closePath();
     ctx.fillStyle=done?'rgba(52,211,153,.92)':'rgba(245,158,11,.95)';ctx.fill();
     ctx.font='bold 15px sans-serif';
-    const tw=ctx.measureText(l.name).width+20;
-    ctx.fillStyle='rgba(15,23,42,.78)';roundRect(-tw/2,-52,tw,26,13);ctx.fill();
-    ctx.fillStyle='#F1F5F9';ctx.fillText(l.name,0,-38);
+    const isObjPin=objPin&&objPin.kind==='landmark'&&objPin.id===l.id;
+    const pinLabel=isObjPin?l.name+' · '+objPin.dist+'m':l.name;
+    const tw=ctx.measureText(pinLabel).width+20;
+    ctx.fillStyle=isObjPin?'rgba(69,42,4,.88)':'rgba(15,23,42,.78)';roundRect(-tw/2,-52,tw,26,13);ctx.fill();
+    if(isObjPin){ctx.strokeStyle='rgba(245,158,11,.9)';ctx.lineWidth=1.6;roundRect(-tw/2,-52,tw,26,13);ctx.stroke();}
+    ctx.fillStyle=isObjPin?'#FDE68A':'#F1F5F9';ctx.fillText(pinLabel,0,-38);
     ctx.restore();
   });
 }
@@ -2798,6 +3072,39 @@ function drawLandmarkPins(){
 function drawDistant(n){
   /* parallax hills + skyline silhouette (background layer) */
   const off=-cam.x*.22,base=H*.34;
+  /* low sun + halo + god rays: the cover-shot focal point, sets as night falls */
+  const sunX=W*.72-cam.x*.045,sunY=base-64+n*96,sunA=Math.max(0,1-n*1.25);
+  if(sunA>0){
+    drawGlow(sunX,sunY,230,'#F59E0B',.5*sunA);
+    drawGlow(sunX,sunY,96,'#FDE68A',.75*sunA);
+    ctx.fillStyle='rgba(255,236,190,'+(.95*sunA)+')';
+    ctx.beginPath();ctx.arc(sunX,sunY,30,0,6.29);ctx.fill();
+    ctx.fillStyle='rgba(253,186,80,'+(.16*sunA)+')';
+    for(let rI=0;rI<3;rI++){
+      const ra=.55+rI*.34+Math.sin(tGlobal*.12+rI)*.03;
+      ctx.beginPath();ctx.moveTo(sunX,sunY);
+      ctx.lineTo(sunX-Math.cos(ra)*W*.62,sunY+Math.sin(ra)*W*.30);
+      ctx.lineTo(sunX-Math.cos(ra-.09)*W*.62,sunY+Math.sin(ra-.09)*W*.30);
+      ctx.closePath();ctx.fill();
+    }
+    /* dusk cloud streaks catching the light */
+    for(let cI=0;cI<7;cI++){
+      const cx2=((cI*337-cam.x*.08)%(W+420)+W+420)%(W+420)-210;
+      const cy2=base-150-((cI*53)%110),cw=120+((cI*71)%150);
+      ctx.fillStyle='rgba(251,176,120,'+((.10+.05*(cI%3))*sunA)+')';
+      ctx.beginPath();ctx.ellipse(cx2,cy2,cw,7+(cI%3)*3,0,0,6.29);ctx.fill();
+      ctx.fillStyle='rgba(70,58,96,'+(.22*(1-n*.5))+')';
+      ctx.beginPath();ctx.ellipse(cx2,cy2-7,cw*.82,6+(cI%2)*3,0,0,6.29);ctx.fill();
+    }
+    /* gull flock crossing the sun */
+    ctx.strokeStyle='rgba(20,24,44,'+(.65*sunA)+')';ctx.lineWidth=2.2;ctx.lineCap='round';
+    for(let gI=0;gI<5;gI++){
+      const gx=sunX-150+gI*44+Math.sin(tGlobal*.5+gI)*7,gy=sunY-58+((gI*29)%52)+Math.sin(tGlobal*1.3+gI*1.7)*4;
+      const flap=Math.sin(tGlobal*6+gI*1.4)*5;
+      ctx.beginPath();ctx.moveTo(gx-11,gy-flap);ctx.quadraticCurveTo(gx-3,gy+3,gx,gy);
+      ctx.quadraticCurveTo(gx+3,gy+3,gx+11,gy-flap);ctx.stroke();
+    }
+  }
   ctx.fillStyle=mixA('#3E4A6E','#141E33',n,.75);
   ctx.beginPath();ctx.moveTo(0,base);
   for(let x=0;x<=W;x+=46){
@@ -2816,6 +3123,15 @@ function drawDistant(n){
       if(((wx2*3+wy*7)%9)<3+n*4)ctx.fillRect(wx2,wy,4.6,6);
     ctx.fillStyle=mixA('#2C3757','#0E1626',n,.9);
   }
+  /* recognizable Qingdao silhouettes on the skyline: red sculpture + lighthouse */
+  const silX=((W*.86-off*1.6)%(W+300)+W+300)%(W+300)-150;
+  ctx.strokeStyle='rgba(190,40,40,'+(.55-.3*n)+')';ctx.lineWidth=7;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(silX,base);ctx.bezierCurveTo(silX-26,base-44,silX+24,base-58,silX+4,base-92);ctx.stroke();
+  const lhX=((W*.10-off*1.6)%(W+300)+W+300)%(W+300)-150;
+  ctx.fillStyle=mixA('#1E2A44','#0B1322',n,.95);
+  ctx.beginPath();ctx.moveTo(lhX-9,base);ctx.lineTo(lhX-5,base-74);ctx.lineTo(lhX+5,base-74);ctx.lineTo(lhX+9,base);ctx.closePath();ctx.fill();
+  ctx.fillRect(lhX-8,base-84,16,11);
+  drawGlow(lhX,base-79,34+22*n,'#FDE68A',.35+.5*n);
   /* sunset glow band on horizon */
   const hg=ctx.createLinearGradient(0,base-120,0,base+30);
   hg.addColorStop(0,'rgba(245,158,11,0)');
@@ -2846,8 +3162,12 @@ function draw(){
   const lookX=player.moving?Math.cos(player.face)*72:0;
   const lookY=player.moving?Math.sin(player.face)*46:0;
   camLook.x+=(lookX-camLook.x)*.045;camLook.y+=(lookY-camLook.y)*.045;
-  const tx=clamp(player.x+camLook.x-W/2,0,Math.max(0,WORLD.w-W));
-  const ty=clamp(player.y+camLook.y-H/2,0,Math.max(0,WORLD.h-H));
+  let tx=clamp(player.x+camLook.x-W/2,0,Math.max(0,WORLD.w-W));
+  let ty=clamp(player.y+camLook.y-H/2,0,Math.max(0,WORLD.h-H));
+  if(state==='start'&&!reducedMotion){ /* slow living-cover pan */
+    tx=clamp(tx+Math.sin(tGlobal*.07)*54,0,Math.max(0,WORLD.w-W));
+    ty=clamp(ty+Math.cos(tGlobal*.055)*20,0,Math.max(0,WORLD.h-H));
+  }
   if(reducedMotion||Math.hypot(tx-cam.x,ty-cam.y)>900){cam.x=tx;cam.y=ty;}
   else{cam.x+=(tx-cam.x)*.085;cam.y+=(ty-cam.y)*.085;}
   /* dusk sky backdrop (visible past world edges) */
@@ -2881,8 +3201,8 @@ function draw(){
   npcs.forEach(npc=>{if(inView(npc.x,npc.y,140))render.push({y:npc.y+20,
     f:()=>drawPerson(npc.x,npc.y,npc.color,npc.dir,Math.abs(Math.sin(npc.phase))*3,npc.name)});});
   render.push({y:player.y+20,
-    f:()=>drawPerson(player.x,player.y,'#6366F1',player.dir,
-      player.moving?Math.abs(Math.sin(player.walkP))*4:Math.sin(tGlobal*2)*1.2,'你',true)});
+    f:()=>{drawBicycle();drawPerson(player.x,player.y,'#6366F1',player.dir,
+      player.moving?Math.abs(Math.sin(player.walkP))*4:Math.sin(tGlobal*2)*1.2,bikeOn?'你 · 骑行中':'你',true);}});
   render.sort((a,b)=>a.y-b.y);
   render.forEach(r=>r.f());
 
@@ -2895,24 +3215,48 @@ function draw(){
     ctx.beginPath();ctx.arc(c.x,c.y,c.r,0,6.29);ctx.fill();ctx.restore();
   });
 
-  /* lit landmark beacons: glow + light beam */
+  /* landmark beacon beams: lit = tall gold pillar, current objective =
+     pulsing amber pillar with rising rings, other unlit = faint short beam.
+     Layered translucent polygons (no per-frame gradients) so goals read
+     from across the map and in screenshots. */
+  const objNow=state==='playing'?getObjective():null;
   LANDMARKS.forEach(l=>{
-    if(!visited.has(l.id))return;
-    const flick=.85+Math.sin(tGlobal*5+l.x)*.15;
-    const bg2=ctx.createRadialGradient(l.x,l.y-60,4,l.x,l.y-60,150);
-    bg2.addColorStop(0,'rgba(253,214,120,'+(.55*flick)+')');
-    bg2.addColorStop(1,'rgba(253,214,120,0)');
-    ctx.fillStyle=bg2;ctx.beginPath();ctx.arc(l.x,l.y-60,150,0,6.29);ctx.fill();
-    const beam=ctx.createLinearGradient(0,l.y-60,0,l.y-330);
-    beam.addColorStop(0,'rgba(253,230,138,'+(.5*flick)+')');
-    beam.addColorStop(1,'rgba(253,230,138,0)');
-    ctx.fillStyle=beam;
-    ctx.beginPath();ctx.moveTo(l.x-13,l.y-58);ctx.lineTo(l.x+13,l.y-58);
-    ctx.lineTo(l.x+42,l.y-330);ctx.lineTo(l.x-42,l.y-330);ctx.closePath();ctx.fill();
+    if(!inView(l.x,l.y,520))return;
+    const lit=visited.has(l.id);
+    const isObj=objNow&&objNow.kind==='landmark'&&objNow.id===l.id;
+    const pulse=.82+Math.sin(tGlobal*3.2+l.x*.01)*.18;
+    const hgt=lit?460:isObj?410:170;
+    const baseA=lit?.20:isObj?.17*pulse:.055;
+    const col=lit?'253,214,120':isObj?'245,158,11':'148,184,220';
+    drawGlow(l.x,l.y-60,lit?170:isObj?130:70,lit?'#FDD678':isObj?'#F59E0B':'#94B8DC',lit?.5:isObj?.42*pulse:.16);
+    for(let layer=0;layer<3;layer++){
+      const bw=(lit?46:isObj?38:24)*(1-layer*.3),tw=bw*(lit?2.1:1.7);
+      ctx.fillStyle='rgba('+col+','+(baseA*(1-layer*.32))+')';
+      ctx.beginPath();
+      ctx.moveTo(l.x-bw/2,l.y-54);ctx.lineTo(l.x+bw/2,l.y-54);
+      ctx.lineTo(l.x+tw/2,l.y-54-hgt);ctx.lineTo(l.x-tw/2,l.y-54-hgt);
+      ctx.closePath();ctx.fill();
+    }
+    /* bright core line + floating orb */
+    ctx.strokeStyle='rgba(255,243,214,'+(lit?.55:isObj?.5*pulse:.14)+')';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(l.x,l.y-54);ctx.lineTo(l.x,l.y-54-hgt);ctx.stroke();
+    const orbY=l.y-92-Math.sin(tGlobal*2.1+l.x)*7;
+    drawGlow(l.x,orbY,lit?44:32,'#FDE68A',lit?.8:isObj?.75*pulse:.25);
+    ctx.fillStyle=lit||isObj?'#FFF3D6':'rgba(226,238,255,.8)';
+    ctx.beginPath();ctx.arc(l.x,orbY,lit?6:5,0,6.29);ctx.fill();
+    if(isObj&&!reducedMotion){
+      /* rings rising up the objective beam: unmissable direction cue */
+      for(let rI=0;rI<3;rI++){
+        const rt=((tGlobal*.32+rI/3)%1),ry=l.y-70-rt*(hgt-90);
+        ctx.strokeStyle='rgba(253,230,138,'+(.65*(1-rt))+')';ctx.lineWidth=2.4;
+        ctx.beginPath();ctx.ellipse(l.x,ry,16+rt*30,(16+rt*30)*.34,0,0,6.29);ctx.stroke();
+      }
+    }
   });
   crabs.forEach(c=>{if(inView(c.x,c.y,120))drawCrab(c);});
   drawDynamic();
   drawSpotMarkers();
+  drawMicroPlaces();
   drawLandmarkPins();
   drawQuestMarks();
   /* route arrow: manual waypoint if set, else current objective */
@@ -2981,18 +3325,21 @@ function draw(){
   }
   /* particles: bursts + fireflies (brighter at night) */
   bursts.forEach(b=>{if(!inView(b.x,b.y,80))return;
-    ctx.globalAlpha=1-b.t/b.life;ctx.fillStyle=b.color;
-    ctx.shadowColor=b.color;ctx.shadowBlur=b.dust?0:10;
-    ctx.beginPath();ctx.arc(b.x,b.y,b.r*(b.dust?1+b.t*1.6:1),0,6.29);ctx.fill();
-    ctx.globalAlpha=1;ctx.shadowBlur=0;
+    const ba=1-b.t/b.life,br=b.r*(b.dust?1+b.t*1.6:1);
+    if(!b.dust){ctx.globalAlpha=ba*.28;ctx.fillStyle=b.color;
+      ctx.beginPath();ctx.arc(b.x,b.y,br*2.6,0,6.29);ctx.fill();}
+    ctx.globalAlpha=ba;ctx.fillStyle=b.color;
+    ctx.beginPath();ctx.arc(b.x,b.y,br,0,6.29);ctx.fill();
+    ctx.globalAlpha=1;
   });
   const flyN=particleQuality==='high'?particles.length:Math.floor(particles.length*.45);
   for(let i=0;i<flyN;i++){
     const p=particles[i];if(!inView(p.x,p.y,60))continue;
     const a=(.3+.7*Math.abs(Math.sin(tGlobal*1.8+p.p)))*(.55+.65*n);
+    ctx.fillStyle='rgba(253,230,138,'+(Math.min(1,a)*.26)+')';
+    ctx.beginPath();ctx.arc(p.x,p.y,6*p.s,0,6.29);ctx.fill();
     ctx.fillStyle='rgba(253,230,138,'+Math.min(1,a)+')';
-    ctx.shadowColor='#FDE68A';ctx.shadowBlur=9;
-    ctx.beginPath();ctx.arc(p.x,p.y,2.2*p.s,0,6.29);ctx.fill();ctx.shadowBlur=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,2.2*p.s,0,6.29);ctx.fill();
   }
   /* gulls */
   ctx.strokeStyle='rgba(241,245,249,'+(.9-.45*n)+')';ctx.lineWidth=2.4;ctx.lineCap='round';
@@ -3023,9 +3370,12 @@ function draw(){
   }
   drawForeground(n);
   drawOverlays(n);
-
-  drawMinimap();
-  drawCompass();
+  drawObjectiveEdgeMarker();
+  /* minimap/compass at ~20Hz, skipped on cover & clean view: saves a full
+     redraw of two canvases on most frames with no visible loss */
+  if(state!=='start'&&!cleanView&&tGlobal-miniDrawAt>=.05){
+    miniDrawAt=tGlobal;drawMinimap();drawCompass();
+  }
 }
 
 /* Cached full-screen grading overlay (vignette + dusk/night grade + sheen).
@@ -3057,6 +3407,35 @@ function drawOverlays(n){
   ctx.drawImage(overlayC,0,0);
 }
 
+/* Screen-edge objective marker: when the current goal is off-screen, a
+   pulsing pin clings to the nearest edge so the next step is always clear. */
+function drawObjectiveEdgeMarker(){
+  if(state!=='playing'||cleanView||mapOpen||shopOpen||albumOpen||dialogOpen)return;
+  const o=getObjective();if(!o)return;
+  const sx=o.x-cam.x,sy=o.y-cam.y;
+  if(sx>-40&&sx<W+40&&sy>-40&&sy<H+40)return; /* on screen: beam + pin suffice */
+  const ex=clamp(sx,74,W-74),ey=clamp(sy,150,H-116);
+  const ang=Math.atan2(sy-ey,sx-ex),pulse=1+Math.sin(tGlobal*5)*.13;
+  ctx.save();ctx.translate(ex,ey);
+  drawGlow(0,0,54,'#F59E0B',.55);
+  ctx.strokeStyle='rgba(253,230,138,.85)';ctx.lineWidth=2.2;
+  ctx.beginPath();ctx.arc(0,0,24*pulse,0,6.29);ctx.stroke();
+  ctx.fillStyle='#F59E0B';ctx.beginPath();ctx.arc(0,0,19,0,6.29);ctx.fill();
+  ctx.fillStyle='#0F172A';ctx.font='bold 15px sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.icon,0,1);
+  ctx.save();ctx.rotate(ang);ctx.translate(34,0);
+  ctx.fillStyle='#FDE68A';ctx.beginPath();
+  ctx.moveTo(10,0);ctx.lineTo(-6,-7);ctx.lineTo(-2,0);ctx.lineTo(-6,7);ctx.closePath();ctx.fill();
+  ctx.restore();
+  const label=o.name+' '+o.dist+'m';
+  ctx.font='bold 13px sans-serif';
+  const lw=ctx.measureText(label).width+18;
+  ctx.fillStyle='rgba(15,23,42,.88)';roundRect(-lw/2,28,lw,24,12);ctx.fill();
+  ctx.strokeStyle='rgba(245,158,11,.75)';ctx.lineWidth=1.4;roundRect(-lw/2,28,lw,24,12);ctx.stroke();
+  ctx.fillStyle='#FDE68A';ctx.fillText(label,0,41);
+  ctx.restore();
+}
+
 /* ================= Minimap + compass ================= */
 function drawMinimap(){
   const mw=190,mh=128,sx=mw/WORLD.w,sy=mh/WORLD.h;
@@ -3082,6 +3461,11 @@ function drawMinimap(){
     mmx.save();mmx.translate(KITE_POS.x*sx,KITE_POS.y*sy);mmx.rotate(Math.PI/4);
     mmx.fillRect(-3,-3,6,6);mmx.restore();
   }
+  MICRO_PLACES.forEach(m=>{
+    mmx.fillStyle=microGot.has(m.id)?'#34D399':'#2DD4BF';
+    mmx.beginPath();mmx.arc(m.x*sx,m.y*sy,2.8,0,6.29);mmx.fill();
+    mmx.strokeStyle='rgba(15,23,42,.85)';mmx.lineWidth=1;mmx.stroke();
+  });
   LANDMARKS.forEach(l=>{
     mmx.fillStyle=visited.has(l.id)?'#34D399':'#F59E0B';
     mmx.beginPath();mmx.arc(l.x*sx,l.y*sy,4.4,0,6.29);mmx.fill();
@@ -3163,6 +3547,1239 @@ function loop(now){
 renderAchievements();
 updateHUD();
 requestAnimationFrame(loop);
+/* ===== Round2+ broad systems layer: weather/market/favor/craft/photo-score/sets/bus/kite ===== */
+const WEATHERS=[{id:'sun',name:'晴·海风',fish:1,photo:20,market:1},{id:'cloud',name:'多云',fish:1.1,photo:10,market:1.05},{id:'fog',name:'海雾',fish:1.25,photo:35,market:.95},{id:'rain',name:'阵雨',fish:1.4,photo:5,market:1.2}];
+const GOODS=[{id:'fish',name:'鲜鱼',base:18},{id:'shell',name:'贝壳工艺品',base:26},{id:'beer',name:'散啤',base:12},{id:'clam',name:'辣炒蛤蜊',base:22},{id:'photo',name:'明信片',base:15}];
+const RECIPES=[
+ {id:'grill',name:'烤鲅鱼',need:{fish:1},desc:'鱼×1 → 食物+1，食用精力+30',kind:'food'},
+ {id:'soup',name:'海鲜汤',need:{fish:2},desc:'鱼×2 → 食物+2，食用精力+30',kind:'food',out:2},
+ {id:'windchime',name:'贝壳风铃',need:{shell:3},desc:'壳×3 → 工艺品+1，市集高价卖',kind:'craft'},
+ {id:'necklace',name:'海星项链',need:{shell:2,fish:1},desc:'壳×2+鱼×1 → 工艺品+1',kind:'craft'},
+ {id:'postcard',name:'暮色明信片',need:{},desc:'摄影分≥100 → 工艺品+1',kind:'craft',photo:100},
+ {id:'feast',name:'青岛全家福宴',need:{fish:2,shell:2},desc:'鱼×2+壳×2 → 食物+3',kind:'food',out:3},
+ {id:'beerclam',name:'啤酒蛤蜊锅',need:{fish:1,shell:1},desc:'鱼×1+壳×1 → 食物+2，食用精力+30',kind:'food',out:2},
+ {id:'shellframe',name:'贝壳相框',need:{shell:2},desc:'壳×2 → 工艺品+1，市集高价卖',kind:'craft'}];
+const BUS_STOPS=[{name:'栈桥站',x:520,y:980},{name:'八大关站',x:950,y:700},{name:'五四广场站',x:1650,y:920},{name:'啤酒街站',x:2050,y:560}];
+const SETS=[{id:'shellset',name:'贝壳套装',test:()=>shellGot>=12},{id:'starset',name:'金海星套装',test:()=>starGot>=6},{id:'photoset',name:'暮色相册套装',test:()=>photoGot>=5},{id:'placeset',name:'十八地点套装',test:()=>placeCount()>=18}];
+let SYS=null;
+function freshSys(){return {weather:0,weatherSeen:[0],prices:GOODS.map(g=>g.base),favor:{},inv:{fish:0,shell:0,food:0,craft:0},photoScore:0,photoGrades:[],trades:0,crafted:0,kiteWins:0,busRides:0,setsDone:[],lastFish:0,lastShell:0,lastPhoto:0,talkCd:{}};}
+function saveSys(){try{localStorage.setItem('qingdaoDuskSys',JSON.stringify(SYS));}catch(e){}}
+function loadSys(){try{const d=JSON.parse(localStorage.getItem('qingdaoDuskSys')||'null');if(d&&d.inv&&d.prices)return Object.assign(freshSys(),d);}catch(e){}return freshSys();}
+SYS=loadSys();
+function sysWeather(){return WEATHERS[SYS.weather%4];}
+function dayPhaseName(){const m=elapsed/60;return m<2?'黄昏':m<4?'入夜':m<7?'夜市':m<10?'深夜':'午夜';}
+function favorTotal(){return Object.values(SYS.favor).reduce((a,b)=>a+b,0);}
+function sysAch(id){if(typeof unlockAch==='function')unlockAch(id);}
+function renderSysHUD(){
+  const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==String(v))e.textContent=v;};
+  set('weatherState',sysWeather().name);set('dayPhase',dayPhaseName());
+  set('favorTotal',favorTotal()+'/60');
+  set('invState','鱼'+SYS.inv.fish+'·壳'+SYS.inv.shell+'·食'+SYS.inv.food+'·艺'+SYS.inv.craft);
+  set('photoScore',SYS.photoScore);set('setState',SYS.setsDone.length+'/4');
+  const t=document.getElementById('sysTicker');
+  if(t)t.textContent='天气 '+sysWeather().name+'（钓鱼×'+sysWeather().fish+'）· '+currentTide().name+' · 市集 鲜鱼'+SYS.prices[0]+' 工艺品'+SYS.prices[1]+' 蛤蜊'+SYS.prices[3]+' · 好感'+favorTotal()+' · 套装'+SYS.setsDone.length+'/4 · L日志 K制作 G风筝 V巴士 X复制 U档案 H帮助';
+}
+const _updateHUD=updateHUD;updateHUD=function(){_updateHUD();renderSysHUD();};
+const _reset=reset;reset=function(rd){_reset(rd);if(!rd){SYS=freshSys();saveSys();}else{SYS=loadSys();SYS.lastFish=fishGot;SYS.lastShell=shellGot;SYS.lastPhoto=photoGot;}renderSysHUD();};
+const _save=saveProgress;saveProgress=function(){_save();saveSys();};
+function toggleJournal(force){const el=document.getElementById('journalPanel');const show=typeof force==='boolean'?force:!el.classList.contains('show');el.classList.toggle('show',show);if(show)renderJournal();}
+function toggleCraft(force){const el=document.getElementById('craftPanel');const show=typeof force==='boolean'?force:!el.classList.contains('show');el.classList.toggle('show',show);if(show)renderCraft();}
+function renderJournal(){
+  const cs=chapterState();
+  const chapters=CHAPTERS.map((c,i)=>'<div>'+(i<cs.index||cs.done?'✅':i===cs.index?'▶':'○')+' 第'+(i+1)+'章 '+c.name+'：'+c.goal+'</div>').join('');
+  const favors=NPC_DEFS.map(n=>'<div>'+n.name+' '+'♥'.repeat(Math.min(5,Math.floor((SYS.favor[n.id]||0)/2)))+' '+(SYS.favor[n.id]||0)+'/10</div>').join('');
+  const sets=SETS.map(s=>'<div>'+(SYS.setsDone.includes(s.id)?'✅':'○')+' '+s.name+'</div>').join('');
+  const prices=GOODS.map((g,i)=>'<div>'+g.name+' '+SYS.prices[i]+' 海币 '+(SYS.prices[i]>=g.base?'▲':'▼')+'</div>').join('');
+  document.getElementById('journalBody').innerHTML='<div class="sysGrid">'
+   +'<div class="sysCard"><h4>8章海岸主线</h4>'+chapters+'</div>'
+   +'<div class="sysCard"><h4>街坊好感（聊天/送礼提升）</h4>'+favors+'</div>'
+   +'<div class="sysCard"><h4>收藏套装 4套</h4>'+sets+'<div>摄影评分 '+SYS.photoScore+' 分 · '+SYS.photoGrades.join(' ')+'</div></div>'
+   +'<div class="sysCard"><h4>市集行情（30秒波动）· '+sysWeather().name+' · '+dayPhaseName()+'</h4>'+prices+'<div>观光巴士 V：4站互通，5海币/次（已乘'+SYS.busRides+'次）</div></div></div>';
+}
+function canCraft(r){if(r.photo)return SYS.photoScore>=r.photo;return Object.entries(r.need).every(([k,v])=>SYS.inv[k]>=v);}
+function doCraft(id){const r=RECIPES.find(x=>x.id===id);if(!r||!canCraft(r))return;
+  Object.entries(r.need).forEach(([k,v])=>SYS.inv[k]-=v);
+  SYS.inv[r.kind]+=(r.out||1);SYS.crafted++;addScore(120,true);gainXP(30);
+  toast('制作完成：'+r.name);beep(988,.12);if(SYS.crafted>=3)sysAch('chef');saveSys();renderCraft();updateHUD();}
+function sellGoods(kind){let gain=0;
+  if(kind==='fish'&&SYS.inv.fish>0){gain=SYS.prices[0];SYS.inv.fish--;}
+  else if(kind==='craft'&&SYS.inv.craft>0){gain=SYS.prices[1];SYS.inv.craft--;}
+  else if(kind==='food'&&SYS.inv.food>0){gain=SYS.prices[3];SYS.inv.food--;}
+  else{toast('背包里没有可卖的');return;}
+  gainCoins(gain);SYS.trades++;toast('市集卖出 +'+gain+' 海币（'+sysWeather().name+'行情）');
+  if(SYS.trades>=5)sysAch('market');saveSys();renderCraft();updateHUD();}
+function eatFood(){if(SYS.inv.food<=0){toast('没有食物，先去制作烹饪');return;}SYS.inv.food--;player.energy=clamp(player.energy+30,0,100);player.stamina=clamp(player.stamina+20,0,100);toast('吃下海边料理，精力+30');saveSys();renderCraft();updateHUD();}
+function giftNpc(){const n=npcs.map(n=>({n,d:Math.hypot(player.x-n.x,player.y-n.y)})).sort((a,b)=>a.d-b.d)[0];
+  if(!n||n.d>160){toast('靠近一位街坊再送礼');return;}
+  if(SYS.inv.craft<=0&&SYS.inv.food<=0){toast('需要工艺品或食物送礼');return;}
+  if(SYS.inv.craft>0)SYS.inv.craft--;else SYS.inv.food--;
+  SYS.favor[n.n.id]=Math.min(10,(SYS.favor[n.n.id]||0)+3);addScore(100,true);
+  toast(n.n.name+' 好感+3（'+SYS.favor[n.n.id]+'/10）');if(favorTotal()>=20)sysAch('friend');
+  saveSys();renderCraft();updateHUD();}
+function rideBus(){if(coins<5){toast('观光巴士5海币，海币不够');return;}
+  const cur=BUS_STOPS.map((s,i)=>({s,i,d:Math.hypot(player.x-s.x,player.y-s.y)})).sort((a,b)=>a.d-b.d)[0];
+  const next=BUS_STOPS[(cur.i+1)%BUS_STOPS.length];coins-=5;player.x=next.x;player.y=next.y;
+  moveTarget=null;movePath=null;SYS.busRides++;toast('观光巴士 → '+next.name+'（-5海币）');
+  if(SYS.busRides>=2)sysAch('bus');saveSys();updateHUD();}
+function renderCraft(){
+  document.getElementById('craftBody').innerHTML='<div class="sysGrid"><div class="sysCard"><h4>制作烹饪 '+RECIPES.length+'道（背包 鱼'+SYS.inv.fish+' 壳'+SYS.inv.shell+' 食'+SYS.inv.food+' 艺'+SYS.inv.craft+'）</h4>'
+   +RECIPES.map(r=>'<button class="craftBtn" '+(canCraft(r)?'':'disabled')+' onclick="doCraft(\''+r.id+'\')">'+r.name+'<br><small>'+r.desc+'</small></button>').join('')+'</div>'
+   +'<div class="sysCard"><h4>海鲜市集 · '+sysWeather().name+'行情</h4>'
+   +GOODS.map((g,i)=>'<div>'+g.name+' '+SYS.prices[i]+' 海币</div>').join('')
+   +'<button class="craftBtn" onclick="sellGoods(\'fish\')">卖鲜鱼（'+SYS.prices[0]+'）</button>'
+   +'<button class="craftBtn" onclick="sellGoods(\'craft\')">卖工艺品（'+SYS.prices[1]+'）</button>'
+   +'<button class="craftBtn" onclick="sellGoods(\'food\')">卖料理（'+SYS.prices[3]+'）</button>'
+   +'<button class="craftBtn" onclick="eatFood()">食用料理（精力+30）</button>'
+   +'<button class="craftBtn" onclick="giftNpc()">给附近街坊送礼（好感+3）</button>'
+   +'<button class="craftBtn" onclick="rideBus()">观光巴士下一站（5海币·4站）</button></div></div>';
+}
+/* kite mini-game */
+let kiteGame=null;
+function toggleKite(){const el=document.getElementById('kiteUI');
+  if(kiteGame){const pos=kiteGame.pos;kiteGame=null;el.classList.remove('show');
+    if(pos>=42&&pos<=58){SYS.kiteWins++;addScore(200,true);gainCoins(15);toast('风筝稳稳升空！+200分（成功'+SYS.kiteWins+'次）');if(SYS.kiteWins>=3)sysAch('kite');}
+    else toast('风筝晃了一下，再试一次（G）');saveSys();updateHUD();return;}
+  kiteGame={pos:0,dir:1};el.classList.add('show');}
+setInterval(()=>{if(kiteGame){kiteGame.pos+=kiteGame.dir*2.2;if(kiteGame.pos>98||kiteGame.pos<0)kiteGame.dir*=-1;
+  const m=document.getElementById('kiteMark');if(m)m.style.left=kiteGame.pos+'%';}},30);
+/* systems tick: inventory sync, weather, market, favor, sets, events */
+let sysTickN=0;
+setInterval(()=>{if(state!=='playing')return;sysTickN++;
+  if(fishGot>SYS.lastFish){SYS.inv.fish+=fishGot-SYS.lastFish;SYS.lastFish=fishGot;}
+  if(shellGot>SYS.lastShell){SYS.inv.shell+=shellGot-SYS.lastShell;SYS.lastShell=shellGot;}
+  if(photoGot>SYS.lastPhoto){SYS.lastPhoto=photoGot;const sc=60+sysWeather().photo+Math.round(night*30)+Math.floor(Math.random()*25)+(window.QD_CAM_BONUS||0);
+    SYS.photoScore+=sc;SYS.photoGrades.push(sc>=110?'S':sc>=85?'A':'B');
+    setTimeout(()=>toast('摄影评分 +'+sc+'（'+SYS.photoGrades[SYS.photoGrades.length-1]+'级·'+sysWeather().name+'）总分'+SYS.photoScore),600);
+    if(SYS.photoScore>=400)sysAch('lens');}
+  if(sysTickN%90===0){SYS.weather=(SYS.weather+1+Math.floor(Math.random()*2))%4;
+    if(!SYS.weatherSeen.includes(SYS.weather))SYS.weatherSeen.push(SYS.weather);
+    toast('天气变化：'+sysWeather().name+'（钓鱼×'+sysWeather().fish+'，市集行情随之波动）');
+    if(SYS.weatherSeen.length>=3)sysAch('weather');}
+  if(sysTickN%30===0){SYS.prices=GOODS.map(g=>Math.max(5,Math.round(g.base*sysWeather().market*(0.8+Math.random()*0.5))));
+    if(Math.random()<.35)toast('市集行情更新：鲜鱼'+SYS.prices[0]+' 工艺品'+SYS.prices[1]+'（K打开制作市集）');}
+  if(dialogOpen){const n=npcs.map(n=>({n,d:Math.hypot(player.x-n.x,player.y-n.y)})).sort((a,b)=>a.d-b.d)[0];
+    if(n&&n.d<140&&elapsed-(SYS.talkCd[n.n.id]||-99)>20){SYS.talkCd[n.n.id]=elapsed;
+      SYS.favor[n.n.id]=Math.min(10,(SYS.favor[n.n.id]||0)+1);
+      if(favorTotal()>=20)sysAch('friend');}}
+  SETS.forEach(s=>{if(!SYS.setsDone.includes(s.id)&&s.test()){SYS.setsDone.push(s.id);
+    addScore(500,true);gainCoins(50);toast('收藏套装集齐：'+s.name+' +500分 +50海币');
+    if(SYS.setsDone.length>=2)sysAch('sets');}});
+  if(sysTickN%75===0&&Math.random()<.6){const ev=['海鸥群掠过栈桥，拍照有机会高分','夜市人气上涨，市集价格走高','退潮礁石露出，贝壳更显眼','街头艺人在五四广场开演'][Math.floor(Math.random()*4)];
+    toast('随机事件：'+ev);}
+  saveSys();renderSysHUD();
+},1000);
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if(k==='l'&&(state==='playing'||state==='paused'))toggleJournal();
+  if(k==='k'&&(state==='playing'||state==='paused'))toggleCraft();
+  if(k==='g'&&state==='playing'&&!e.repeat)toggleKite();
+  if(k==='v'&&state==='playing'&&!e.repeat)rideBus();
+  if(k==='escape'){toggleJournal(false);toggleCraft(false);if(kiteGame){kiteGame=null;document.getElementById('kiteUI').classList.remove('show');}}});
+document.getElementById('actJournal').onclick=()=>toggleJournal();
+document.getElementById('actCraft').onclick=()=>toggleCraft();
+document.getElementById('actKite').onclick=()=>{if(state==='playing')toggleKite();};
+/* map density: bus stops + weather legend overlay */
+const _drawWorldMap=drawWorldMap;drawWorldMap=function(){_drawWorldMap();
+  const c=document.getElementById('mapCanvas'),g=c.getContext('2d');
+  BUS_STOPS.forEach(s=>{const x=s.x/WORLD.w*c.width,y=s.y/WORLD.h*c.height;
+    g.fillStyle='#F59E0B';g.beginPath();g.arc(x,y,9,0,6.29);g.fill();
+    g.fillStyle='#111827';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('巴',x,y+4);
+    g.fillStyle='#FDE68A';g.font='12px sans-serif';g.fillText(s.name,x,y-14);});
+  g.fillStyle='rgba(10,20,35,.85)';g.fillRect(14,c.height-44,430,32);
+  g.fillStyle='#FDE68A';g.font='13px sans-serif';g.textAlign='left';
+  g.fillText('天气 '+sysWeather().name+' · '+currentTide().name+' · 巴士4站(V) · 好感'+favorTotal()+' · 套装'+SYS.setsDone.length+'/4',24,c.height-23);};
+renderSysHUD();
+
 </script>
+<style>
+/* ===== v3.0 完全版 · 复制中心 / 个人档案 / 帮助 / 截图 ===== */
+#toolbox{position:fixed;left:16px;bottom:16px;z-index:8;display:flex;flex-direction:column;gap:8px;transition:opacity .45s ease}
+.tbBtn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;color:#FDE68A;background:rgba(13,20,38,.86);border:1px solid rgba(253,230,138,.32);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;transition:transform .15s,border-color .15s,background .15s;font-family:var(--font);white-space:nowrap}
+.tbBtn:hover{transform:translateX(3px);border-color:var(--amber2);background:rgba(245,158,11,.24);color:#fff}
+.tbBtn .ic{font-size:15px;line-height:1}
+.tbBtn kbd{font-size:10px;padding:1px 5px;margin:0 0 0 auto}
+body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!important}
+.v3note{margin:12px 0 0;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.9}
+.v3note b{color:var(--amber-soft)}
+.v3note kbd{font-size:11px;padding:1px 6px}
+.qdWrap{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,24,.66);backdrop-filter:blur(5px)}
+.qdWrap.show{display:flex}
+.qdPanel{width:min(920px,96vw);max-height:92vh;overflow:auto;padding:22px 26px;background:linear-gradient(180deg,rgba(20,30,51,.985),rgba(11,18,32,.985));border:1px solid rgba(253,230,138,.35);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.12);animation:qdPop .22s cubic-bezier(.2,1.3,.4,1)}
+@keyframes qdPop{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.qdPanel h3{font-family:var(--serif);font-size:24px;letter-spacing:4px;text-align:center;color:var(--amber-soft);margin:0 0 4px}
+.qdSub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px}
+.qdGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.qdCard{background:rgba(255,255,255,.055);border:1px solid rgba(253,230,138,.22);border-radius:14px;padding:13px 14px}
+.qdCard h4{margin:0 0 8px;color:#FDE68A;font-size:14.5px;letter-spacing:1px}
+.qdCard p{margin:0 0 8px;color:var(--muted);font-size:12.5px;line-height:1.65}
+.qdBtn{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 4px 0;padding:8px 13px;border-radius:10px;font-size:13px;font-weight:700;color:#FFF7ED;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.45);cursor:pointer;font-family:var(--font);transition:background .15s,transform .15s}
+.qdBtn:hover{background:rgba(245,158,11,.34);transform:translateY(-1px)}
+.qdBtn.alt{background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.45);color:#CCFBF1}
+.qdBtn.alt:hover{background:rgba(45,212,191,.28)}
+.qdBtn:active{transform:translateY(0)}
+.qdText{width:100%;min-height:76px;border-radius:10px;border:1px solid rgba(253,230,138,.3);background:rgba(8,12,24,.72);color:#E2E8F0;font:12px/1.55 Consolas,monospace;padding:8px 10px;resize:vertical;outline:none;margin-top:6px}
+.qdText:focus{border-color:var(--amber2)}
+.qdStat{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(244,239,230,.12);font-size:13.5px}
+.qdStat:last-child{border-bottom:0}
+.qdStat b{color:#FDE68A;font-variant-numeric:tabular-nums}
+.qdBar{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}
+.qdBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--amber2));transition:width .3s ease}
+.qdProg{margin:8px 0}
+.qdProg .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.qdProg .lbl b{color:#FDE68A}
+.qdShot{max-width:100%;border-radius:10px;border:1px solid rgba(253,230,138,.3);margin-top:8px;display:none}
+.qdKeys{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13.5px;color:#CBD5E1}
+.qdKeys div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.qdKeys kbd{flex:none}
+.qdFoot{text-align:center;margin-top:14px}
+.qdBadge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:1px;color:#0F172A;background:linear-gradient(92deg,#FDE68A,#F59E0B);margin-left:8px;vertical-align:middle}
+@media (max-width:640px){#toolbox{left:8px;bottom:8px;gap:5px}.tbBtn{padding:6px 9px;font-size:12px}.tbBtn .lbl{display:none}.qdKeys{grid-template-columns:1fr}.qdPanel{padding:16px 14px}}
+</style>
+
+<div id="toolbox">
+  <button class="tbBtn" id="tbCopy" title="复制中心（X）"><span class="ic">📋</span><span class="lbl">复制中心</span><kbd>X</kbd></button>
+  <button class="tbBtn" id="tbProfile" title="个人档案（U）"><span class="ic">🏅</span><span class="lbl">个人档案</span><kbd>U</kbd></button>
+  <button class="tbBtn" id="tbHelp" title="帮助（H）"><span class="ic">❓</span><span class="lbl">帮助</span><kbd>H</kbd></button>
+  <button class="tbBtn" id="tbShot" title="下载截图（Y）"><span class="ic">📷</span><span class="lbl">截图</span><kbd>Y</kbd></button>
+</div>
+
+<div id="copyPanel" class="qdWrap">
+  <div class="qdPanel">
+    <h3>复制中心 <span class="qdBadge">v3.0</span></h3>
+    <div class="qdSub">存档码 · 分享文案 · 截图 · 数据导出 —— 一键复制到剪贴板</div>
+    <div class="qdGrid">
+      <div class="qdCard">
+        <h4>💾 存档码</h4>
+        <p>把当前进度（含系统数据、最佳纪录）压成一段文本，发给朋友或换设备继续玩。</p>
+        <button class="qdBtn" id="cpSaveCode">复制存档码</button>
+        <button class="qdBtn alt" id="cpImport">导入存档码</button>
+        <button class="qdBtn alt" id="cpSaveNow">立即保存进度</button>
+        <textarea class="qdText" id="cpCodeBox" placeholder="在这里粘贴存档码（QD3.…），再点「导入存档码」"></textarea>
+        <div class="qdSub" id="cpSaveInfo" style="text-align:left;margin:8px 0 0"></div>
+      </div>
+      <div class="qdCard">
+        <h4>📣 分享与文本</h4>
+        <p>生成一段带成绩的分享文案，或复制当前状态、成就清单、收藏册。</p>
+        <button class="qdBtn" id="cpShare">复制分享文案</button>
+        <button class="qdBtn" id="cpReport">复制完整战报</button>
+        <button class="qdBtn alt" id="cpState">复制当前状态</button>
+        <button class="qdBtn alt" id="cpAch">复制成就清单</button>
+        <button class="qdBtn alt" id="cpAlbum">复制收藏册</button>
+      </div>
+      <div class="qdCard">
+        <h4>📷 截图</h4>
+        <p>把当前画面存成 PNG：可复制到剪贴板，或直接下载。按 P 可先隐藏界面。</p>
+        <button class="qdBtn" id="cpShotCopy">复制截图到剪贴板</button>
+        <button class="qdBtn alt" id="cpShotDl">下载截图 PNG</button>
+        <img class="qdShot" id="cpShotPreview" alt="screenshot preview">
+      </div>
+      <div class="qdCard">
+        <h4>🧾 数据</h4>
+        <p>导出全部数据 JSON，或下载存档文件备份。</p>
+        <button class="qdBtn" id="cpJson">复制全部数据 JSON</button>
+        <button class="qdBtn alt" id="cpDlJson">下载存档 JSON</button>
+      </div>
+    </div>
+    <div class="qdFoot"><button class="qdBtn alt" id="cpClose">关闭（Esc / X）</button></div>
+  </div>
+</div>
+
+<div id="profilePanel" class="qdWrap">
+  <div class="qdPanel">
+    <h3>个人档案 <span class="qdBadge">v3.0</span></h3>
+    <div class="qdSub">青岛暮色 · 你的漫游记录</div>
+    <div id="profileBody"></div>
+    <div class="qdFoot"><button class="qdBtn alt" id="profileClose">关闭（Esc / U）</button></div>
+  </div>
+</div>
+
+<div id="helpPanel" class="qdWrap">
+  <div class="qdPanel">
+    <h3>帮助 · 操作指南</h3>
+    <div class="qdSub">青岛暮色 v3.0 完全版</div>
+    <div class="qdCard">
+      <h4>⌨️ 键盘</h4>
+      <div class="qdKeys">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 / 点击 移动</div>
+        <div><kbd>Shift</kbd> 疾跑（耗体力）</div>
+        <div><kbd>E</kbd> / <kbd>空格</kbd> 互动 · 钓鱼提竿 · 赶螃蟹</div>
+        <div><kbd>F</kbd> 在拍照点拍照</div>
+        <div><kbd>B</kbd> 上 / 下自行车（速度×1.9）</div>
+        <div><kbd>M</kbd> 世界地图（点地标设路标）</div>
+        <div><kbd>Tab</kbd> 成就 · <kbd>C</kbd> 收藏册</div>
+        <div><kbd>L</kbd> 任务日志 · <kbd>K</kbd> 制作市集</div>
+        <div><kbd>G</kbd> 放风筝 · <kbd>V</kbd> 观光巴士</div>
+        <div><kbd>P</kbd> 净屏截图模式</div>
+        <div><kbd>X</kbd> 复制中心 · <kbd>U</kbd> 个人档案</div>
+        <div><kbd>H</kbd> 帮助 · <kbd>Y</kbd> 下载截图</div>
+        <div><kbd>Esc</kbd> 暂停 / 关闭面板</div>
+        <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 对话选项</div>
+      </div>
+    </div>
+    <div class="qdCard" style="margin-top:12px">
+      <h4>💡 小贴士</h4>
+      <p>· 退潮 / 低潮时贝壳更醒目，钓鱼海币与经验 +50%。<br>· 走近微地点自动打卡；跟随金色箭头与光柱找目标。<br>· 天气每 90 秒变化，影响钓鱼、摄影评分与市集行情。<br>· 制作料理可恢复精力；给街坊送礼提升好感。<br>· 存档每 8 秒自动保存；用复制中心的存档码可备份 / 迁移进度。</p>
+    </div>
+    <div class="qdCard" style="margin-top:12px">
+      <h4>🆕 v3.0 完全版新增</h4>
+      <p>· <b>复制中心</b>（X）：存档码复制 / 导入、分享文案、完整战报、当前状态、成就清单、收藏册、全部数据 JSON、截图复制与下载、立即保存。<br>· <b>个人档案</b>（U）：收集进度条、漫游数据、街坊好感、8 章主线进度。<br>· <b>帮助</b>（H）：完整键位表与小贴士。<br>· <b>一键截图</b>（Y）：下载当前画面 PNG；复制中心内可复制到剪贴板。<br>· 新增 4 个成就（分享达人 / 存档大师 / 截图达人 / 档案管理员）与 2 道新料理（啤酒蛤蜊锅 / 贝壳相框），成就总数 22、料理 8 道。<br>· 修复成就提示与制作面板的计数显示。</p>
+    </div>
+    <div class="qdFoot"><button class="qdBtn alt" id="helpClose">关闭（Esc / H）</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function isOpen(id){var el=$(id);return !!(el&&el.classList.contains('show'));}
+  function anyOpen(){return isOpen('copyPanel')||isOpen('profilePanel')||isOpen('helpPanel')||!!(window.QD_V4&&window.QD_V4.anyOpen());}
+  function closeAll(){['copyPanel','profilePanel','helpPanel'].forEach(function(id){var el=$(id);if(el)el.classList.remove('show');});if(window.QD_V4)window.QD_V4.closeAll();}
+  function show(id){closeAll();var el=$(id);if(el)el.classList.add('show');}
+  function toggle(id){if(isOpen(id)){closeAll();return false;}show(id);return true;}
+
+  function stats(){
+    var w=sysWeather(),t=currentTide();
+    return {
+      score:score|0,level:level|0,coins:coins|0,time:fmtTime(elapsed),
+      places:placeCount(),landmarks:visited.size,micro:microGot.size,shells:shellGot,stars:starGot,
+      photos:photoGot,fish:fishGot,ach:achGot.size,achTotal:ACH_DEFS.length,
+      sets:SYS.setsDone.length,favor:favorTotal(),memories:memories.size,
+      weather:w.name,tide:t.name,phase:dayPhaseName(),quests:questsDone()
+    };
+  }
+
+  function fallbackCopy(text){
+    try{
+      var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.left='-9999px';ta.style.top='0';
+      document.body.appendChild(ta);ta.focus();ta.select();
+      var ok=document.execCommand('copy');ta.remove();return ok;
+    }catch(e){return false;}
+  }
+  function copyText(text,label,achId){
+    var done=function(ok){
+      if(ok){toast('已复制：'+label);if(achId){try{unlockAch(achId);}catch(e){}}}
+      else{
+        var box=$('cpCodeBox');
+        if(box&&isOpen('copyPanel')){box.value=text;box.focus();box.select();}
+        toast('浏览器未授权剪贴板：文本已放进输入框，按 Ctrl+C 复制');
+      }
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallbackCopy(text));});
+    }else done(fallbackCopy(text));
+  }
+  function dl(name,blob){
+    try{
+      var a=document.createElement('a');var url=URL.createObjectURL(blob);
+      a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+    }catch(e){toast('下载失败');}
+  }
+
+  function buildSave(){
+    return {
+      version:2,savedAt:Date.now(),
+      visited:Array.from(visited),shells:shells.map(function(x){return x.got;}),stars:starfish.map(function(x){return x.got;}),
+      photos:PHOTO_SPOTS.map(function(x){return !!x.taken;}),quests:quests,score:score,coins:coins,level:level,xp:xp,xpNext:xpNext,
+      shellGot:shellGot,starGot:starGot,photoGot:photoGot,fishGot:fishGot,crabsShooed:crabsShooed,elapsed:Math.floor(elapsed),
+      px:Math.round(player.x),py:Math.round(player.y),ach:Array.from(achGot),
+      kiteGot:kiteGot,hasBeer:hasBeer,sprintTime:Math.floor(sprintTime),
+      memories:Array.from(memories),objective:objective,tutorialDone:tutorialDone,tutorialStep:hintStep,won:won,
+      micro:Array.from(microGot),bikeOn:bikeOn,npcChoiceRewarded:Array.from(npcChoiceRewarded)
+    };
+  }
+  function saveCode(){
+    var payload={v:3,t:Date.now(),save:buildSave(),sys:SYS,best:loadBest()};
+    return 'QD3.'+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  }
+  function importCode(code){
+    code=(code||'').trim();
+    if(!code)return {ok:false,msg:'请先粘贴存档码'};
+    if(code.indexOf('QD3.')!==0)return {ok:false,msg:'存档码格式不对（应以 QD3. 开头）'};
+    var payload=null;
+    try{payload=JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));}catch(e){return {ok:false,msg:'存档码损坏，无法解码'};}
+    if(!payload||payload.v!==3||!payload.save)return {ok:false,msg:'存档码内容不完整'};
+    var d=validateSave(payload.save);
+    if(!d)return {ok:false,msg:'存档校验失败（版本不兼容或数据被改过）'};
+    try{
+      localStorage.setItem('qingdaoDuskSave',JSON.stringify(payload.save));
+      if(payload.sys)localStorage.setItem('qingdaoDuskSys',JSON.stringify(payload.sys));
+      if(payload.best)localStorage.setItem('qingdaoDuskBest',JSON.stringify(payload.best));
+    }catch(e){return {ok:false,msg:'写入本地存储失败（可能是隐私模式）'};}
+    try{
+      initAudio();document.body.classList.remove('cover');
+      $('startScreen').classList.add('hidden');
+      $('winScreen').classList.add('hidden');
+      reset(d);
+      beep(660,.12);
+    }catch(e){return {ok:false,msg:'载入存档时出错：'+e.message};}
+    return {ok:true,msg:'存档已导入并载入！'};
+  }
+
+  function renderCopyInfo(){
+    var info=$('cpSaveInfo');if(!info)return;
+    var raw=null;try{raw=JSON.parse(localStorage.getItem('qingdaoDuskSave')||'null');}catch(e){}
+    var s=stats();
+    info.innerHTML='当前：'+s.time+' · '+s.score+' 分 · Lv.'+s.level+' · 地点 '+s.places+'/18 · 成就 '+s.ach+'/'+s.achTotal+
+      (raw&&raw.savedAt?'<br>上次自动保存：'+new Date(raw.savedAt).toLocaleString():'<br>尚未自动保存（每 8 秒保存一次）');
+  }
+  function copySaveCode(){
+    try{
+      saveProgress();
+      var code=saveCode();
+      $('cpCodeBox').value=code;
+      copyText(code,'存档码（QD3.…）','archivist');
+      renderCopyInfo();
+    }catch(e){toast('生成存档码失败：'+e.message);}
+  }
+
+  function shareText(){
+    var s=stats();
+    return '我在《青岛暮色 · Qingdao Dusk》里漫游了 '+s.time+'，点亮 '+s.landmarks+'/6 座地标、打卡 '+s.places+'/18 个地点，得分 '+s.score+'，解锁 '+s.ach+'/'+s.achTotal+' 个成就！'+s.weather+' · '+s.tide+' · '+s.phase+' —— 来青岛湾一起看暮色吧。';
+  }
+  function stateText(){
+    var s=stats();
+    return ['【青岛暮色 · 当前状态】',
+      '时间 '+s.time+' · '+s.phase+' · '+s.weather+' · '+s.tide,
+      '坐标 ('+Math.round(player.x)+', '+Math.round(player.y)+') · 自行车 '+(bikeOn?'骑行中':'步行'),
+      '得分 '+s.score+' · Lv.'+s.level+'（'+xp+'/'+xpNext+' XP）· 海币 '+s.coins,
+      '地点 '+s.places+'/18（地标 '+s.landmarks+'/6 · 微地点 '+s.micro+'/12）',
+      '贝壳 '+s.shells+'/12 · 金海星 '+s.stars+'/6 · 相册 '+s.photos+'/5 · 渔获 '+s.fish+' 条',
+      '成就 '+s.ach+'/'+s.achTotal+' · 套装 '+s.sets+'/4 · 城市记忆 '+s.memories+'/6 · 好感 '+s.favor+'/60 · 街坊任务 '+s.quests+'/3',
+      '背包：鱼'+SYS.inv.fish+' 壳'+SYS.inv.shell+' 食'+SYS.inv.food+' 艺'+SYS.inv.craft
+    ].join('\n');
+  }
+  function reportText(){
+    var s=stats(),cs=chapterState();
+    var lines=['【青岛暮色 · 完整战报】','生成时间：'+new Date().toLocaleString(),'',
+      '◆ 总览','用时 '+s.time+' · 得分 '+s.score+' · Lv.'+s.level+'（'+xp+'/'+xpNext+' XP）· 海币 '+s.coins,
+      '天气 '+s.weather+' · 时段 '+s.phase+' · 潮汐 '+s.tide+' · 载具 '+(bikeOn?'自行车':'步行'),
+      '地点 '+s.places+'/18（地标 '+s.landmarks+'/6 · 微地点 '+s.micro+'/12）· 贝壳 '+s.shells+'/12 · 金海星 '+s.stars+'/6 · 相册 '+s.photos+'/5',
+      '成就 '+s.ach+'/'+s.achTotal+' · 套装 '+s.sets+'/4 · 城市记忆 '+s.memories+'/6 · 好感 '+s.favor+'/60 · 街坊任务 '+s.quests+'/3',
+      '渔获 '+s.fish+' 条 · 赶走螃蟹 '+crabsShooed+' 只 · 疾跑 '+Math.floor(sprintTime)+' 秒 · 摄影评分 '+(SYS.photoScore||0)+' 分',
+      '市集交易 '+(SYS.trades||0)+' 次 · 制作料理 '+(SYS.crafted||0)+' 道 · 风筝成功 '+(SYS.kiteWins||0)+' 次 · 观光巴士 '+(SYS.busRides||0)+' 次',
+      '背包：鱼'+SYS.inv.fish+' 壳'+SYS.inv.shell+' 食'+SYS.inv.food+' 艺'+SYS.inv.craft,'',
+      '◆ 8章海岸主线（'+(cs.done?'已全部完成':'进行到第'+cs.number+'章「'+cs.chapter.name+'」')+'）'];
+    CHAPTERS.forEach(function(c,i){var done=i<cs.index||cs.done;lines.push((done?'✅':i===cs.index?'▶':'○')+' 第'+(i+1)+'章 '+c.name+'：'+c.goal+'（'+Math.min(c.target,c.progress())+'/'+c.target+'）');});
+    lines.push('','◆ 街坊好感');
+    NPC_DEFS.forEach(function(n){var v=SYS.favor[n.id]||0;lines.push('· '+n.name+' '+v+'/10');});
+    lines.push('','◆ 收藏套装');
+    SETS.forEach(function(st){lines.push((SYS.setsDone.indexOf(st.id)>=0?'✅ ':'⬜ ')+st.name);});
+    lines.push('','◆ 成就');
+    ACH_DEFS.forEach(function(a){lines.push((achGot.has(a.id)?'✅ ':'⬜ ')+a.name+' — '+a.desc);});
+    return lines.join('\n');
+  }
+  function achText(){
+    return '【青岛暮色 · 成就 '+achGot.size+'/'+ACH_DEFS.length+'】\n'+ACH_DEFS.map(function(a){return (achGot.has(a.id)?'✅ ':'⬜ ')+a.name+' — '+a.desc;}).join('\n');
+  }
+  function albumText(){
+    var lines=['【青岛暮色 · 收藏册】','地点 '+placeCount()+'/18 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 城市记忆 '+memories.size+'/6 · 拍照 '+photoGot+'/5',''];
+    lines.push('◆ 城市记忆');
+    LANDMARKS.forEach(function(l){var c=MEMORY_CARDS[l.id];lines.push((memories.has(l.id)?'✅ ':'⬜ ')+c.title+(memories.has(l.id)?'：'+c.lines.replace(/\n/g,' '):''));});
+    lines.push('','◆ 微地点打卡');
+    MICRO_PLACES.forEach(function(m){lines.push((microGot.has(m.id)?'✅ ':'⬜ ')+m.name);});
+    lines.push('','◆ 拍照点');
+    PHOTO_SPOTS.forEach(function(p){lines.push((p.taken?'✅ ':'⬜ ')+p.name);});
+    return lines.join('\n');
+  }
+  function fullJson(){
+    return JSON.stringify({
+      game:'青岛暮色 · Qingdao Dusk',version:'3.0',exportedAt:new Date().toISOString(),
+      stats:stats(),save:buildSave(),sys:SYS,best:loadBest(),
+      achievements:Array.from(achGot),memories:Array.from(memories),visited:Array.from(visited),micro:Array.from(microGot)
+    },null,1);
+  }
+
+  function dataURLtoBlob(u){var p=u.split(','),bin=atob(p[1]),n=bin.length,arr=new Uint8Array(n);for(var i=0;i<n;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:'image/png'});}
+  function shotBlob(cb){
+    try{
+      if(canvas.toBlob)canvas.toBlob(function(b){cb(b);},'image/png');
+      else cb(dataURLtoBlob(canvas.toDataURL('image/png')));
+    }catch(e){cb(null);}
+  }
+  function afterShot(b){
+    var prev=$('cpShotPreview');
+    if(prev){try{prev.src=URL.createObjectURL(b);prev.style.display='block';}catch(e){}}
+    try{unlockAch('snapper');}catch(e){}
+  }
+  function copyShot(){
+    shotBlob(function(b){
+      if(!b){toast('截图失败');return;}
+      afterShot(b);
+      if(navigator.clipboard&&window.ClipboardItem){
+        navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){
+          toast('截图已复制到剪贴板');
+        },function(){
+          dl('qingdao-dusk-'+Date.now()+'.png',b);toast('浏览器不支持复制图片，已改为下载 PNG');
+        });
+      }else{
+        dl('qingdao-dusk-'+Date.now()+'.png',b);toast('浏览器不支持复制图片，已改为下载 PNG');
+      }
+    });
+  }
+  function downloadShot(){
+    shotBlob(function(b){
+      if(!b){toast('截图失败');return;}
+      afterShot(b);
+      dl('qingdao-dusk-'+Date.now()+'.png',b);
+      toast('截图已下载：qingdao-dusk-*.png');
+    });
+  }
+
+  function renderProfile(){
+    var s=stats();
+    var bar=function(label,val,max){var pct=max>0?Math.min(100,Math.round(100*val/max)):0;
+      return '<div class="qdProg"><div class="lbl"><span>'+label+'</span><b>'+val+' / '+max+'</b></div><div class="qdBar"><i style="width:'+pct+'%"></i></div></div>';};
+    var rows=[
+      ['游玩时间',s.time],['得分',s.score],['等级','Lv.'+s.level+' · '+xp+'/'+xpNext+' XP'],['海币',s.coins],
+      ['天气',s.weather],['时段',s.phase],['潮汐',s.tide],['街坊任务',s.quests+' / 3'],
+      ['市集交易',(SYS.trades||0)+' 次'],['制作料理',(SYS.crafted||0)+' 道'],['风筝成功',(SYS.kiteWins||0)+' 次'],['观光巴士',(SYS.busRides||0)+' 次'],
+      ['赶走螃蟹',crabsShooed+' 只'],['疾跑累计',Math.floor(sprintTime)+' 秒'],['渔获',s.fish+' 条'],['摄影评分',(SYS.photoScore||0)+' 分'],
+      ['背包','鱼'+SYS.inv.fish+' · 壳'+SYS.inv.shell+' · 食'+SYS.inv.food+' · 艺'+SYS.inv.craft]
+    ];
+    var favors=NPC_DEFS.map(function(n){var v=SYS.favor[n.id]||0;return '<div class="qdStat"><span>'+n.name+'</span><b>'+'♥'.repeat(Math.min(5,Math.floor(v/2)))+' '+v+'/10</b></div>';}).join('');
+    var cs=chapterState();
+    var chapters=CHAPTERS.map(function(c,i){var done=i<cs.index||cs.done;return '<div class="qdStat"><span>'+(done?'✅':i===cs.index?'▶':'○')+' 第'+(i+1)+'章 '+c.name+'</span><b>'+Math.min(c.target,c.progress())+'/'+c.target+'</b></div>';}).join('');
+    $('profileBody').innerHTML='<div class="qdGrid">'+
+      '<div class="qdCard"><h4>📊 收集进度</h4>'+
+        bar('地标灯火',s.landmarks,6)+bar('微地点打卡',s.micro,12)+bar('地点总计',s.places,18)+
+        bar('贝壳',s.shells,12)+bar('金海星',s.stars,6)+bar('相册照片',s.photos,5)+
+        bar('城市记忆',s.memories,6)+bar('成就',s.ach,s.achTotal)+bar('收藏套装',s.sets,4)+bar('街坊好感',s.favor,60)+
+      '</div>'+
+      '<div class="qdCard"><h4>🧭 漫游数据</h4>'+rows.map(function(r){return '<div class="qdStat"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('')+'</div>'+
+      '<div class="qdCard"><h4>💛 街坊好感</h4>'+favors+'</div>'+
+      '<div class="qdCard"><h4>📖 8章海岸主线</h4>'+chapters+'</div>'+
+      '</div>';
+  }
+
+  function openCopy(){show('copyPanel');renderCopyInfo();}
+  function openProfile(){show('profilePanel');renderProfile();try{unlockAch('curator');}catch(e){}}
+  function openHelp(){show('helpPanel');}
+
+  function wire(){
+    $('tbCopy').onclick=openCopy;
+    $('tbProfile').onclick=openProfile;
+    $('tbHelp').onclick=openHelp;
+    $('tbShot').onclick=downloadShot;
+    $('cpClose').onclick=closeAll;
+    $('profileClose').onclick=closeAll;
+    $('helpClose').onclick=closeAll;
+    ['copyPanel','profilePanel','helpPanel'].forEach(function(id){
+      var el=$(id);
+      el.addEventListener('pointerdown',function(e){if(e.target===el)closeAll();});
+    });
+    $('cpSaveCode').onclick=copySaveCode;
+    $('cpSaveNow').onclick=function(){
+      try{saveProgress();renderCopyInfo();toast('进度已保存（含系统数据）');}catch(e){toast('保存失败：'+e.message);}
+    };
+    $('cpImport').onclick=function(){
+      var r=importCode($('cpCodeBox').value);
+      toast(r.msg);
+      if(r.ok)closeAll();
+    };
+    $('cpShare').onclick=function(){copyText(shareText(),'分享文案','sharer');};
+    $('cpReport').onclick=function(){copyText(reportText(),'完整战报');};
+    $('cpState').onclick=function(){copyText(stateText(),'当前状态');};
+    $('cpAch').onclick=function(){copyText(achText(),'成就清单');};
+    $('cpAlbum').onclick=function(){copyText(albumText(),'收藏册');};
+    $('cpJson').onclick=function(){copyText(fullJson(),'全部数据 JSON');};
+    $('cpDlJson').onclick=function(){dl('qingdao-dusk-save-'+Date.now()+'.json',new Blob([fullJson()],{type:'application/json'}));toast('已下载存档 JSON');};
+    $('cpShotCopy').onclick=copyShot;
+    $('cpShotDl').onclick=downloadShot;
+    var pc=$('pauseCopy'),pp=$('pauseProfile'),ph=$('pauseHelp');
+    if(pc)pc.onclick=openCopy;
+    if(pp)pp.onclick=openProfile;
+    if(ph)ph.onclick=openHelp;
+  }
+
+  var GAME_KEYS=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','e','f',' ','b','g','v','l','k','tab','c','m','p','enter'];
+  addEventListener('keydown',function(e){
+    var t=e.target||{},tag=(t.tagName||'').toUpperCase();
+    if(tag==='TEXTAREA'||tag==='INPUT'){
+      e.stopImmediatePropagation();
+      if(e.key==='Escape'){try{t.blur();}catch(_){}closeAll();}
+      return;
+    }
+    var k=(e.key||'').toLowerCase();
+    if(anyOpen()){
+      if(k==='escape'){closeAll();e.preventDefault();e.stopImmediatePropagation();return;}
+      if(k==='x'){toggle('copyPanel');e.preventDefault();e.stopImmediatePropagation();return;}
+      if(k==='u'){toggle('profilePanel');e.preventDefault();e.stopImmediatePropagation();return;}
+      if(k==='h'){toggle('helpPanel');e.preventDefault();e.stopImmediatePropagation();return;}
+      if(k==='y'){downloadShot();e.preventDefault();e.stopImmediatePropagation();return;}
+      if(GAME_KEYS.indexOf(k)>=0&&!(tag==='BUTTON'&&(k===' '||k==='enter'))){e.preventDefault();e.stopImmediatePropagation();}
+      return;
+    }
+    if(state==='start')return;
+    if(k==='x'&&!e.repeat){openCopy();e.preventDefault();e.stopImmediatePropagation();}
+    else if(k==='u'&&!e.repeat){openProfile();e.preventDefault();e.stopImmediatePropagation();}
+    else if(k==='h'&&!e.repeat){openHelp();e.preventDefault();e.stopImmediatePropagation();}
+    else if(k==='y'&&!e.repeat){downloadShot();e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+
+  window.QD_V3={closeAll:closeAll,anyOpen:function(){return isOpen('copyPanel')||isOpen('profilePanel')||isOpen('helpPanel');},shareText:shareText,copyText:copyText,stats:stats,openCopy:openCopy};
+  wire();
+})();
+</script>
+
+<style>
+/* ===== v4.0 冠军版 · 委托板 / 图鉴 / 装备升级 / 配乐 / 天气特效 / 暮色冲刺 ===== */
+#toolbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+@media (max-width:640px){#toolbox{gap:5px}}
+.qdTabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.qdTab{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#CBD5E1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);cursor:pointer;font-family:var(--font);transition:background .15s,color .15s}
+.qdTab:hover{background:rgba(245,158,11,.2);color:#FDE68A}
+.qdTab.on{color:#0F172A;background:linear-gradient(92deg,#FDE68A,#F59E0B);border-color:transparent}
+.qdList{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.qdEntry{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(253,230,138,.16)}
+.qdEntry.got{border-color:rgba(45,212,191,.45);background:rgba(45,212,191,.08)}
+.qdEntry .qi{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#0F172A;background:linear-gradient(160deg,#FDE68A,#F59E0B)}
+.qdEntry.locked .qi{background:rgba(148,163,184,.35);color:#CBD5E1}
+.qdEntry .qn{font-size:13.5px;font-weight:700;color:#FDE68A}
+.qdEntry .qd{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+.qdEntry .qs{font-size:11px;color:#5EEAD4;margin-left:6px;font-weight:700}
+.qdEntry.locked .qn{color:#CBD5E1}
+.qdUpg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border-radius:10px;background:rgba(45,212,191,.10);color:#E2F8F4;border:1px solid rgba(45,212,191,.38);cursor:pointer;font-family:var(--font);font-size:13px}
+.qdUpg:hover{background:rgba(45,212,191,.22)}
+.qdUpg:disabled{opacity:.42;cursor:not-allowed}
+.qdUpg .ui{flex:none;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0F172A;background:linear-gradient(160deg,#99F6E4,#2DD4BF)}
+.qdUpg .un{font-weight:700;color:#CCFBF1}
+.qdUpg .ud{font-size:11.5px;color:var(--muted)}
+.qdUpg .up{margin-left:auto;flex:none;font-weight:800;color:#FDE68A;font-variant-numeric:tabular-nums}
+.qdUpg .lv{display:inline-flex;gap:3px;margin-left:6px}
+.qdUpg .lv i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-block}
+.qdUpg .lv i.on{background:#2DD4BF;box-shadow:0 0 6px #2DD4BF}
+#sprintHud{position:fixed;top:112px;left:50%;transform:translateX(-50%);z-index:6;padding:6px 16px;border-radius:999px;background:rgba(13,20,38,.92);border:1px solid rgba(245,158,11,.6);color:#FDE68A;font-size:13.5px;font-weight:700;display:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+#sprintHud.show{display:block}
+#sprintHud b{color:#fff}
+#sprintHud.warn{border-color:#F87171;color:#FCA5A5;animation:sprintPulse .8s infinite}
+@keyframes sprintPulse{50%{transform:translateX(-50%) scale(1.05)}}
+body.clean #sprintHud,body.cover #sprintHud{opacity:0!important}
+#sprintBtn{background:linear-gradient(92deg,rgba(245,158,11,.28),rgba(45,212,191,.22));border:1px solid rgba(253,230,138,.5);color:#FDE68A;font-size:15px;padding:11px 26px;border-radius:999px}
+#sprintBtn:hover{background:linear-gradient(92deg,rgba(245,158,11,.45),rgba(45,212,191,.35));color:#fff}
+#sprintBest{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+#sprintBest b{color:#FDE68A}
+#qdCommLine{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.6;color:#CBD5E1}
+#qdCommLine b{color:#FDE68A}
+#qdCommLine .cd{color:#5EEAD4}
+#startScreen .card{max-height:94vh;overflow:auto;padding:24px 34px 20px}
+#startScreen .card h1{font-size:60px;letter-spacing:12px;margin-bottom:4px}
+#startScreen .card h2{font-size:13px;letter-spacing:3px}
+#startScreen .card p{font-size:13.5px;line-height:1.62}
+#startScreen .rule{margin:10px 0 12px}
+#startScreen .chips{gap:5px;margin:8px 0 4px}
+#startScreen .chip{font-size:11.5px;padding:3px 9px}
+#startScreen .keys{gap:6px 16px;margin:10px 0 12px;font-size:12.5px}
+#startScreen .v3note{margin-top:8px;font-size:11.5px;line-height:1.7}
+#startScreen .bestLine{margin-top:8px;font-size:12px}
+#shopPanel{max-height:92vh;overflow:auto}
+#startRow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:4px}
+#startRow #startBtn{margin:0;padding:14px 34px;font-size:18px}
+#startRow #sprintBtn{margin:0;padding:12px 20px;font-size:14px}
+</style>
+
+<div id="sprintHud"></div>
+
+<div id="commPanel" class="qdWrap">
+  <div class="qdPanel">
+    <h3>委托板 <span class="qdBadge">v4.0</span></h3>
+    <div class="qdSub">同时进行 3 个委托 · 完成后自动结算并刷新 · 已完成 <b id="commDoneN">0</b> 个</div>
+    <div id="commBody"></div>
+    <div class="qdFoot">
+      <button class="qdBtn" id="commRefresh">刷新全部委托（10 海币）</button>
+      <button class="qdBtn alt" id="commCopy">复制委托清单</button>
+      <button class="qdBtn alt" id="commClose">关闭（Esc / J）</button>
+    </div>
+  </div>
+</div>
+
+<div id="codexPanel" class="qdWrap">
+  <div class="qdPanel">
+    <h3>青岛图鉴 <span class="qdBadge">v4.0</span></h3>
+    <div class="qdSub" id="codexSub"></div>
+    <div class="qdTabs" id="codexTabs"></div>
+    <div id="codexBody"></div>
+    <div class="qdFoot">
+      <button class="qdBtn alt" id="codexCopy">复制图鉴进度</button>
+      <button class="qdBtn alt" id="codexClose">关闭（Esc / N）</button>
+    </div>
+  </div>
+</div>
+
+<div id="sprintFail" class="qdWrap">
+  <div class="qdPanel" style="width:min(560px,94vw);text-align:center">
+    <h3>冲刺时间到</h3>
+    <div class="qdSub">8 分钟内没能点亮全部灯火 —— 再试一次吧</div>
+    <div id="sprintFailStats"></div>
+    <div class="qdFoot">
+      <button class="qdBtn" id="sprintRetry">再试一次</button>
+      <button class="qdBtn alt" id="sprintExit">回到漫游</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var QD_CAM_BONUS=0,QD_SPRINT_BONUS=0,QD_ROD_BONUS=0;
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  function isOpen(id){var el=$(id);return !!(el&&el.classList.contains('show'));}
+  function anyOpen(){return isOpen('commPanel')||isOpen('codexPanel')||isOpen('sprintFail');}
+  function closeAll(){
+    var wasFail=isOpen('sprintFail');
+    ['commPanel','codexPanel','sprintFail'].forEach(function(id){var el=$(id);if(el)el.classList.remove('show');});
+    if(wasFail&&state==='paused'){state='playing';startTime=performance.now()-elapsed*1000;}
+  }
+  function show(id){closeAll();if(window.QD_V3)window.QD_V3.closeAll();var el=$(id);if(el)el.classList.add('show');}
+  function toggle(id){if(isOpen(id)){closeAll();return false;}show(id);return true;}
+  function copy(text,label){if(window.QD_V3)window.QD_V3.copyText(text,label);else{try{navigator.clipboard.writeText(text);}catch(e){}}}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+  /* ================= 装备升级 ================= */
+  var UPGRADES=[
+    {id:'rod',name:'钓竿',icon:'竿',desc:'提竿绿区更宽（每级 +7%）',costs:[40,90,160]},
+    {id:'cam',name:'相机',icon:'机',desc:'摄影评分 +15 / 级',costs:[40,90,160]},
+    {id:'bike',name:'自行车',icon:'车',desc:'骑行速度 +0.15 / 级',costs:[50,110,190]},
+    {id:'shoes',name:'跑鞋',icon:'鞋',desc:'疾跑速度 +0.08 / 级',costs:[35,80,140]}
+  ];
+  function ensureUpgrades(){
+    if(!SYS.upgrades||typeof SYS.upgrades!=='object')SYS.upgrades={rod:0,cam:0,bike:0,shoes:0};
+    UPGRADES.forEach(function(u){if(typeof SYS.upgrades[u.id]!=='number')SYS.upgrades[u.id]=0;});
+  }
+  function applyUpgrades(){
+    try{
+      ensureUpgrades();
+      BIKE_SPEED_MULT=1.9+0.15*(SYS.upgrades.bike||0);
+      QD_CAM_BONUS=15*(SYS.upgrades.cam||0);
+      QD_SPRINT_BONUS=0.08*(SYS.upgrades.shoes||0);
+      QD_ROD_BONUS=0.07*(SYS.upgrades.rod||0);
+    }catch(e){}
+  }
+  function upgCost(u){var lv=SYS.upgrades[u.id]||0;return lv>=3?null:u.costs[lv];}
+  function renderUpgrades(){
+    var box=$('shopItems');if(!box)return;
+    var old=$('qdUpgBox');if(old)old.remove();
+    var wrap=document.createElement('div');wrap.id='qdUpgBox';
+    var html='<div style="margin:12px 0 4px;font-size:12.5px;color:var(--muted);letter-spacing:1px">装备升级（永久生效 · 最高 Lv.3）</div>';
+    UPGRADES.forEach(function(u){
+      var lv=SYS.upgrades[u.id]||0,cost=upgCost(u);
+      var dots='';for(var i=0;i<3;i++)dots+='<i class="'+(i<lv?'on':'')+'"></i>';
+      html+='<button class="qdUpg" data-upg="'+u.id+'"'+(cost===null||coins<cost?' disabled':'')+'>'+
+        '<span class="ui">'+u.icon+'</span><span><span class="un">'+u.name+'</span><span class="lv">'+dots+'</span><br><span class="ud">'+u.desc+'</span></span>'+
+        '<span class="up">'+(cost===null?'已满级':cost+' 海币')+'</span></button>';
+    });
+    wrap.innerHTML=html;
+    box.appendChild(wrap);
+    wrap.querySelectorAll('[data-upg]').forEach(function(b){b.onclick=function(){buyUpgrade(b.getAttribute('data-upg'));};});
+  }
+  function buyUpgrade(id){
+    var u=UPGRADES.find(function(x){return x.id===id;});if(!u)return;
+    var lv=SYS.upgrades[id]||0,cost=upgCost(u);
+    if(cost===null){toast(u.name+'已经满级了');return;}
+    if(coins<cost){toast('海币不够（需要 '+cost+'），去钓鱼、做委托或卖货吧');return;}
+    coins-=cost;SYS.upgrades[id]=lv+1;
+    applyUpgrades();saveSys();
+    beep(988,.12);setTimeout(function(){beep(1318,.14);},90);
+    burst(player.x,player.y-26,'#2DD4BF',22);
+    toast(u.name+' 升到 Lv.'+(lv+1)+'！'+u.desc);
+    renderShop();updateHUD();
+  }
+
+  /* ================= 委托板 ================= */
+  var COMM_DEFS=[
+    {id:'fish',name:'钓上 {n} 条渔获',metric:function(){return fishGot;},n:[1,2,3],reward:{coins:20,xp:30,score:120}},
+    {id:'photo',name:'拍下 {n} 张照片',metric:function(){return photoGot;},n:[1,2],reward:{coins:25,xp:40,score:150}},
+    {id:'crab',name:'赶走 {n} 只沙滩螃蟹',metric:function(){return crabsShooed;},n:[2,3,4],reward:{coins:15,xp:25,score:100}},
+    {id:'shell',name:'捡到 {n} 枚贝壳',metric:function(){return shellGot;},n:[1,2,3],reward:{coins:20,xp:30,score:120}},
+    {id:'micro',name:'打卡 {n} 个微地点',metric:function(){return microGot.size;},n:[1,2],reward:{coins:25,xp:35,score:150}},
+    {id:'craft',name:'制作 {n} 道料理或工艺品',metric:function(){return SYS.crafted||0;},n:[1,2],reward:{coins:20,xp:30,score:120}},
+    {id:'gift',name:'给街坊送礼 {n} 次',metric:function(){return SYS.gifts||0;},n:[1,2],reward:{coins:20,xp:30,score:120}},
+    {id:'kite',name:'放风筝成功 {n} 次',metric:function(){return SYS.kiteWins||0;},n:[1,2],reward:{coins:25,xp:35,score:150}},
+    {id:'bus',name:'乘观光巴士 {n} 次',metric:function(){return SYS.busRides||0;},n:[1,2],reward:{coins:15,xp:20,score:100}},
+    {id:'sell',name:'在市集卖出 {n} 次',metric:function(){return SYS.trades||0;},n:[1,2],reward:{coins:20,xp:25,score:120}},
+    {id:'landmark',name:'点亮 {n} 座地标灯火',metric:function(){return visited.size;},n:[1,2],reward:{coins:30,xp:45,score:200}},
+    {id:'star',name:'找到 {n} 颗金海星',metric:function(){return starGot;},n:[1],reward:{coins:35,xp:50,score:250}}
+  ];
+  function commDef(id){return COMM_DEFS.find(function(d){return d.id===id;});}
+  function makeCommission(used){
+    var pool=COMM_DEFS.filter(function(d){return used.indexOf(d.id)<0;});
+    if(!pool.length)pool=COMM_DEFS;
+    var def=pool[Math.floor(Math.random()*pool.length)];
+    var n=def.n[Math.floor(Math.random()*def.n.length)];
+    return {defId:def.id,n:n,base:def.metric(),done:false};
+  }
+  function ensureCommissions(){
+    if(!Array.isArray(SYS.commissions)||SYS.commissions.length!==3){
+      var used=[];SYS.commissions=[];
+      for(var i=0;i<3;i++){var c=makeCommission(used);used.push(c.defId);SYS.commissions.push(c);}
+    }
+    if(typeof SYS.commDone!=='number')SYS.commDone=0;
+    if(typeof SYS.gifts!=='number')SYS.gifts=0;
+    if(!Array.isArray(SYS.fishSeen))SYS.fishSeen=[];
+  }
+  function commProgress(c){var d=commDef(c.defId);if(!d)return 0;return Math.max(0,Math.min(c.n,d.metric()-c.base));}
+  function commName(c){var d=commDef(c.defId);return d?d.name.replace('{n}',c.n):'未知委托';}
+  function renderCommissions(){
+    var body=$('commBody');if(!body)return;
+    ensureCommissions();
+    $('commDoneN').textContent=SYS.commDone||0;
+    body.innerHTML='<div class="qdGrid" style="grid-template-columns:1fr">'+SYS.commissions.map(function(c,i){
+      var d=commDef(c.defId);if(!d)return '';
+      var p=commProgress(c),pct=Math.round(100*p/c.n);
+      return '<div class="qdCard"><h4>'+(c.done?'✅ ':'📜 ')+esc(commName(c))+'</h4>'+
+        '<div class="qdProg"><div class="lbl"><span>进度</span><b>'+p+' / '+c.n+'</b></div><div class="qdBar"><i style="width:'+pct+'%"></i></div></div>'+
+        '<p style="margin:6px 0 0">奖励：<b style="color:#FDE68A">'+d.reward.coins+' 海币</b> · '+d.reward.xp+' XP · '+d.reward.score+' 分'+(c.done?' · 已结算，2.5 秒后刷新':'')+'</p></div>';
+    }).join('')+'</div>';
+  }
+  function updateCommLine(){
+    var el=$('qdCommLine');if(!el)return;
+    ensureCommissions();
+    var c=SYS.commissions.find(function(x){return x&&!x.done;});
+    if(!c){el.innerHTML='📜 委托：全部完成，等待刷新…';return;}
+    var p=commProgress(c);
+    el.innerHTML='📜 委托：<b>'+esc(commName(c))+'</b> <span class="cd">'+p+'/'+c.n+'</span> · 奖 '+commDef(c.defId).reward.coins+' 海币 <span style="color:var(--muted)">（J 委托板）</span>';
+  }
+  function checkCommissions(){
+    if(state!=='playing')return;
+    ensureCommissions();
+    var changed=false;
+    for(var i=0;i<3;i++){
+      var c=SYS.commissions[i];if(!c||c.done)continue;
+      var d=commDef(c.defId);if(!d)continue;
+      if(d.metric()-c.base>=c.n){
+        c.done=true;changed=true;
+        SYS.commDone=(SYS.commDone||0)+1;
+        gainCoins(d.reward.coins);gainXP(d.reward.xp);addScore(d.reward.score,true);
+        toast('委托完成：'+commName(c)+' · +'+d.reward.coins+'海币 +'+d.reward.xp+'XP +'+d.reward.score+'分');
+        beep(1046,.12);setTimeout(function(){beep(1318,.14);},90);
+        burst(player.x,player.y-30,'#FDE68A',24);
+        (function(slot){
+          setTimeout(function(){
+            if(!SYS.commissions||!SYS.commissions[slot])return;
+            var used=SYS.commissions.map(function(x){return x&&x.defId;});
+            SYS.commissions[slot]=makeCommission(used);
+            saveSys();renderCommissions();updateCommLine();
+          },2500);
+        })(i);
+      }
+    }
+    if(changed){saveSys();renderCommissions();updateCommLine();updateHUD();}
+  }
+  function refreshCommissions(){
+    if(coins<10){toast('刷新委托需要 10 海币');return;}
+    coins-=10;
+    var used=[];SYS.commissions=[];
+    for(var i=0;i<3;i++){var c=makeCommission(used);used.push(c.defId);SYS.commissions.push(c);}
+    saveSys();renderCommissions();updateCommLine();updateHUD();
+    beep(880,.1,'triangle');toast('委托已刷新（-10 海币）');
+  }
+  function commText(){
+    ensureCommissions();
+    var lines=['【青岛暮色 · 委托板】','已完成委托：'+(SYS.commDone||0)+' 个',''];
+    SYS.commissions.forEach(function(c,i){
+      var d=commDef(c.defId);if(!d)return;
+      lines.push((i+1)+'. '+(c.done?'✅ ':'⬜ ')+commName(c)+'（'+commProgress(c)+'/'+c.n+'）· 奖励 '+d.reward.coins+' 海币 / '+d.reward.xp+' XP / '+d.reward.score+' 分');
+    });
+    return lines.join('\n');
+  }
+
+  /* ================= 图鉴 ================= */
+  var CODEX_TAB='landmarks';
+  var CODEX_TABS=[['landmarks','地标 6'],['micro','微地点 12'],['fish','渔获 5'],['shells','贝壳 12'],['stars','金海星 6'],['memories','城市记忆 6'],['recipes','料理 8'],['npcs','街坊 6'],['ach','成就 22']];
+  function entry(icon,name,desc,got,status){
+    return '<div class="qdEntry'+(got?' got':' locked')+'"><div class="qi">'+(got?icon:'？')+'</div><div><div class="qn">'+esc(name)+(status?'<span class="qs">'+esc(status)+'</span>':'')+'</div><div class="qd">'+esc(desc)+'</div></div></div>';
+  }
+  function codexSummary(){
+    ensureCommissions();
+    var fishSeen=(SYS.fishSeen||[]).length;
+    var recipesGot=RECIPES.filter(function(r){return canCraft(r);}).length;
+    return '地标 '+visited.size+'/6 · 微地点 '+microGot.size+'/12 · 渔获 '+fishSeen+'/5 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 记忆 '+memories.size+'/6 · 料理 '+recipesGot+'/8 · 街坊 '+NPC_DEFS.filter(function(n){return (SYS.favor[n.id]||0)>0;}).length+'/6 · 成就 '+achGot.size+'/'+ACH_DEFS.length;
+  }
+  function renderCodex(){
+    var body=$('codexBody');if(!body)return;
+    $('codexSub').textContent=codexSummary();
+    $('codexTabs').innerHTML=CODEX_TABS.map(function(t){return '<button class="qdTab'+(CODEX_TAB===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('');
+    var html='';
+    if(CODEX_TAB==='landmarks'){
+      html='<div class="qdList">'+LANDMARKS.map(function(l){return entry(l.icon,l.name,l.text,visited.has(l.id),visited.has(l.id)?'已点亮':'未点亮');}).join('')+'</div>';
+    }else if(CODEX_TAB==='micro'){
+      html='<div class="qdList">'+MICRO_PLACES.map(function(m){return entry(m.icon,m.name,'青岛湾微地点 · 走近标识牌自动打卡',microGot.has(m.id),microGot.has(m.id)?'已打卡':'未打卡');}).join('')+'</div>';
+    }else if(CODEX_TAB==='fish'){
+      var seen=SYS.fishSeen||[];
+      html='<div class="qdList">'+FISH_TABLE.map(function(f){var got=seen.indexOf(f.name)>=0;return entry(f.name[0],f.name,f.desc+'（'+f.pts+' 分）',got,got?'已钓到':'未钓到');}).join('')+'</div>';
+    }else if(CODEX_TAB==='shells'){
+      html='<div class="qdList">'+shells.map(function(s,i){return entry('贝','贝壳 '+(i+1),SHELL_HINTS[i],s.got,s.got?'已收入风铃':'未找到');}).join('')+'</div>';
+    }else if(CODEX_TAB==='stars'){
+      html='<div class="qdList">'+starfish.map(function(s,i){return entry('星','金海星 '+(i+1),STAR_HINTS[i],s.got,s.got?'已找到':'未找到');}).join('')+'</div>';
+    }else if(CODEX_TAB==='memories'){
+      html='<div class="qdList">'+LANDMARKS.map(function(l){var c=MEMORY_CARDS[l.id],got=memories.has(l.id);return entry(l.icon,c.title,got?c.lines.replace(/\n/g,' '):'点亮'+l.name+'的灯火后解锁城市记忆',got,got?'已收集':'未解锁');}).join('')+'</div>';
+    }else if(CODEX_TAB==='recipes'){
+      html='<div class="qdList">'+RECIPES.map(function(r){var ok=canCraft(r);return entry('食',r.name,r.desc,ok,ok?'材料充足':'材料不足');}).join('')+'</div>';
+    }else if(CODEX_TAB==='npcs'){
+      html='<div class="qdList">'+NPC_DEFS.map(function(n){var v=SYS.favor[n.id]||0;return entry(n.name[0],n.name,'「'+n.lines[0]+'」 好感 '+v+'/10',v>0,v>0?('好感 '+v+'/10'):'还没聊过');}).join('')+'</div>';
+    }else if(CODEX_TAB==='ach'){
+      html='<div class="qdList">'+ACH_DEFS.map(function(a){var got=achGot.has(a.id);return entry(a.medal,a.name,a.desc,got,got?'已解锁':'未解锁');}).join('')+'</div>';
+    }
+    body.innerHTML=html;
+    document.querySelectorAll('#codexTabs .qdTab').forEach(function(b){b.onclick=function(){CODEX_TAB=b.getAttribute('data-tab');renderCodex();};});
+  }
+  function codexText(){
+    var lines=['【青岛暮色 · 青岛图鉴】',codexSummary(),'','◆ 地标'];
+    LANDMARKS.forEach(function(l){lines.push((visited.has(l.id)?'✅ ':'⬜ ')+l.name);});
+    lines.push('','◆ 微地点');
+    MICRO_PLACES.forEach(function(m){lines.push((microGot.has(m.id)?'✅ ':'⬜ ')+m.name);});
+    lines.push('','◆ 渔获');
+    FISH_TABLE.forEach(function(f){lines.push(((SYS.fishSeen||[]).indexOf(f.name)>=0?'✅ ':'⬜ ')+f.name);});
+    lines.push('','◆ 城市记忆');
+    LANDMARKS.forEach(function(l){lines.push((memories.has(l.id)?'✅ ':'⬜ ')+MEMORY_CARDS[l.id].title);});
+    lines.push('','◆ 料理');
+    RECIPES.forEach(function(r){lines.push((canCraft(r)?'✅ ':'⬜ ')+r.name+' — '+r.desc);});
+    return lines.join('\n');
+  }
+
+  /* ================= 程序化配乐 + 环境音 ================= */
+  var QD_MUSIC={on:true,step:0,next:0,gain:null,rainGain:null,windGain:null};
+  try{QD_MUSIC.on=localStorage.getItem('qingdaoDuskMusic')!=='off';}catch(e){}
+  var QD_SCALE=[0,2,4,7,9,12,14,16];
+  var QD_MEL=[0,2,4,2, 5,4,2,0, 1,3,5,3, 4,2,1,0, 2,4,5,4, 3,1,2,0, 4,5,7,5, 4,2,1,0];
+  var QD_BASS=[0,0,3,3, 4,4,2,2, 0,0,3,3, 5,5,4,4, 0,0,3,3, 4,4,2,2, 0,0,3,3, 5,5,4,4];
+  function musicInit(){
+    if(!audioCtx||!masterGain||QD_MUSIC.gain)return;
+    try{
+      QD_MUSIC.gain=audioCtx.createGain();QD_MUSIC.gain.gain.value=0.6;QD_MUSIC.gain.connect(masterGain);
+      var len=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),ch=buf.getChannelData(0);
+      for(var i=0;i<len;i++)ch[i]=Math.random()*2-1;
+      var src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
+      var bp=audioCtx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1900;bp.Q.value=0.55;
+      var rg=audioCtx.createGain();rg.gain.value=0;
+      src.connect(bp);bp.connect(rg);rg.connect(masterGain);src.start();
+      QD_MUSIC.rainGain=rg;
+      var src2=audioCtx.createBufferSource();src2.buffer=buf;src2.loop=true;
+      var lp=audioCtx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=360;
+      var wg=audioCtx.createGain();wg.gain.value=0;
+      src2.connect(lp);lp.connect(wg);wg.connect(masterGain);src2.start();
+      QD_MUSIC.windGain=wg;
+    }catch(e){}
+  }
+  function musicNote(freq,t,dur,type,vol){
+    try{
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=type||'sine';o.frequency.value=freq;
+      g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.025);
+      g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+      o.connect(g);g.connect(QD_MUSIC.gain);o.start(t);o.stop(t+dur+0.05);
+    }catch(e){}
+  }
+  function musicStep(i,t){
+    var nk=night||0,dur=0.44+nk*0.12,base=220;
+    var mi=QD_MEL[i%QD_MEL.length];
+    var f=base*Math.pow(2,QD_SCALE[mi%QD_SCALE.length]/12);
+    if(i%2===0||nk>0.5)musicNote(f,t,dur*1.7,'triangle',0.045);
+    if(i%4===0){
+      var bi=QD_BASS[Math.floor(i/4)%QD_BASS.length];
+      var bf=110*Math.pow(2,QD_SCALE[bi%QD_SCALE.length]/12);
+      musicNote(bf,t,dur*3.8,'sine',0.07);
+    }
+    if(i%8===0)musicNote(f*1.5,t,dur*4.2,'sine',0.02);
+  }
+  function musicTick(){
+    if(!audioCtx||muted||!QD_MUSIC.on||!QD_MUSIC.gain)return;
+    if(audioCtx.state!=='running')return;
+    var now=audioCtx.currentTime;
+    if(QD_MUSIC.next<now)QD_MUSIC.next=now+0.06;
+    var dur=0.44+(night||0)*0.12,guard=0;
+    while(QD_MUSIC.next<now+0.3&&guard++<8){
+      musicStep(QD_MUSIC.step,QD_MUSIC.next);
+      QD_MUSIC.step++;QD_MUSIC.next+=dur;
+    }
+  }
+  setInterval(function(){
+    musicInit();
+    musicTick();
+    if(QD_MUSIC.rainGain){
+      try{
+        var w=sysWeather().id;
+        var rt=w==='rain'?0.055:0;
+        QD_MUSIC.rainGain.gain.value+=(rt-QD_MUSIC.rainGain.gain.value)*0.08;
+        var wt=w==='fog'?0.05:(w==='cloud'?0.028:0.014);
+        QD_MUSIC.windGain.gain.value+=(wt-QD_MUSIC.windGain.gain.value)*0.08;
+      }catch(e){}
+    }
+  },60);
+
+  /* ================= 天气特效 + 烟花 ================= */
+  var QD_FX={fwUntil:0,fwNext:0,fw:[],lastNow:0};
+  function drawWeatherFX(){
+    if(!ctx||W<1||H<1)return;
+    var now=performance.now(),dt=Math.min(.05,(now-(QD_FX.lastNow||now))/1000);QD_FX.lastNow=now;
+    var w=sysWeather().id,n=night||0;
+    if(w==='sun'&&n<0.75){
+      var g=ctx.createRadialGradient(W*.82,H*.16,10,W*.82,H*.16,Math.min(W,H)*.55);
+      g.addColorStop(0,'rgba(253,230,138,'+(0.16*(1-n))+')');g.addColorStop(1,'rgba(253,230,138,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    }else if(w==='cloud'){
+      ctx.fillStyle='rgba(30,41,59,0.10)';ctx.fillRect(0,0,W,H);
+    }else if(w==='fog'){
+      var fg=ctx.createLinearGradient(0,0,0,H);
+      fg.addColorStop(0,'rgba(203,213,225,0.10)');fg.addColorStop(.5,'rgba(203,213,225,0.17)');fg.addColorStop(1,'rgba(203,213,225,0.06)');
+      ctx.fillStyle=fg;ctx.fillRect(0,0,W,H);
+      for(var i=0;i<4;i++){
+        var bx=((tGlobal*14+i*W/4)%(W+500))-250,by=H*(0.25+i*0.18);
+        var bg=ctx.createRadialGradient(bx,by,10,bx,by,260);
+        bg.addColorStop(0,'rgba(226,232,240,0.10)');bg.addColorStop(1,'rgba(226,232,240,0)');
+        ctx.fillStyle=bg;ctx.beginPath();ctx.ellipse(bx,by,260,90,0,0,6.29);ctx.fill();
+      }
+    }else if(w==='rain'){
+      ctx.strokeStyle='rgba(186,230,253,0.34)';ctx.lineWidth=1.2;
+      var cnt=particleQuality==='high'?150:70;
+      for(var r=0;r<cnt;r++){
+        var sx=(r*97.13)%W,sp=560+((r*53)%320);
+        var y=((tGlobal*sp+r*137)%(H+60))-30;
+        var x=(((sx-y*0.2)%W)+W)%W;
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3.2,y+15);ctx.stroke();
+      }
+      ctx.fillStyle='rgba(30,58,95,0.10)';ctx.fillRect(0,0,W,H);
+    }
+    if(n>0.55&&!reducedMotion){
+      var cyc=Math.floor(tGlobal/6.5),ph=(tGlobal%6.5)/6.5;
+      if(ph<0.22){
+        var seed=(cyc*9301+49297)%233280/233280;
+        var sx0=W*(0.12+seed*0.7),sy0=H*(0.05+((seed*7)%1)*0.22);
+        var p=ph/0.22,len=140*(1-p*0.4);
+        ctx.strokeStyle='rgba(226,238,255,'+(0.85*(1-p))+')';ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(sx0+p*120,sy0+p*70);ctx.lineTo(sx0+p*120-len,sy0+p*70-len*0.55);ctx.stroke();
+      }
+    }
+    if(QD_FX.fw.length||now<QD_FX.fwUntil){
+      if(now<QD_FX.fwUntil&&now>=QD_FX.fwNext){
+        QD_FX.fwNext=now+520+Math.random()*380;
+        var cols=['#F59E0B','#FDE68A','#34D399','#38BDF8','#F472B6','#F87171','#A78BFA'];
+        var col=cols[Math.floor(Math.random()*cols.length)];
+        var fx=W*(0.15+Math.random()*0.7),fy=H*(0.12+Math.random()*0.42);
+        var parts=[];
+        for(var k=0;k<34;k++){
+          var a=Math.random()*6.283,sp2=60+Math.random()*150;
+          parts.push({x:fx,y:fy,vx:Math.cos(a)*sp2,vy:Math.sin(a)*sp2,life:0.9+Math.random()*0.7,t:0});
+        }
+        QD_FX.fw.push({x:fx,y:fy,color:col,parts:parts,t:0,life:1.8});
+      }
+      for(var f=QD_FX.fw.length-1;f>=0;f--){
+        var fw=QD_FX.fw[f];fw.t+=dt;
+        if(fw.t>=fw.life){QD_FX.fw.splice(f,1);continue;}
+        var al=1-fw.t/fw.life;
+        ctx.globalAlpha=al*0.25;ctx.fillStyle=fw.color;
+        ctx.beginPath();ctx.arc(fw.x,fw.y,60*(1-al)+10,0,6.29);ctx.fill();
+        ctx.globalAlpha=1;
+        for(var q=0;q<fw.parts.length;q++){
+          var pt=fw.parts[q];pt.t+=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=90*dt;pt.vx*=0.985;pt.vy*=0.985;
+          var pa=Math.max(0,1-pt.t/pt.life);
+          ctx.globalAlpha=pa;ctx.fillStyle=fw.color;
+          ctx.beginPath();ctx.arc(pt.x,pt.y,2.4,0,6.29);ctx.fill();
+        }
+        ctx.globalAlpha=1;
+      }
+    }
+  }
+
+  /* ================= 暮色冲刺（8 分钟计时挑战） ================= */
+  var QD_SPRINT={active:false,limit:480};
+  function loadSprintBest(){try{var a=JSON.parse(localStorage.getItem('qingdaoDuskSprint')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+  function saveSprintBest(a){try{localStorage.setItem('qingdaoDuskSprint',JSON.stringify(a.slice(0,5)));}catch(e){}}
+  function sprintBestHtml(){
+    var a=loadSprintBest();
+    if(!a.length)return '<div class="qdStat"><span>还没有纪录</span><b>—</b></div>';
+    return a.map(function(r,i){return '<div class="qdStat"><span>#'+(i+1)+' · '+esc(r.date||'')+'</span><b>'+fmtTime(r.time)+' · '+r.score+' 分</b></div>';}).join('');
+  }
+  function renderSprintBest(){
+    var el=$('sprintBest');if(!el)return;
+    var a=loadSprintBest();
+    el.innerHTML=a.length?('⏱ 冲刺最佳：<b>'+fmtTime(a[0].time)+'</b> · '+a[0].score+' 分'+(a[1]?' · 第 2 名 '+fmtTime(a[1].time):'')):'⏱ 冲刺最佳：还没有纪录，来挑战 8 分钟点亮六座灯火';
+  }
+  function startSprint(){
+    initAudio();document.body.classList.remove('cover');
+    $('startScreen').classList.add('hidden');
+    clearSave();reset();
+    QD_SPRINT.active=true;
+    $('sprintHud').classList.add('show');
+    beep(660,.12);setTimeout(function(){beep(880,.14);},110);
+    toast('暮色冲刺开始！8 分钟内点亮 6 座地标 + 集齐 12 枚贝壳');
+    updateSprint();
+  }
+  function updateSprint(){
+    if(!QD_SPRINT.active)return;
+    var el=$('sprintHud');if(!el)return;
+    var rem=QD_SPRINT.limit-elapsed;
+    if(rem<=0){sprintFail();return;}
+    el.classList.toggle('warn',rem<=60);
+    el.innerHTML='⏱ 暮色冲刺 · 剩余 <b>'+fmtTime(rem)+'</b> · 地标 '+visited.size+'/6 · 贝壳 '+shellGot+'/12';
+  }
+  function sprintFail(){
+    QD_SPRINT.active=false;
+    state='paused';
+    $('sprintHud').classList.remove('show');
+    $('sprintFailStats').innerHTML='<div class="qdGrid" style="grid-template-columns:1fr 1fr;text-align:left">'+
+      '<div class="qdCard"><h4>本局成绩</h4>'+
+        '<div class="qdStat"><span>用时</span><b>'+fmtTime(elapsed)+'</b></div>'+
+        '<div class="qdStat"><span>得分</span><b>'+score+'</b></div>'+
+        '<div class="qdStat"><span>地标</span><b>'+visited.size+' / 6</b></div>'+
+        '<div class="qdStat"><span>贝壳</span><b>'+shellGot+' / 12</b></div>'+
+      '</div>'+
+      '<div class="qdCard"><h4>最佳纪录</h4>'+sprintBestHtml()+'</div></div>';
+    $('sprintFail').classList.add('show');
+    beep(294,.25,'triangle');
+  }
+  function onWin(){
+    QD_FX.fwUntil=performance.now()+9000;QD_FX.fwNext=0;
+    var wb=document.querySelector('#winScreen .winBtns');
+    if(wb&&!$('winShareBtn')){
+      var b=document.createElement('button');b.id='winShareBtn';b.className='btnGhost';b.textContent='复制成绩';
+      b.onclick=function(){if(window.QD_V3)window.QD_V3.copyText(window.QD_V3.shareText(),'成绩');};
+      wb.appendChild(b);
+    }
+    if(QD_SPRINT.active){
+      QD_SPRINT.active=false;$('sprintHud').classList.remove('show');
+      var t=Math.floor(elapsed),a=loadSprintBest();
+      var isBest=!a.length||t<a[0].time;
+      a.push({time:t,score:score,date:new Date().toLocaleDateString()});
+      a.sort(function(x,y){return x.time-y.time;});a=a.slice(0,5);saveSprintBest(a);
+      var bw=$('bestWin');
+      if(bw)bw.innerHTML+='<br>⏱ 暮色冲刺用时 <b>'+fmtTime(t)+'</b>'+(isBest?' · <b>新纪录！</b>':'');
+      renderSprintBest();
+    }
+  }
+
+  /* ================= 挂钩原版函数 ================= */
+  var _startFishing=startFishing;
+  startFishing=function(spot){_startFishing(spot);if(fishing&&QD_ROD_BONUS>0)fishing.zoneW=Math.min(.46,fishing.zoneW+QD_ROD_BONUS);};
+  var _hookFish=hookFish;
+  hookFish=function(){
+    var before=fishGot;
+    _hookFish();
+    if(fishGot>before){
+      var t=document.getElementById('dlgTitle').textContent||'';
+      if(t.indexOf('钓到了：')===0){
+        var nm=t.slice(4);
+        if(!Array.isArray(SYS.fishSeen))SYS.fishSeen=[];
+        if(SYS.fishSeen.indexOf(nm)<0){SYS.fishSeen.push(nm);saveSys();}
+      }
+    }
+  };
+  var _giftNpc=giftNpc;
+  giftNpc=function(){var before=favorTotal();_giftNpc();if(favorTotal()>before){SYS.gifts=(SYS.gifts||0)+1;saveSys();}};
+  var _renderShop=renderShop;
+  renderShop=function(){_renderShop();renderUpgrades();};
+  var _checkWin=checkWin;
+  checkWin=function(){var was=state;_checkWin();if(state==='win'&&was!=='win')onWin();};
+  var _draw=draw;
+  draw=function(){_draw();drawWeatherFX();};
+  var _resetV4=reset;
+  reset=function(rd){
+    var keepUp=SYS&&SYS.upgrades?JSON.parse(JSON.stringify(SYS.upgrades)):null;
+    _resetV4(rd);
+    if(!rd&&keepUp){SYS.upgrades=keepUp;saveSys();}
+    applyUpgrades();ensureCommissions();
+    if(!rd){QD_SPRINT.active=false;$('sprintHud').classList.remove('show');}
+    updateCommLine();
+  };
+
+  /* ================= 界面接线 ================= */
+  function wire(){
+    var tb=$('toolbox');
+    if(tb){
+      var b1=document.createElement('button');b1.className='tbBtn';b1.id='tbComm';b1.title='委托板（J）';
+      b1.innerHTML='<span class="ic">📜</span><span class="lbl">委托板</span><kbd>J</kbd>';
+      var b2=document.createElement('button');b2.className='tbBtn';b2.id='tbCodex';b2.title='图鉴（N）';
+      b2.innerHTML='<span class="ic">📖</span><span class="lbl">图鉴</span><kbd>N</kbd>';
+      tb.insertBefore(b2,tb.firstChild);tb.insertBefore(b1,tb.firstChild);
+      b1.onclick=function(){openComm();};b2.onclick=function(){openCodex();};
+    }
+    var row=document.querySelector('#pauseScreen .setRow');
+    if(row&&!$('musicToggle')){
+      var mb=document.createElement('button');mb.id='musicToggle';mb.className='btnGhost';
+      mb.textContent='音乐：'+(QD_MUSIC.on?'开':'关');
+      mb.onclick=function(){
+        QD_MUSIC.on=!QD_MUSIC.on;
+        try{localStorage.setItem('qingdaoDuskMusic',QD_MUSIC.on?'on':'off');}catch(e){}
+        mb.textContent='音乐：'+(QD_MUSIC.on?'开':'关');
+        if(QD_MUSIC.on){initAudio();toast('配乐已开启');}else toast('配乐已关闭');
+      };
+      row.appendChild(mb);
+    }
+    var qt=$('questTracker');
+    if(qt&&!$('qdCommLine')){
+      var d=document.createElement('div');d.id='qdCommLine';qt.appendChild(d);
+    }
+    var vn=document.querySelector('.v3note');
+    if(vn)vn.innerHTML='v4.0 冠军版 · <b>委托板</b> <kbd>J</kbd> · <b>图鉴</b> <kbd>N</kbd> · <b>装备升级</b> · <b>程序化配乐</b> · <b>天气特效</b> · <b>暮色冲刺</b> · <b>复制中心</b> <kbd>X</kbd> · <b>档案</b> <kbd>U</kbd> · <b>帮助</b> <kbd>H</kbd> · <b>截图</b> <kbd>Y</kbd>';
+    var hp=document.querySelector('#helpPanel .qdPanel');
+    if(hp&&!$('helpV4')){
+      var foot=hp.querySelector('.qdFoot');
+      var card=document.createElement('div');card.id='helpV4';card.className='qdCard';card.style.marginTop='12px';
+      card.innerHTML='<h4>🏆 v4.0 冠军版新增</h4><p>· <b>委托板</b>（J）：同时 3 个轮换委托，完成后自动结算并刷新，奖励海币 / 经验 / 得分。<br>· <b>青岛图鉴</b>（N）：地标、微地点、渔获、贝壳、金海星、城市记忆、料理、街坊、成就 9 大分类，可复制图鉴进度。<br>· <b>装备升级</b>：商店内用海币升级钓竿 / 相机 / 自行车 / 跑鞋（各 3 级，永久生效）。<br>· <b>程序化配乐</b>：随昼夜变化的五声音阶旋律 + 雨声 / 风声环境音，暂停页可开关。<br>· <b>天气特效</b>：晴天暖光、云层压暗、海雾流动、阵雨雨丝、夜间流星、通关烟花。<br>· <b>暮色冲刺</b>：8 分钟计时挑战，本地最佳纪录前 5 名。</p>';
+      if(foot)hp.insertBefore(card,foot);else hp.appendChild(card);
+    }
+    var sb=$('sprintBtn');
+    if(sb)sb.onclick=startSprint;
+    var stb=$('startBtn');
+    if(stb&&sb&&!$('startRow')){
+      var row=document.createElement('div');row.id='startRow';
+      var oldP=sb.parentNode;
+      stb.parentNode.insertBefore(row,stb);
+      row.appendChild(stb);row.appendChild(sb);
+      if(oldP&&oldP.tagName==='P'&&oldP.children.length===0)oldP.remove();
+    }
+    $('commRefresh').onclick=refreshCommissions;
+    $('commCopy').onclick=function(){copy(commText(),'委托清单');};
+    $('commClose').onclick=closeAll;
+    $('codexCopy').onclick=function(){copy(codexText(),'图鉴进度');};
+    $('codexClose').onclick=closeAll;
+    $('sprintRetry').onclick=function(){
+      closeAll();clearSave();reset();QD_SPRINT.active=true;$('sprintHud').classList.add('show');
+      beep(660,.12);toast('再来一次！8 分钟冲刺开始');updateSprint();
+    };
+    $('sprintExit').onclick=function(){
+      closeAll();QD_SPRINT.active=false;state='playing';startTime=performance.now()-elapsed*1000;
+      toast('回到漫游模式，慢慢逛');
+    };
+    ['commPanel','codexPanel','sprintFail'].forEach(function(id){
+      var el=$(id);
+      el.addEventListener('pointerdown',function(e){if(e.target===el&&id!=='sprintFail')closeAll();});
+    });
+    renderSprintBest();
+  }
+  function openComm(){show('commPanel');renderCommissions();}
+  function openCodex(){show('codexPanel');renderCodex();}
+
+  var GAME_KEYS=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','e','f',' ','b','g','v','l','k','tab','c','m','p','enter'];
+  addEventListener('keydown',function(e){
+    var t=e.target||{},tag=(t.tagName||'').toUpperCase();
+    if(tag==='TEXTAREA'||tag==='INPUT')return;
+    var k=(e.key||'').toLowerCase();
+    if(anyOpen()){
+      if(k==='escape'){closeAll();e.preventDefault();e.stopImmediatePropagation();return;}
+      if(k==='j'){toggle('commPanel');e.preventDefault();e.stopImmediatePropagation();return;}
+      if(k==='n'){toggle('codexPanel');e.preventDefault();e.stopImmediatePropagation();return;}
+      if(GAME_KEYS.indexOf(k)>=0&&!(tag==='BUTTON'&&(k===' '||k==='enter'))){e.preventDefault();e.stopImmediatePropagation();}
+      return;
+    }
+    if(state==='start')return;
+    if(k==='j'&&!e.repeat){openComm();e.preventDefault();e.stopImmediatePropagation();}
+    else if(k==='n'&&!e.repeat){openCodex();e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+
+  window.QD_V4={closeAll:closeAll,anyOpen:anyOpen,music:QD_MUSIC,sprint:QD_SPRINT,fx:QD_FX,tick:musicTick};
+
+  wire();
+  applyUpgrades();
+  ensureCommissions();
+  updateCommLine();
+  setInterval(function(){
+    if(state==='playing'){checkCommissions();updateSprint();}
+    updateCommLine();
+  },1000);
+  setInterval(function(){if(state==='playing')updateSprint();},400);
+})();
+</script>
+
 </body>
 </html>
