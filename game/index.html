@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>青岛暮色 · Qingdao Dusk v4.0 冠军版 — 18地点 · 8章主线 · 委托 · 图鉴 · 装备升级 · 配乐 · 暮色冲刺</title>
+<title>QINGDAO DUSK ATLAS — 36 districts &amp; landmarks, 60 quests, 48 NPCs, 24 species, 8 vehicles, 30 achievements; relight 12 beacons before the tide turns</title>
 <style>
   /* ===== Design tokens (ui-ux-pro-max / hallmark / oil-ui) ===== */
   :root{--amber:#D97706;--amber2:#F59E0B;--amber-soft:#FDE68A;--teal:#2DD4BF;--indigo:#6366F1;--bg:#0B1220;--card:#141E33;--ink:#0F172A;--muted:#9FB0C3;--text:#F4EFE6;--line:rgba(244,239,230,.14);--radius:14px;--font:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Songti SC","STSong","SimSun",serif}
@@ -264,6 +264,12 @@
 /* 2D+ UI polish */
 .panel{backdrop-filter:blur(10px) saturate(1.25);box-shadow:0 10px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.14)!important}
 button{transition:transform .14s ease,filter .14s ease}button:hover{transform:translateY(-1px);filter:brightness(1.12)}button:active{transform:translateY(0) scale(.98)}
+#qd6Keybar{position:fixed;left:50%;transform:translateX(-50%);bottom:134px;z-index:6;padding:7px 16px;font-size:12px;line-height:1.7;color:#E2E8F0;white-space:nowrap;text-align:center}
+#hud{padding:10px 14px}#hud .row{margin:3px 0;font-size:13px}
+#questTracker{top:392px;max-height:calc(100vh - 500px);overflow-y:auto}
+#qd6Keybar b{color:#FDE68A}
+body.cover #qd6Keybar,body.clean #qd6Keybar{opacity:0!important;pointer-events:none!important}
+@media (max-width:1100px){#qd6Keybar{display:none}}
 </style>
 </head>
 <body class="cover">
@@ -272,21 +278,24 @@ button{transition:transform .14s ease,filter .14s ease}button:hover{transform:tr
 <div id="hud" class="panel">
   <div class="row"><span class="label">体力</span><div class="bar"><i id="staminaFill" style="width:100%"></i></div></div>
   <div class="row"><span class="label">精力</span><div class="bar"><i id="energyFill" style="width:100%"></i></div></div>
-  <div class="row"><span class="label">贝壳</span><span id="shellCount" class="num">0 / 12</span><span class="label2">地标</span><span id="markCount" class="num">0 / 6</span><span class="label2">金海星</span><span id="starCount" class="num">0 / 6</span></div>
+  <div class="row"><span class="label">贝壳</span><span id="shellCount" class="num">0 / 12</span><span class="label2">地标</span><span id="markCount" class="num">0 / 12</span><span class="label2">金海星</span><span id="starCount" class="num">0 / 6</span></div>
   <div class="row"><span class="label">相册</span><span id="photoCount" class="num">0 / 5</span><span class="label2">渔获</span><span id="fishCount" class="num">0</span><span class="label2">时间</span><span id="timer" class="num">00:00</span></div>
-  <div class="row round2Row"><span class="label">地点</span><span id="placeCount" class="num">0 / 18</span><span class="label2">潮汐</span><span id="tideState" class="num">涨潮</span><span class="label2">载具</span><span id="bikeState" class="num">步行 · B骑车</span></div>
-  <div class="row"><span class="label">天气</span><span id="weatherState" class="num">晴·海风</span><span class="label2">时段</span><span id="dayPhase" class="num">黄昏</span><span class="label2">好感</span><span id="favorTotal" class="num">0/60</span></div>
-  <div class="row"><span class="label">背包</span><span id="invState" class="num">鱼0·壳0·食0</span><span class="label2">摄影分</span><span id="photoScore" class="num">0</span><span class="label2">套装</span><span id="setState" class="num">0/4</span></div>
+  <div class="row round2Row"><span class="label">地点</span><span id="placeCount" class="num">0 / 36</span><span class="label2">潮汐</span><span id="tideState" class="num">涨潮</span><span class="label2">载具</span><span id="bikeState" class="num">步行·B车</span></div>
+  <div class="row"><span class="label">天气</span><span id="weatherState" class="num">晴·海风</span><span class="label2">时段</span><span id="dayPhase" class="num">黄昏</span><span class="label2">好感</span><span id="favorTotal" class="num">0/480</span></div>
+  <div class="row"><span class="label">背包</span><span id="invState" class="num">鱼0·壳0·食0·艺0</span><span class="label2">摄影分</span><span id="photoScore" class="num">0</span><span class="label2">套装</span><span id="setState" class="num">0/4</span></div>
   <div class="row"><span class="label">得分</span><span id="score" class="num">0</span><span id="combo"></span></div>
   <div class="row"><span id="levelBadge">Lv.1</span><div class="bar"><i id="xpFill" style="width:0%"></i></div><span id="xpText" class="num">0/100</span></div>
   <div class="row"><span class="label">海币</span><span id="coinCount" class="num">0</span><span class="label2">生命</span><span id="hearts">♥♥♥♥♥</span></div>
+  <div class="row"><span class="label">委托</span><span id="qd6Comm" class="num">0 / 60</span><span class="label2">成就</span><span id="qd6Ach" class="num">0 / 30</span></div>
+  <div class="row"><span class="label">图鉴</span><span id="qd6Codex" class="num">0 / 184</span><span class="label2">载具</span><span id="qd6Veh" class="num">0 / 8</span><span class="label2">灯火</span><span id="qd6Beacon" class="num">0 / 12</span></div>
 </div>
 
 <div id="questTracker" class="panel">
-  <div class="qt"><span>海岸主线 · 8章</span><span id="beaconCount">灯火 0/6</span></div>
+  <div class="qt"><span>海岸主线 · 8章</span><span id="beaconCount">灯火 0/12</span></div>
   <div class="beacons" id="beaconDots"></div>
   <div class="qo" id="questObjective">第1章 · 初到栈桥 0/1<br>前往任意地标，按 <b>E</b> 点亮它的灯火。</div>
   <div id="questLine"></div>
+  <div id="qd6QuestMeta" style="margin-top:7px;padding-top:7px;border-top:1px solid var(--line);font-size:12.5px;color:#A5B4C8">委托 0 / 60 · 成就 0 / 30 · 图鉴 0 / 184</div>
 </div>
 
 <div id="actionBar" class="panel">
@@ -300,11 +309,16 @@ button{transition:transform .14s ease,filter .14s ease}button:hover{transform:tr
   <button class="actBtn" id="actCraft"><span class="ic">作</span>制作市集 <span class="kk">K</span></button>
   <button class="actBtn" id="actKite"><span class="ic">筝</span>放风筝 <span class="kk">G</span></button>
   <button class="actBtn" id="actBike"><span class="ic">车</span>自行车 <span class="kk">B</span></button>
+  <button class="actBtn" id="actTram"><span class="ic">电</span>电车 <span class="kk">T</span></button>
+  <button class="actBtn" id="actCable"><span class="ic">缆</span>缆车 <span class="kk">R</span></button>
+  <button class="actBtn" id="actGlider"><span class="ic">伞</span>滑翔伞 <span class="kk">Q·12</span></button>
+  <button class="actBtn" id="actJetski"><span class="ic">艇</span>摩托艇 <span class="kk">Z·10</span></button>
+  <button class="actBtn" id="actBalloon"><span class="ic">球</span>热气球 <span class="kk">O·18</span></button>
 </div>
 
 <div id="worldMap"><div class="mapCard panel">
   <h3>青岛湾 · 世界地图</h3>
-  <div class="mapSub">18地点：6座地标灯火 + 12个微地点打卡 · 点击地标设定路线路标 · 按 M / Esc 关闭</div>
+  <div class="mapSub">36 地点：12 座地标灯火 + 24 个微地点打卡 · 21 个载具站点 · 48 位街坊 · 60 链委托 · 点击地标/微地点设路标 · 按 M / Esc 关闭</div>
   <canvas id="mapCanvas" width="1080" height="706"></canvas>
   <button id="mapClose">关闭地图</button>
 </div></div>
@@ -317,15 +331,16 @@ button{transition:transform .14s ease,filter .14s ease}button:hover{transform:tr
 </div>
 
 <div id="compassWrap" class="panel"><canvas id="compass" width="360" height="30"></canvas></div>
-<div id="objective" class="panel">海岸主线 <b>8章</b> · <b>18地点</b> · 天气潮汐 · 市场好感 · 制作烹饪 · 22成就</div>
+<div id="objective" class="panel">QINGDAO DUSK ATLAS · <b>36 places</b> · <b>8 chapters</b> · <b>60 quests</b> · <b>48 NPCs</b> · <b>24 species</b> · <b>8 vehicles</b> · <b>30 achievements</b> · <b>12 beacons</b></div>
 
-<div id="minimapWrap" class="panel"><canvas id="minimap" width="190" height="128"></canvas><div class="cap">青岛湾 · 按 M 世界地图</div>
+<div id="minimapWrap" class="panel"><canvas id="minimap" width="190" height="128"></canvas><div class="cap">MINIMAP 青岛湾 · M 世界地图 · 36地点</div>
 <div class="skillBox">
-<div class="t">已插接 Skill</div>
-<div><span class="dot">●</span> ui-ux-pro-max <span class="sub">设计系统</span></div>
-<div><span class="dot">●</span> hallmark <span class="sub">去土味规范</span></div>
-<div><span class="dot">●</span> oil-ui <span class="sub">视觉方向</span></div>
-<div class="sub">暮色海湾 · 暖金高光 · 青绿暗部</div>
+<div class="t">8 VEHICLES · 交通</div>
+<div><span class="dot">●</span> 自行车 ×1.9 <span class="sub">B</span> · 观光巴士 4站 <span class="sub">V · 5海币</span></div>
+<div><span class="dot">●</span> 海滨电车 4站 <span class="sub">T · 4海币</span> · 信号山缆车 3站 <span class="sub">R · 6海币</span></div>
+<div><span class="dot">●</span> 渔船接驳 小青岛 <span class="sub">栈桥 E · 免费</span> · 滑翔伞 <span class="sub">Q · 12海币 ×2.6</span></div>
+<div><span class="dot">●</span> 摩托艇 <span class="sub">Z · 10海币 ×2.2</span> · 热气球 <span class="sub">O · 18海币 ×1.8</span></div>
+<div class="sub">委托 J · 图鉴 N · 成就 Tab · 收藏 C · 日志 L · 展示 0</div>
 </div></div>
 
 <div id="dialog" class="panel"><div class="dlgFlex"><div id="dlgPortrait">青</div><div><h3 id="dlgTitle"></h3><p id="dlgText"></p><div id="dlgChoices"></div><div class="hint" id="dlgHint">按 E / 空格 关闭</div></div></div></div>
@@ -369,33 +384,34 @@ button{transition:transform .14s ease,filter .14s ease}button:hover{transform:tr
 <button id="muteBtn" class="btnGhost" title="静音开关">声音：开</button>
 
 
-<div id="sysTicker" class="panel">系统：天气·潮汐·市场·好感·制作·套装 运行中</div>
+<div id="qd6Keybar" class="panel"><b>WASD</b> move · <b>Shift</b> sprint · <b>E</b> use · <b>F</b> photo · <b>B</b> bike ×1.9 · <b>V</b> bus 5 · <b>T</b> tram 4 · <b>R</b> cable 6 · <b>Q</b> paraglider 12 · <b>Z</b> jet ski 10 · <b>O</b> balloon 18<br><b>M</b> map · <b>J</b> commissions 60 · <b>N</b> codex 184 · <b>L</b> journal · <b>K</b> craft · <b>Tab</b> achievements 30 · <b>0</b> showcase · <b>P</b> clean</div>
+<div id="sysTicker" class="panel">系统：天气·潮汐·市场·好感·制作·套装·8载具·60委托 运行中</div>
 <div id="journalPanel" class="panel"><h3>任务日志 · 青岛暮色</h3><div id="journalBody"></div><p style="text-align:center"><button class="btnGhost" onclick="toggleJournal(false)">关闭（L）</button></p></div>
 <div id="craftPanel" class="panel"><h3>制作 · 烹饪 · 海鲜市集</h3><div id="craftBody"></div><p style="text-align:center"><button class="btnGhost" onclick="toggleCraft(false)">关闭（K）</button></p></div>
 <div id="kiteUI" class="panel"><b>放风筝小游戏</b><div id="kiteTrack"><div id="kiteZone"></div><div id="kiteMark"></div></div><div>标记进绿区时再按 <b>G</b> 收线 · Esc 放弃</div></div>
 <div id="startScreen" class="overlay">
   <div class="card panel">
-    <div class="coverEyebrow">黄昏入海 · 夜幕点灯</div>
+    <div class="coverEyebrow">黄昏入海 · 夜幕点灯 · ATLAS 7.0</div>
     <h1>青岛暮色</h1>
-    <h2>Qingdao dusk · 开放世界漫游</h2><div class="rule"></div>
-    <p>黄昏的海风吹过栈桥，六座地标的灯火还未点亮。沿 <b>8章海岸主线</b>漫游青岛：点亮 6 座地标、打卡 12 个微地点、收集 12 枚贝壳；骑自行车赶路，看潮汐涨退，顺路钓鱼、拍照、逛商店、帮街坊跑腿，升级成为青岛通。</p>
-    <div class="chips"><span class="chip">18地点 · 6地标+12微地点</span><span class="chip">8章海岸主线</span><span class="chip">12贝壳</span><span class="chip">6金海星</span><span class="chip">自行车载具</span><span class="chip">潮汐系统</span><span class="chip">钓鱼 · 拍照</span><span class="chip">3个街坊任务</span><span class="chip">世界地图</span><span class="chip">等级 · 海币 · 商店</span><span class="chip">赶螃蟹</span><span class="chip">黄昏到夜幕</span><span class="chip">随机事件</span><span class="chip">渔船接驳</span><span class="chip">存档恢复</span><span class="chip">4种天气×潮汐</span><span class="chip">6位街坊好感</span><span class="chip">5种市集行情</span><span class="chip">8道制作烹饪</span><span class="chip">摄影评分S/A/B</span><span class="chip">3个小游戏</span><span class="chip">4套收藏套装</span><span class="chip">22个成就</span><span class="chip">自行车·渔船·观光巴士</span><span class="chip">任务日志L·制作K</span><span class="chip">离线可玩</span></div>
+    <h2>36 PLACES · 8 CHAPTERS · 60 QUESTS · 48 NPCS · 24 SPECIES · 8 VEHICLES · 30 ACHIEVEMENTS · 12 BEACONS</h2><div class="rule"></div>
+    <p>黄昏的海风吹过栈桥，十二座地标的灯火还未点亮。沿 <b>8章海岸主线</b>漫游 36 个地点：点亮 12 座地标、打卡 24 个微地点、收集 12 枚贝壳；骑自行车、乘巴士电车缆车，再飞滑翔伞、骑摩托艇、坐热气球；和 48 位街坊聊天，完成 60 个链式委托，把 184 条图鉴收进册子。</p>
+    <div class="chips"><span class="chip">36地点 · 12地标+24微地点</span><span class="chip">8章海岸主线</span><span class="chip">60链式委托</span><span class="chip">48位街坊 · 姓名+职业</span><span class="chip">24海洋物种</span><span class="chip">8种载具</span><span class="chip">30个成就</span><span class="chip">12座灯火</span><span class="chip">184条图鉴</span><span class="chip">展示模式 0</span><span class="chip">离线可玩</span></div>
     <div class="keys">
-      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 / 点击 移动</span><span><kbd>Shift</kbd> 疾跑（耗体力）</span>
-      <span><kbd>E</kbd> 互动 / 钓鱼提竿</span><span><kbd>F</kbd> 在拍照点拍照</span>
-      <span><kbd>Tab</kbd> 成就 · <kbd>C</kbd> 收藏册</span><span><kbd>M</kbd> 世界地图 · <kbd>Esc</kbd> 暂停</span>
-      <span><kbd>B</kbd> 上 / 下自行车（速度×1.9）</span><span>退潮/低潮：贝壳更醒目，钓鱼海币·经验+50%</span>
-      <span><kbd>空格</kbd> 赶走沙滩螃蟹</span><span>摊位按 <kbd>E</kbd> 逛商店 · 走近微地点自动打卡</span>
-      <span><kbd>P</kbd> 净屏截图（隐藏界面）</span><span>跟随光柱与金色箭头找目标</span>
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · <kbd>Shift</kbd> 疾跑</span><span><kbd>E</kbd> 互动 · <kbd>F</kbd> 拍照 · <kbd>空格</kbd> 赶蟹</span>
+      <span><kbd>B</kbd> 自行车 ×1.9 · <kbd>V</kbd> 巴士 5 · <kbd>T</kbd> 电车 4</span><span><kbd>R</kbd> 缆车 6 · <kbd>Q</kbd> 滑翔伞 12 · <kbd>Z</kbd> 摩托艇 10</span>
+      <span><kbd>O</kbd> 热气球 18 · <kbd>M</kbd> 地图 · <kbd>J</kbd> 委托 60</span><span><kbd>N</kbd> 图鉴 184 · <kbd>Tab</kbd> 成就 30 · <kbd>C</kbd> 收藏册</span>
+      <span><kbd>L</kbd> 日志 · <kbd>K</kbd> 制作 · <kbd>0</kbd> 展示模式</span><span><kbd>P</kbd> 净屏 · <kbd>Esc</kbd> 暂停 · <kbd>X</kbd> 复制 · <kbd>U</kbd> 档案 · <kbd>H</kbd> 帮助</span>
     </div>
-    <div class="v3note">v3.0 完全版 · 新增 <b>复制中心</b> <kbd>X</kbd> · <b>个人档案</b> <kbd>U</kbd> · <b>帮助</b> <kbd>H</kbd> · <b>一键截图</b> <kbd>Y</kbd></div>
-    <button id="startBtn">开始漫游</button>
-    <p style="text-align:center;margin-top:12px"><button id="continueBtn" class="btnGhost hidden">继续上次漫游（恢复存档）</button></p>
-    <p style="text-align:center;margin-top:10px"><button id="sprintBtn">⏱ 暮色冲刺 · 8 分钟计时挑战</button></p>
+    <div id="startRow">
+      <button id="startBtn">开始漫游</button>
+      <button id="showcaseBtn" class="btnGhost">🎬 展示模式（0）</button>
+      <button id="sprintBtn">⏱ 暮色冲刺 · 8 分钟</button>
+    </div>
+    <p style="text-align:center;margin-top:8px"><button id="continueBtn" class="btnGhost hidden">继续上次漫游（恢复存档）</button></p>
     <div id="sprintBest"></div>
     <div class="bestLine" id="bestStart"></div>
   </div>
-  <div class="coverCaption"><div class="cc1">栈桥 · 回澜阁</div><div class="cc2">18地点 · 8章主线 · 六座灯火等你点亮</div></div>
+  <div class="coverCaption"><div class="cc1">栈桥 · 回澜阁</div><div class="cc2">36 PLACES · 60 QUESTS · 48 NPCS · 24 SPECIES · 8 VEHICLES · 30 ACHIEVEMENTS · 12 BEACONS</div></div>
 </div>
 
 <div id="pauseScreen" class="overlay hidden">
@@ -422,7 +438,7 @@ button{transition:transform .14s ease,filter .14s ease}button:hover{transform:tr
   <div class="card panel winCard">
     <div class="winRibbon">青岛之夜 · 通关</div>
     <h1 style="font-size:36px">夜幕下的青岛</h1>
-    <h2>六座地标灯火全部点亮，你集齐了全部记忆</h2>
+    <h2>十二座地标灯火全部点亮，你集齐了全部记忆</h2>
     <div class="winMedal"><div id="gradeBig">S</div><div class="winMedalLabel" id="gradeLabel">完美之夜</div></div>
     <div id="winStats"></div>
     <p class="winQuote">栈桥的海鸥、五四广场的红、八大关的梧桐、灯塔的光——都装进你的口袋里了。青岛，晚安。</p>
@@ -470,15 +486,69 @@ const LANDMARKS=[
  {id:'lighthouse',name:'小青岛灯塔',x:240,y:1280,color:'#FDE68A',icon:'塔',
   text:'小青岛形如一把古琴，白色灯塔建于1900年，每晚为进出胶州湾的船只指路。站在塔下，能听见浪拍礁石和远处轮船的汽笛。'},
  {id:'beer',name:'啤酒街',x:2150,y:430,color:'#FBBF24',icon:'啤',
-  text:'登州路啤酒街紧邻青岛啤酒厂，空气里都是麦芽香。本地人习惯用塑料袋打一斤散啤，配一盘辣炒蛤蜊——「哈啤酒，吃蛤蜊」是青岛夏天的暗号。'}
+  text:'登州路啤酒街紧邻青岛啤酒厂，空气里都是麦芽香。本地人习惯用塑料袋打一斤散啤，配一盘辣炒蛤蜊——「哈啤酒，吃蛤蜊」是青岛夏天的暗号。'},
+ {id:'station',name:'青岛火车站',x:170,y:900,color:'#F59E0B',icon:'站',
+  text:'青岛火车站始建于1899年，文艺复兴风格的钟楼与红瓦屋顶是老城的门面。出站走几步就是栈桥，海风迎面而来。'},
+ {id:'zhongshan',name:'中山公园',x:480,y:420,color:'#F472B6',icon:'樱',
+  text:'中山公园的樱花大道每年四月开成粉色云霞，园内还有索道和动物园。青岛人春天赏樱，第一站总是这里。'},
+ {id:'museum',name:'青岛啤酒博物馆',x:2320,y:600,color:'#FBBF24',icon:'博',
+  text:'1903年建厂的青岛啤酒厂就在登州路，博物馆里能看见百年糖化锅，还能喝到刚下线的原浆和纯生。'},
+ {id:'tv',name:'太平山电视塔',x:1520,y:210,color:'#A78BFA',icon:'视',
+  text:'太平山电视塔高232米，站在观景台上，红瓦绿树、碧海蓝天尽收眼底。傍晚登塔，整座城慢慢亮起灯来。'},
+ {id:'shilaoren',name:'石老人海水浴场',x:2400,y:700,color:'#38BDF8',icon:'石',
+  text:'海中的石老人礁石高约17米，传说是一位等待出海归来的老父亲。清晨在这里看日出，是青岛东海岸最经典的画面。'},
+ {id:'laoshan',name:'崂山巨峰',x:2180,y:180,color:'#34D399',icon:'峰',
+  text:'崂山主峰巨峰海拔1132.7米，是中国海岸线上第一高峰，素有「海上第一名山」之称。山间云雾缭绕，道观钟声隐约可闻。'}
 ];
 const NPC_DEFS=[
- {id:'daye',name:'赶海的大爷',color:'#38BDF8',x:700,y:1080,lines:['退潮啦，礁石底下有小螃蟹，慢点翻。','栈桥的海鸥啊，喂了几十年，认人！','贝壳多在浴场那边，沙子里埋着呢。']},
- {id:'ayi',name:'卖贝壳的阿姨',color:'#F472B6',x:1330,y:1020,lines:['小伙子/姑娘，看看海螺，能听见海声。','集齐十二枚贝壳，能拼一串风铃哩。','啤酒街晚上热闹，记得去哈一杯。']},
- {id:'student',name:'写生的学生',color:'#A78BFA',x:900,y:758,lines:['八大关的别墅，画一百遍都不腻。','这个点光线最好，影子都是金色的。','五四广场的雕塑，红色最难调。']},
- {id:'runner',name:'跑步的姐姐',color:'#34D399',x:1650,y:900,lines:['沿海跑道一直通到石老人，风景绝了。','跑步别忘热身，海边风大。','灯塔亮了，说明天快黑透了。']},
- {id:'boss',name:'啤酒街老板',color:'#FBBF24',x:2080,y:500,lines:['来一扎原浆？刚从厂里拉出来的。','辣炒蛤蜊配啤酒，青岛标配！','袋装啤酒拎着喝，才是本地吃法。']},
- {id:'fisher',name:'钓鱼的叔叔',color:'#94A3B8',x:470,y:1240,lines:['栈桥边上黑头鱼多，看运气。','灯塔那边水深，大鱼都在那儿。','天黑了鱼就靠岸了，再等等。']}
+ {id:'daye',name:'赶海的大爷',job:'赶海人',color:'#38BDF8',x:700,y:1080,lines:['退潮啦，礁石底下有小螃蟹，慢点翻。','栈桥的海鸥啊，喂了几十年，认人！','贝壳多在浴场那边，沙子里埋着呢。']},
+ {id:'ayi',name:'卖贝壳的阿姨',job:'贝壳摊主',color:'#F472B6',x:1330,y:1020,lines:['小伙子/姑娘，看看海螺，能听见海声。','集齐十二枚贝壳，能拼一串风铃哩。','啤酒街晚上热闹，记得去哈一杯。']},
+ {id:'student',name:'写生的学生',job:'美院学生',color:'#A78BFA',x:900,y:758,lines:['八大关的别墅，画一百遍都不腻。','这个点光线最好，影子都是金色的。','五四广场的雕塑，红色最难调。']},
+ {id:'runner',name:'跑步的姐姐',job:'晨跑教练',color:'#34D399',x:1650,y:900,lines:['沿海跑道一直通到石老人，风景绝了。','跑步别忘热身，海边风大。','灯塔亮了，说明天快黑透了。']},
+ {id:'boss',name:'啤酒街老板',job:'酒馆掌柜',color:'#FBBF24',x:2080,y:500,lines:['来一扎原浆？刚从厂里拉出来的。','辣炒蛤蜊配啤酒，青岛标配！','袋装啤酒拎着喝，才是本地吃法。']},
+ {id:'fisher',name:'钓鱼的叔叔',job:'栈桥钓客',color:'#94A3B8',x:470,y:1240,lines:['栈桥边上黑头鱼多，看运气。','灯塔那边水深，大鱼都在那儿。','天黑了鱼就靠岸了，再等等。']},
+ {id:'captain',name:'高海生',job:'退休船长',color:'#0EA5E9',x:360,y:1010,lines:['跑了三十年船，胶州湾的每一道浪我都认得。','渔船接驳免费，栈桥桥头按 E 就能上船。']},
+ {id:'keeper',name:'孙明',job:'灯塔守塔人',color:'#FDE68A',x:220,y:1170,lines:['小青岛灯塔建于1900年，每晚为归航的船指路。','灯亮着，回家的人就不慌。']},
+ {id:'barista',name:'林小满',job:'咖啡馆主理人',color:'#D97706',x:330,y:820,lines:['老城区的咖啡要配海风，才够味。','靠窗那桌能看见教堂的尖顶。']},
+ {id:'postman',name:'赵师傅',job:'老城邮递员',color:'#22C55E',x:240,y:700,lines:['这片老街的门牌，我闭着眼都能摸到。','给朋友寄张暮色明信片吧，邮筒就在路口。']},
+ {id:'tailor',name:'吴阿姨',job:'旗袍裁缝',color:'#E879F9',x:390,y:600,lines:['量体裁衣三十年，老青岛的讲究都在针脚里。','旗袍配珍珠，去教堂拍照最好看。']},
+ {id:'barber',name:'刘一手',job:'老式理发师',color:'#F97316',x:520,y:700,lines:['推子一响，黄金万两，老主顾都认我这手艺。','理完发去栈桥吹吹风，精神！']},
+ {id:'taiji',name:'孙伯',job:'太极师傅',color:'#A3E635',x:600,y:480,lines:['晨练打太极，海风顺着云手走。','慢一点，再慢一点，气就沉下来了。']},
+ {id:'florist',name:'许晴',job:'花店老板',color:'#FB7185',x:420,y:520,lines:['春天中山公园的樱花，我这儿也有几枝。','送人一束花，比说十句话都管用。']},
+ {id:'bookseller',name:'沈墨',job:'独立书店店员',color:'#818CF8',x:700,y:760,lines:['青岛的老故事，都藏在这些旧书页里。','靠海的书店，连翻书声都带着潮气。']},
+ {id:'painter',name:'唐伯',job:'水彩画家',color:'#FBBF24',x:820,y:600,lines:['八大关的红瓦，要用赭石加一点夕阳。','画海不能只画蓝，得画进光。']},
+ {id:'chef',name:'郭师傅',job:'海鲜大厨',color:'#EF4444',x:1180,y:900,lines:['辣炒蛤蜊火候要猛，出锅前撒一把香菜。','鲅鱼饺子馅要手打，才弹牙。']},
+ {id:'lifeguard',name:'韩涛',job:'浴场救生员',color:'#F43F5E',x:1320,y:1060,lines:['下海前看潮汐牌，退潮时别游太远。','第一海水浴场的夏天，我守了十二年。']},
+ {id:'surfer',name:'阿凯',job:'冲浪教练',color:'#06B6D4',x:1480,y:1080,lines:['石老人的浪最稳，适合新手。','等一道好浪，跟等一个好故事一样。']},
+ {id:'sailor',name:'宋帆',job:'帆船教练',color:'#14B8A6',x:1580,y:980,lines:['奥帆中心的帆船课，从打结开始。','风往哪吹，帆就往哪调，人也一样。']},
+ {id:'diver',name:'于洋',job:'潜水教练',color:'#3B82F6',x:1700,y:1040,lines:['水下能见度好的时候，能看见海星铺满礁石。','别碰珊瑚，看看就好。']},
+ {id:'photographer',name:'陈默',job:'街拍摄影师',color:'#64748B',x:1450,y:880,lines:['黄昏的光只给二十分钟，抓紧按快门。','拍人别喊看镜头，等他笑出来。']},
+ {id:'guide',name:'小鹿',job:'城市导游',color:'#F59E0B',x:1760,y:900,lines:['红瓦绿树，碧海蓝天——八个字概括青岛。','跟紧小旗子，下一站五四广场。']},
+ {id:'student2',name:'李想',job:'海洋大学学生',color:'#60A5FA',x:1180,y:620,lines:['我们学校就在海边，下课就能看海。','图鉴里那二十四物种，我考试全背过。']},
+ {id:'tea',name:'苏婉',job:'茶艺师',color:'#84CC16',x:1280,y:720,lines:['崂山绿茶配海风，回甘特别长。','水要滚，杯要温，心要静。']},
+ {id:'driver',name:'王师傅',job:'出租车司机',color:'#FACC15',x:1500,y:420,lines:['青岛的路弯弯绕绕，但海边就一条线。','上车说去栈桥，我保证不绕路。']},
+ {id:'metro',name:'周正',job:'地铁站务员',color:'#38BDF8',x:1620,y:360,lines:['三号线到五四广场，出来就是海。','末班车十一点，别玩太晚。']},
+ {id:'vendor',name:'阿强',job:'台东夜市摊主',color:'#FB923C',x:1820,y:360,lines:['烤鱿鱼十块三串，台东夜市的老味道。','周末人多，来早点占位。']},
+ {id:'guitarist',name:'阿树',job:'街头吉他手',color:'#C084FC',x:1960,y:620,lines:['海风一吹，琴弦都带着咸味。','点一首歌吧，随便给点掌声就行。']},
+ {id:'dancer',name:'张阿姨',job:'广场舞领队',color:'#F472B6',x:1720,y:860,lines:['晚上七点五四广场，音乐一响我们就开跳。','别害羞，跟着扭两下就会了。']},
+ {id:'runner2',name:'Leo',job:'马拉松跑者',color:'#4ADE80',x:1850,y:900,lines:['从栈桥跑到石老人，刚好半马。','配速稳住，海风会推着你走。']},
+ {id:'tickets',name:'曲姐',job:'轮渡售票员',color:'#7DD3FC',x:2100,y:960,lines:['去小青岛的船票？今天风平浪静。','靠窗坐，能看见灯塔。']},
+ {id:'fisherman',name:'老曲',job:'沙子口渔民',color:'#0E7490',x:2300,y:1000,lines:['凌晨三点出海，中午回来，鱼最新鲜。','鲅鱼跳，丈人笑，青岛的老话。']},
+ {id:'fishwife',name:'孙嫂',job:'渔家乐老板娘',color:'#F87171',x:2440,y:980,lines:['刚上岸的海鲜，清蒸就够鲜。','进来坐，蛤蜊管够。']},
+ {id:'dockworker',name:'大刘',job:'码头搬运工',color:'#94A3B8',x:2500,y:900,lines:['一箱箱啤酒从这儿上岸，再送到全城。','码头风大，帽子得按紧。']},
+ {id:'mechanic',name:'高工',job:'缆车检修员',color:'#FBBF24',x:700,y:700,lines:['缆车每天发车前都要检修一遍，安全第一。','信号山上看老城，红瓦像积木。']},
+ {id:'electrician',name:'秦师傅',job:'电车司机',color:'#2DD4BF',x:1000,y:960,lines:['叮叮当当，海滨电车开了几十年。','四站路，慢慢看风景。']},
+ {id:'busguide',name:'米娅',job:'巴士导览员',color:'#F59E0B',x:1400,y:1000,lines:['观光巴士四站循环，五海币随便坐。','左边是海，右边是老城，别错过。']},
+ {id:'balloonpilot',name:'云叔',job:'热气球飞行员',color:'#FB7185',x:1750,y:1040,lines:['热气球升到一百二十米，整座青岛都在脚下。','升空点按 O，十八海币飞二十五秒。']},
+ {id:'gliderpilot',name:'风哥',job:'滑翔伞教练',color:'#A78BFA',x:1560,y:300,lines:['滑翔伞起飞场按 Q，十二海币飞十四秒。','风稳的时候，能一路滑到海边。']},
+ {id:'jetski',name:'浪哥',job:'摩托艇教练',color:'#38BDF8',x:1650,y:1100,lines:['摩托艇码头按 Z，十海币在水上跑二十秒。','油门别一下拧到底，浪会教你做人。']},
+ {id:'brewer',name:'纪师傅',job:'啤酒酿酒师',color:'#D97706',x:2240,y:480,lines:['麦芽、酒花、崂山水，缺一样都不是青岛味。','原浆要喝当天，泡沫才挂杯。']},
+ {id:'taster',name:'老滕',job:'啤酒品鉴师',color:'#FBBF24',x:2080,y:630,lines:['一看二闻三挂杯，好啤酒自己会说话。','塑料袋打散啤，是青岛人的浪漫。']},
+ {id:'weather',name:'林岚',job:'气象观测员',color:'#93C5FD',x:2420,y:360,lines:['海雾说来就来，能见度十分钟就变。','天气每九十秒换一次，出门看天。']},
+ {id:'sculptor',name:'辛师傅',job:'贝雕工匠',color:'#FDE68A',x:980,y:900,lines:['一片贝壳一刀刀磨，能雕出整片海。','贝雕要顺着纹路走，急不得。']},
+ {id:'kiteartisan',name:'鸢伯',job:'风筝艺人',color:'#F472B6',x:1060,y:760,lines:['燕子风筝要扎得轻，海风才托得住。','八大关草坪放风筝，记得按 G。']},
+ {id:'noodle',name:'姜叔',job:'面塑艺人',color:'#FDBA74',x:1120,y:1000,lines:['一团面，捏得出栈桥也捏得出海浪。','面塑要趁热捏，凉了就硬了。']},
+ {id:'medic',name:'白大夫',job:'海滩急救医生',color:'#F87171',x:1380,y:1120,lines:['晒伤了别硬扛，来我这儿涂点芦荟。','海边玩水，安全第一。']}
 ];
 const PHOTO_SPOTS=[
  {name:'回澜阁 · 栈桥晚照',x:430,y:1030},
@@ -493,11 +563,35 @@ const FISH_SPOTS=[
  {name:'浮山湾钓点',x:1900,y:1076}
 ];
 const FISH_TABLE=[
- {name:'小黄鱼',w:35,pts:80,desc:'金灿灿的，回家煎着吃正好。'},
- {name:'鲅鱼',w:30,pts:120,desc:'青岛人最爱的鲅鱼，包饺子绝了！'},
- {name:'海星',w:15,pts:150,desc:'五角星形状，晒干了当纪念品。'},
- {name:'破靴子',w:12,pts:10,desc:'……一只泡烂的破靴子。扔回海里吧。'},
- {name:'金色锦鲤',w:8,pts:500,desc:'通体金光！传说钓到它的人整年好运。'}
+ {name:'小黄鱼',w:24,pts:80,desc:'金灿灿的，回家煎着吃正好。'},
+ {name:'鲅鱼',w:22,pts:120,desc:'青岛人最爱的鲅鱼，包饺子绝了！'},
+ {name:'黑头鱼',w:14,pts:140,desc:'礁石缝里的黑头鱼，炖汤最鲜。'},
+ {name:'鲈鱼',w:10,pts:160,desc:'近岸洄游的鲈鱼，清蒸一绝。'},
+ {name:'海鳗',w:8,pts:180,desc:'滑溜溜的海鳗，夜里最爱咬钩。'},
+ {name:'海星',w:10,pts:150,desc:'五角星形状，晒干了当纪念品。'},
+ {name:'破靴子',w:8,pts:10,desc:'……一只泡烂的破靴子。扔回海里吧。'},
+ {name:'金色锦鲤',w:4,pts:500,desc:'通体金光！传说钓到它的人整年好运。'}
+];
+const SHELL_SPECIES=[
+ {name:'扇贝',desc:'扇形贝壳，壳面有放射状纹路，青岛人叫它「海扇」。'},
+ {name:'海螺',desc:'螺旋形海螺，贴在耳边能听见海浪声。'},
+ {name:'花蛤',desc:'沙滩上最常见的蛤蜊，辣炒蛤蜊的主角。'},
+ {name:'牡蛎',desc:'礁石上的牡蛎，壳糙肉鲜，人称「海里的牛奶」。'},
+ {name:'鲍鱼',desc:'壳缘有一排小孔，是青岛宴席上的硬菜。'},
+ {name:'猫眼螺',desc:'壳面光滑像猫的眼睛，退潮时在沙里钻来钻去。'},
+ {name:'香螺',desc:'个头圆润，肉厚味鲜，老青岛叫它「海螺王」。'},
+ {name:'毛蚶',desc:'壳上有细密绒毛，开水一烫就是下酒菜。'},
+ {name:'蛏子',desc:'细长如竹节，退潮后沙滩上会留下小孔。'},
+ {name:'海瓜子',desc:'小小的薄壳贝，炒一盘能聊一晚上。'}
+];
+const SHELL_SP_MAP=[0,1,2,3,4,5,6,7,8,9,0,2];
+const STAR_SPECIES=[
+ {name:'海燕',desc:'小型海星，腕短而尖，常贴在礁石背面。'},
+ {name:'多棘海盘车',desc:'青岛近海常见海星，腕上有小棘，晒干可入药。'},
+ {name:'太阳海星',desc:'圆盘状海星，像一轮小太阳落在沙滩上。'},
+ {name:'砂海星',desc:'喜欢埋在沙里，只露出五只腕尖。'},
+ {name:'蓝海星',desc:'罕见的蓝色海星，在礁石间像一块宝石。'},
+ {name:'金海星',desc:'传说中的金色海星，找到它的人会有好运气。'}
 ];
 const SHELL_SPOTS=[[1180,1130],[1330,1150],[1420,1110],[560,1140],[330,1160],[1820,1060],[1990,1030],[860,760],[1040,420],[2360,612],[660,900],[1520,880]];
 const STAR_SPOTS=[[430,1322],[176,1336],[1886,752],[822,292],[2332,382],[2452,1112]];
@@ -505,7 +599,7 @@ const KITE_POS={x:1086,y:792};
 /* Round 2: 12 named micro-places. Coordinates stay on land / roads and are
    added to keepClearPoints(), so random buildings and trees cannot wall them off. */
 const MICRO_PLACES=[
- {id:'huilan',name:'回澜阁',x:560,y:980,icon:'阁',color:'#F59E0B',mapDy:-38},
+ {id:'huilan',name:'回澜阁',x:560,y:980,icon:'阁',color:'#F59E0B',mapDx:-26,mapDy:-46},
  {id:'signal',name:'信号山',x:650,y:650,icon:'山',color:'#34D399'},
  {id:'daxue',name:'大学路网红墙',x:760,y:860,icon:'墙',color:'#F472B6'},
  {id:'qinyu',name:'琴屿路',x:610,y:1040,icon:'琴',color:'#38BDF8'},
@@ -516,9 +610,40 @@ const MICRO_PLACES=[
  {id:'taidong',name:'台东步行街',x:1880,y:300,icon:'街',color:'#F87171'},
  {id:'aofan',name:'奥帆中心',x:1620,y:930,icon:'帆',color:'#2DD4BF',mapDx:-20,mapDy:34},
  {id:'qingrenba',name:'情人坝',x:2050,y:1010,icon:'坝',color:'#F9A8D4'},
- {id:'yanerdao',name:'燕儿岛',x:2380,y:940,icon:'岛',color:'#7DD3FC'}
+ {id:'yanerdao',name:'燕儿岛',x:2380,y:940,icon:'岛',color:'#7DD3FC'},
+ {id:'cathedral',name:'圣弥厄尔大教堂',x:450,y:780,icon:'堂',color:'#FBBF24',mapDx:-34,mapDy:-30},
+ {id:'christchurch',name:'基督教堂',x:740,y:560,icon:'钟',color:'#A78BFA',mapDx:26,mapDy:-26},
+ {id:'artmuseum',name:'青岛美术馆',x:520,y:880,icon:'美',color:'#F472B6',mapDx:-40,mapDy:30},
+ {id:'laoshe',name:'老舍故居',x:880,y:700,icon:'舍',color:'#FB923C',mapDx:34,mapDy:-22},
+ {id:'kangyouwei',name:'康有为故居',x:1100,y:470,icon:'康',color:'#F87171',mapDx:30,mapDy:-24},
+ {id:'paotai',name:'青岛山炮台',x:980,y:260,icon:'炮',color:'#94A3B8',mapDx:0,mapDy:26},
+ {id:'mixc',name:'万象城',x:1680,y:560,icon:'汇',color:'#2DD4BF',mapDx:30,mapDy:-22},
+ {id:'theatre',name:'青岛大剧院',x:1880,y:660,icon:'剧',color:'#F9A8D4',mapDx:28,mapDy:26},
+ {id:'polar',name:'极地海洋世界',x:2240,y:840,icon:'极',color:'#38BDF8',mapDx:34,mapDy:-22},
+ {id:'port',name:'沙子口渔港',x:2520,y:1040,icon:'港',color:'#F59E0B',mapDx:-30,mapDy:26},
+ {id:'licun',name:'李村夜市',x:1340,y:140,icon:'李',color:'#FB7185',mapDx:-20,mapDy:-24},
+ {id:'cruise',name:'邮轮母港',x:130,y:1040,icon:'邮',color:'#7DD3FC',mapDx:30,mapDy:26}
 ];
-const TOTAL_PLACES=LANDMARKS.length+MICRO_PLACES.length; /* 6 + 12 = 18 */
+const TOTAL_PLACES=LANDMARKS.length+MICRO_PLACES.length; /* 12 + 24 = 36 */
+const VEHICLE_DEFS=[
+ {id:'bike',name:'自行车',icon:'车',key:'B',fare:0,speed:'×1.9',stations:'全城随骑',desc:'按 B 上/下车，速度 ×1.9（可升级到 ×2.35），不耗体力。'},
+ {id:'ferry',name:'渔船接驳',icon:'船',key:'E',fare:0,speed:'接驳',stations:'栈桥码头 → 小青岛',desc:'在栈桥桥头按 E 乘渔船，免费接驳到小青岛灯塔。'},
+ {id:'bus',name:'观光巴士',icon:'巴',key:'V',fare:5,speed:'4站',stations:'栈桥·八大关·五四广场·啤酒街',desc:'按 V 乘观光巴士到下一站，5 海币/次，4 站循环。'},
+ {id:'tram',name:'海滨电车',icon:'电',key:'T',fare:4,speed:'4站',stations:'栈桥·大学路·海水浴场·五四广场',desc:'按 T 乘海滨电车到下一站，4 海币/次，4 站循环。'},
+ {id:'cable',name:'信号山缆车',icon:'缆',key:'R',fare:6,speed:'3站',stations:'信号山下站·上站·小青岛',desc:'按 R 乘信号山缆车到下一站，6 海币/次，3 站循环。'},
+ {id:'glider',name:'滑翔伞',icon:'伞',key:'Q',fare:12,speed:'×2.6',stations:'太平山·小鱼山·石老人',desc:'在起飞场按 Q 起飞，12 海币/次，速度 ×2.6，滞空 14 秒，可飞越建筑与海面。'},
+ {id:'jetski',name:'摩托艇',icon:'艇',key:'Z',fare:10,speed:'×2.2',stations:'栈桥码头·奥帆中心·石老人',desc:'在码头按 Z 出发，10 海币/次，速度 ×2.2，水上航行 20 秒。'},
+ {id:'balloon',name:'热气球',icon:'球',key:'O',fare:18,speed:'×1.8',stations:'五四广场·汇泉广场·石老人',desc:'在升空点按 O 升空，18 海币/次，速度 ×1.8，高度 120m，滞空 25 秒。'}
+];
+const VEHICLE_STATIONS={
+ bus:[{name:'栈桥站',x:520,y:980},{name:'八大关站',x:950,y:700},{name:'五四广场站',x:1650,y:920},{name:'啤酒街站',x:2050,y:560}],
+ tram:[{name:'栈桥电车站',x:500,y:1010},{name:'大学路电车站',x:790,y:880},{name:'第一海水浴场电车站',x:1250,y:1010},{name:'五四广场电车站',x:1680,y:900}],
+ cable:[{name:'信号山缆车下站',x:650,y:760},{name:'信号山缆车上站',x:650,y:600},{name:'小青岛缆车站',x:300,y:1330}],
+ ferry:[{name:'栈桥渔船码头',x:520,y:1330}],
+ glider:[{name:'太平山起飞场',x:1520,y:300},{name:'小鱼山起飞场',x:1080,y:730},{name:'石老人起飞场',x:2400,y:780}],
+ jetski:[{name:'栈桥码头',x:430,y:1210},{name:'奥帆中心码头',x:1620,y:1120},{name:'石老人码头',x:2400,y:1130}],
+ balloon:[{name:'五四广场升空点',x:1750,y:1050},{name:'汇泉广场升空点',x:1250,y:980},{name:'石老人升空点',x:2400,y:800}]
+};
 let BIKE_SPEED_MULT=1.9;
 const TIDE_CYCLE_SECONDS=120;
 const TIDE_PHASES=[
@@ -543,11 +668,11 @@ const CHAPTERS=[
  {name:'初到栈桥',goal:'点亮 1 座地标灯火',target:1,progress:()=>visited.size},
  {name:'街坊人情',goal:'完成 1 个街坊任务',target:1,progress:()=>questsDone()},
  {name:'潮汐贝壳',goal:'收集 12 枚贝壳',target:12,progress:()=>shellGot},
- {name:'微地点巡游',goal:'打卡 6 个微地点',target:6,progress:()=>microGot.size},
+ {name:'微地点巡游',goal:'打卡 12 个微地点',target:12,progress:()=>microGot.size},
  {name:'海钓时光',goal:'钓上 3 条渔获（破靴子不算）',target:3,progress:()=>fishGot},
  {name:'暮色相册',goal:'拍满 5 处拍照点',target:5,progress:()=>photoGot},
- {name:'六灯齐明',goal:'点亮全部 6 座地标灯火',target:6,progress:()=>visited.size},
- {name:'十八地点',goal:'打卡全部 18 个地点',target:18,progress:()=>placeCount()}
+ {name:'十二灯齐明',goal:'点亮全部 12 座地标灯火',target:12,progress:()=>visited.size},
+ {name:'三十六地点',goal:'打卡全部 36 个地点',target:36,progress:()=>placeCount()}
 ];
 function chapterState(){
   for(let i=0;i<CHAPTERS.length;i++){
@@ -566,29 +691,35 @@ const STALL_DEFS=[
 const CRAB_SPOTS=[[560,1128],[760,1146],[1080,1112],[1520,1108],[1720,1096],[2050,1088],[320,1140],[2280,1064]];
 const ACH_DEFS=[
  {id:'first',name:'初到青岛',desc:'探访第一处地标',medal:'青'},
- {id:'marks',name:'地标全探访',desc:'探访全部 6 处地标',medal:'标'},
+ {id:'marks',name:'十二灯火',desc:'探访全部 12 处地标',medal:'灯'},
  {id:'shells',name:'贝壳收藏家',desc:'收集全部 12 枚贝壳',medal:'贝'},
  {id:'stars',name:'金海星猎人',desc:'找到全部 6 颗隐藏金海星',medal:'星'},
  {id:'fisher',name:'钓鱼达人',desc:'钓上 5 条渔获（破靴子不算）',medal:'钓'},
  {id:'photo',name:'摄影师',desc:'拍满 5 处拍照点',medal:'影'},
  {id:'helper',name:'热心肠',desc:'完成全部 3 个街坊任务',medal:'心'},
- {id:'night',name:'夜行者',desc:'等到夜幕完全落下（约 4 分钟）',medal:'夜'},
+ {id:'night',name:'夜行者',desc:'等到夜幕完全落下（约 5 分钟）',medal:'夜'},
  {id:'runner',name:'疾跑者',desc:'累计疾跑 20 秒',medal:'跑'},
  {id:'perfect',name:'完美之夜',desc:'以 S 评级通关',medal:'S'}
 ];
-
 [['weather','观天者','经历3种天气','天'],['market','市集达人','市集交易5次','市'],['chef','海边大厨','制作3道料理','厨'],['friend','街坊之友','好感总和达到20','友'],['kite','风筝高手','放风筝成功3次','筝'],['bus','巴士漫游','乘观光巴士2次','巴'],['lens','镜头大师','摄影总分达到400','镜'],['sets','套装收藏家','集齐2套收藏套装','套']].forEach(a=>ACH_DEFS.push({id:a[0],name:a[1],desc:a[2],medal:a[3]}));
 [['sharer','分享达人','复制一次分享文案','享'],['archivist','存档大师','导出一份存档码','存'],['snapper','截图达人','保存一张游戏截图','截'],['curator','档案管理员','打开个人档案','档']].forEach(a=>ACH_DEFS.push({id:a[0],name:a[1],desc:a[2],medal:a[3]}));
+[['glider','滑翔伞飞行员','乘滑翔伞飞行 1 次','伞'],['jetski','摩托艇骑手','乘摩托艇航行 1 次','艇'],['balloon','热气球乘客','乘热气球升空 1 次','球'],['places36','三十六地点','打卡全部 36 个地点','点'],['comm18','委托达人','完成 18 个链式委托','委'],['npc24','街坊满堂','和 24 位街坊聊过天','坊'],['codex120','图鉴收藏家','图鉴收集达到 120 条','鉴'],['allvehicles','全载具制霸','乘坐全部 8 种载具','载']].forEach(a=>ACH_DEFS.push({id:a[0],name:a[1],desc:a[2],medal:a[3]}));
 const MEMORY_CARDS={
  zhanqiao:{title:'栈桥 · 海边相遇',lines:'海鸥在桥头盘旋，浪花一下下拍着礁石。\n你想起第一次来青岛的人，多半都是从这里开始认识这座城。\n灯火亮起时，桥像一条伸向海里的金色丝带。'},
  wusi:{title:'五四广场 · 青春与城市',lines:'火红的「五月的风」在夜色里旋转向上。\n广场上有人跑步，有人拍照，年轻人的笑声混着海风。\n这座城的青春，一直朝着海的方向生长。'},
  badaguan:{title:'八大关 · 老街时光',lines:'梧桐影子落在老别墅的墙上，街道安静得能听见落叶。\n每一栋房子都藏着一个旧故事。\n慢慢走，时光在这里不催人。'},
  beach:{title:'第一海水浴场 · 夏日记忆',lines:'退潮后的沙滩留着贝壳和浅浅的水洼，倒映着晚霞。\n夏天的青岛是咸的、热的、吵吵闹闹的。\n而此刻，只剩海浪轻轻收尾。'},
  lighthouse:{title:'小青岛 · 守望归航',lines:'白色灯塔一圈圈转着光，照着进出胶州湾的船。\n守塔的人说，灯亮着，回家的人就不慌。\n你站在礁石上，听见远处一声汽笛。'},
- beer:{title:'啤酒街 · 夜晚烟火',lines:'麦芽香混着烤串的烟火气，塑料袋装的散啤晃着金光。\n「哈啤酒，吃蛤蜊」——青岛的夜晚就这么热闹起来。\n灯串亮起时，整条街都像在干杯。'}
+ beer:{title:'啤酒街 · 夜晚烟火',lines:'麦芽香混着烤串的烟火气，塑料袋装的散啤晃着金光。\n「哈啤酒，吃蛤蜊」——青岛的夜晚就这么热闹起来。\n灯串亮起时，整条街都像在干杯。'},
+ station:{title:'青岛火车站 · 老城钟声',lines:'钟楼的指针走过一百多年，红瓦屋顶下是来来往往的旅人。\n出站就能闻到海风，这座城市从不让人迷路。\n你听见远处传来一声汽笛，像在说：欢迎来青岛。'},
+ zhongshan:{title:'中山公园 · 樱花大道',lines:'四月的风一吹，整条路都落满粉色花瓣。\n老人下棋，孩子追着鸽子跑，索道慢慢越过树梢。\n春天很短，但记忆会开很久。'},
+ museum:{title:'青岛啤酒博物馆 · 百年麦芽香',lines:'1903年的糖化锅还在冒着热气，木桶里是琥珀色的原浆。\n一杯刚下线的啤酒，泡沫细得像海边的浪。\n原来一座城的味道，可以香一百年。'},
+ tv:{title:'太平山电视塔 · 俯瞰老城',lines:'电梯升到观景台，整座青岛在脚下铺开。\n红瓦、绿树、碧海、蓝天，像一幅被夕阳染过的画。\n风很大，心却很静。'},
+ shilaoren:{title:'石老人 · 等待与归来',lines:'海中的礁石站了千万年，像一位等孩子归来的老人。\n清晨的第一缕光从海平面升起，把浪花照成金色。\n你忽然明白，青岛的浪漫是等出来的。'},
+ laoshan:{title:'崂山巨峰 · 海上第一名山',lines:'石阶一路向上，云雾从山谷里漫过来。\n站在巨峰顶上，海与天连成一线，道观的钟声远远传来。\n山在那里，海也在那里，时间好像慢了下来。'}
 };
-const SHELL_HINTS=['浴场西侧沙滩','浴场中段','浴场东侧','栈桥东侧海滩','小青岛岸边','浮山湾海滩','五四广场东侧','八大关南草坪','八大关北侧','啤酒街东侧','汇泉湾步道','音乐广场西侧'];
-const STAR_HINTS=['栈桥桥头礁石','小青岛灯塔下','浮山湾高处','八大关西北角','啤酒街后巷','东部海滩尽头'];
+const SHELL_HINTS=['浴场西侧沙滩 · 扇贝','浴场中段 · 海螺','浴场东侧 · 花蛤','栈桥东侧海滩 · 牡蛎','小青岛岸边 · 鲍鱼','浮山湾海滩 · 猫眼螺','五四广场东侧 · 香螺','八大关南草坪 · 毛蚶','八大关北侧 · 蛏子','啤酒街东侧 · 海瓜子','汇泉湾步道 · 扇贝','音乐广场西侧 · 花蛤'];
+const STAR_HINTS=['栈桥桥头礁石 · 海燕','小青岛灯塔下 · 多棘海盘车','浮山湾高处 · 太阳海星','八大关西北角 · 砂海星','啤酒街后巷 · 蓝海星','东部海滩尽头 · 金海星'];
 
 /* ================= State ================= */
 let buildings=[],trees=[],shells=[],starfish=[],npcs=[],particles=[],gulls=[],lamps=[],bursts=[],benches=[];
@@ -664,6 +795,7 @@ function keepClearPoints(){
   SHELL_SPOTS.forEach(p=>pts.push(p));
   STAR_SPOTS.forEach(p=>pts.push(p));
   STALL_DEFS.forEach(s=>pts.push([s.x+s.w/2,s.y+s.h/2]));
+  Object.keys(VEHICLE_STATIONS).forEach(k=>VEHICLE_STATIONS[k].forEach(s=>pts.push([s.x,s.y])));
   return pts;
 }
 function buildWorld(){
@@ -676,7 +808,7 @@ function buildWorld(){
     if(nearClear(vx+45,vy+35,135))continue; /* never wall off the Badaguan landmark / quest spots */
     buildings.push({x:vx,y:vy,w:rand(74,104),h:rand(58,84),c:villaCols[i%5],roof:'#B45309',label:'',style:i%3===0?'tower':'villa'});}
   const cityCols=['#334155','#3B4A63','#2E3B52','#42506B'];
-  for(let i=0;i<26;i++){const x=rand(150,2450),y=rand(90,860);
+  for(let i=0;i<42;i++){const x=rand(150,2450),y=rand(90,860);
     if(Math.hypot(x-1750,y-980)<260||Math.hypot(x-2150,y-430)<240||(x>700&&x<1500&&y>280&&y<820))continue;
     if(nearClear(x+60,y+60,150))continue; // keep quest/collectible spots reachable
     buildings.push({x,y,w:rand(70,150),h:rand(60,150),c:cityCols[i%4],roof:'#1E293B',label:'',
@@ -685,7 +817,7 @@ function buildWorld(){
     label:i===2?'啤酒':'店',style:'shop'});
   buildings.push({x:1560,y:760,w:120,h:90,c:'#334155',roof:'#1E293B',label:'奥帆中心',style:'arch'});
   buildings.push({x:1960,y:820,w:110,h:80,c:'#3B4A63',roof:'#1E293B',label:'音乐广场',style:'tower'});
-  for(let i=0;i<150;i++){const x=rand(50,2550),y=rand(60,1120);
+  for(let i=0;i<170;i++){const x=rand(50,2550),y=rand(60,1120);
     if(buildings.some(b=>x>b.x-24&&x<b.x+b.w+24&&y>b.y-24&&y<b.y+b.h+24))continue;
     if(nearClear(x,y,62))continue;
     if(x>372&&x<488&&y>930)continue; // keep the pier entrance open
@@ -721,8 +853,8 @@ function buildWorld(){
 }
 function placeShells(){
   shells=[];
-  SHELL_SPOTS.forEach((s,i)=>shells.push({x:s[0],y:s[1],got:false,phase:rand(0,6.28),star:i%4===3}));
-  starfish=STAR_SPOTS.map(s=>({x:s[0],y:s[1],got:false,phase:rand(0,6.28)}));
+  SHELL_SPOTS.forEach((s,i)=>shells.push({x:s[0],y:s[1],got:false,phase:rand(0,6.28),star:i%4===3,sp:SHELL_SP_MAP[i]}));
+  starfish=STAR_SPOTS.map((s,i)=>({x:s[0],y:s[1],got:false,phase:rand(0,6.28),sp:i}));
 }
 function placeNpcs(){
   const ROUTES={daye:[[700,1080],[560,1108],[820,1060]],ayi:[[1330,1020],[1200,1046],[1450,1000]],student:[[900,758],[1010,700],[820,830]],runner:[[1650,900],[1450,950],[1880,880],[1750,1010]],boss:[[2080,500],[2150,560],[2020,560]],fisher:[[440,1240],[430,1180],[446,1290]]};
@@ -1083,7 +1215,7 @@ function getObjective(){
 function showMemoryCard(id){
   const card=MEMORY_CARDS[id];if(!card)return;
   document.getElementById('memTitle').textContent=card.title;
-  document.getElementById('memSub').textContent='城市记忆 · '+memories.size+' / 6 已收集';
+  document.getElementById('memSub').textContent='城市记忆 · '+memories.size+' / 12 已收集';
   document.getElementById('memText').innerHTML=card.lines.replace(/\n/g,'<br>');
   const el=document.getElementById('memoryCard');
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
@@ -1100,16 +1232,16 @@ function renderAlbum(){
     '<'+(onclick?'button':'div')+' class="albItem'+(got?' got':'')+'"'+(onclick?' onclick="'+onclick+'"':'')+
     '><span class="ai">'+(got?icon:'？')+'</span>'+(got?name:'未收集')+'<br>'+sub+'</'+(onclick?'button':'div')+'>';
   document.getElementById('albumSub').textContent=
-    '地点 '+placeCount()+'/18 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 城市记忆 '+memories.size+'/6 · 拍照 '+photoGot+'/5 · 按 C 关闭';
+    '地点 '+placeCount()+'/36 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 城市记忆 '+memories.size+'/12 · 拍照 '+photoGot+'/5 · 按 C 关闭';
   document.getElementById('albumBody').innerHTML=
     '<div class="albSec"><h4>贝壳 '+shellGot+' / 12</h4><div class="albGrid">'+
-      shells.map((sh,i)=>item('贝','贝壳 '+(i+1),sh.got?'已收入风铃':SHELL_HINTS[i],sh.got)).join('')+'</div></div>'+
+      shells.map((sh,i)=>item('贝',(SHELL_SPECIES[sh.sp]?SHELL_SPECIES[sh.sp].name:'贝壳')+' '+(i+1),sh.got?'已收入风铃':SHELL_HINTS[i],sh.got)).join('')+'</div></div>'+
     '<div class="albSec"><h4>隐藏金海星 '+starGot+' / 6</h4><div class="albGrid">'+
       starfish.map((st,i)=>item('星','金海星 '+(i+1),st.got?'金光闪闪':STAR_HINTS[i],st.got)).join('')+'</div></div>'+
     '<div class="albSec"><h4>城市记忆 '+memories.size+' / 6（点已收集卡片重温）</h4><div class="albGrid">'+
       LANDMARKS.map(l=>item(l.icon,MEMORY_CARDS[l.id].title,memories.has(l.id)?'点击重温':'点亮'+l.name+'灯火解锁',memories.has(l.id),
         memories.has(l.id)?"showMemoryCard('"+l.id+"')":null)).join('')+'</div></div>'+
-    '<div class="albSec"><h4>微地点打卡 '+microGot.size+' / 12（总地点 '+placeCount()+' / 18）</h4><div class="albGrid">'+
+    '<div class="albSec"><h4>微地点打卡 '+microGot.size+' / 24（总地点 '+placeCount()+' / 36）</h4><div class="albGrid">'+
       MICRO_PLACES.map(m=>item(m.icon,m.name,microGot.has(m.id)?'已打卡':'走近标识牌自动打卡',microGot.has(m.id))).join('')+'</div></div>'+
     '<div class="albSec"><h4>拍照点 '+photoGot+' / 5</h4><div class="albGrid">'+
       PHOTO_SPOTS.map(pp=>item('拍',pp.name,pp.taken?'已拍下':'长按 F 拍照',pp.taken)).join('')+'</div></div>';
@@ -1135,7 +1267,7 @@ function updateTracker(){
   const cs=chapterState();
   if(chapterSeen!==null&&cs.index>chapterSeen){
     const finished=CHAPTERS[chapterSeen];
-    toast(cs.done?'海岸主线完成：第8章 · 十八地点 18/18':'主线推进：完成第'+(chapterSeen+1)+'章「'+finished.name+'」→ 第'+cs.number+'章「'+cs.chapter.name+'」');
+    toast(cs.done?'海岸主线完成：第8章 · 三十六地点 36/36':'主线推进：完成第'+(chapterSeen+1)+'章「'+finished.name+'」→ 第'+cs.number+'章「'+cs.chapter.name+'」');
     beep(880,.16,'triangle');
   }
   chapterSeen=cs.index;
@@ -1143,14 +1275,14 @@ function updateTracker(){
   if(dots)dots.innerHTML=LANDMARKS.map(l=>
     '<div class="beacon'+(visited.has(l.id)?' lit':'')+'" title="'+l.name+'">'+l.icon+'</div>').join('');
   const bc=document.getElementById('beaconCount');
-  if(bc)bc.textContent='灯火 '+visited.size+'/6';
+  if(bc)bc.textContent='灯火 '+visited.size+'/12';
   const qo=document.getElementById('questObjective');
   if(qo){
     const o=getObjective();
     const chapterLine='<span class="chapter">第'+cs.number+'章 · '+cs.chapter.name+' '+cs.value+'/'+cs.target+'</span> · '+cs.chapter.goal;
-    if(!o)qo.innerHTML=chapterLine+'<br>灯火与贝壳完成：继续打卡微地点，集齐 <b>地点 '+placeCount()+'/18</b>。';
+    if(!o)qo.innerHTML=chapterLine+'<br>灯火与贝壳完成：继续打卡微地点，集齐 <b>地点 '+placeCount()+'/36</b>。';
     else qo.innerHTML=chapterLine+'<br>当前目标：<b>'+o.name+'</b> · 距离 <b>'+o.dist+'m</b> · 奖励 '+o.reward+
-      '<br>地点 <b>'+placeCount()+'/18</b> · 贝壳 <b>'+shellGot+'/12</b> · 灯火 <b>'+visited.size+'/6</b>（M 世界地图）';
+      '<br>地点 <b>'+placeCount()+'/36</b> · 贝壳 <b>'+shellGot+'/12</b> · 灯火 <b>'+visited.size+'/12</b>（M 世界地图）';
   }
 }
 
@@ -1366,7 +1498,7 @@ function spawnEvent(kind){
     dynEvent={type,x:1660,y:1010,t:90,done:false};
     toast('随机事件：五四广场边有街头艺人在唱歌，去听听（按 E）');
   }else{
-    const lm=LANDMARKS[Math.floor(rand(0,6))];
+    const lm=LANDMARKS[Math.floor(rand(0,LANDMARKS.length))];
     dynEvent={type,x:950,y:880,t:120,target:lm,following:false,done:false};
     toast('随机事件：一位游客在八大关迷路了，想去「'+lm.name+'」，去帮帮他');
   }
@@ -1504,9 +1636,9 @@ function drawWorldMap(){
   for(let x=0;x<=WORLD.w;x+=40)g.lineTo(x*sx,(shoreY(x)-8)*sy);
   g.stroke();
   g.fillStyle='rgba(186,230,253,.9)';g.font='bold 21px serif';g.textAlign='center';
-  g.fillText('胶 州 湾 · 黄 海',mw*.52,mh-34);
+  g.fillText('胶 州 湾 · 黄 海',mw*.52,mh-86);
   /* roads connecting landmarks */
-  const route=['lighthouse','zhanqiao','beach','wusi','beer','badaguan','beach'];
+  const route=['station','zhanqiao','beach','wusi','museum','beer','shilaoren','laoshan','tv','badaguan','zhongshan','station'];
   g.strokeStyle='rgba(253,230,138,.75)';g.lineWidth=4;g.setLineDash([11,8]);g.lineCap='round';
   g.beginPath();
   route.forEach((id,i)=>{const l=LANDMARKS.find(v=>v.id===id);
@@ -1570,7 +1702,7 @@ function drawWorldMap(){
     g.strokeStyle='#FDE68A';g.lineWidth=4;
     g.beginPath();g.arc(objMap.x*sx,objMap.y*sy,30,0,6.29);g.stroke();
     g.font='bold 15px sans-serif';g.textAlign='center';
-    const ot='当前目标 · '+objMap.name+' '+objMap.dist+'m';
+    const ot='当前目标 · '+(objMap.kind==='shell'?'贝壳':objMap.name)+' '+objMap.dist+'m';
     const otw=g.measureText(ot).width+22;
     g.fillStyle='rgba(120,53,15,.92)';
     g.beginPath();g.roundRect(objMap.x*sx-otw/2,objMap.y*sy+26,otw,27,13);g.fill();
@@ -1599,14 +1731,17 @@ function drawWorldMap(){
     g.beginPath();g.moveTo(0,-46);g.lineTo(7,0);g.lineTo(-7,0);g.closePath();g.fill();g.restore();}
   g.fillStyle='#F8FAFC';g.font='bold 17px serif';g.fillText('北',0,-58);
   g.restore();
-  /* legend */
-  g.textAlign='left';g.font='14px sans-serif';
-  const leg=[['#F59E0B','地标灯火 '+visited.size+'/6（点击设路标）'],['#2DD4BF','微地点 '+microGot.size+'/12 · 总地点 '+placeCount()+'/18'],['#FDE68A','贝壳'],['#2DD4BF','拍照点'],['#7DD3FC','钓鱼点'],['#818CF8','你的位置']];
-  g.fillStyle='rgba(15,23,42,.78)';
-  g.beginPath();g.roundRect(16,16,300,leg.length*25+18,12);g.fill();
+  /* legend: compact 2-column box, top-left */
+  g.textAlign='left';g.font='12px sans-serif';g.textBaseline='middle';
+  const leg=[['#F59E0B','地标灯火 '+visited.size+'/12'],['#2DD4BF','微地点 '+microGot.size+'/24 · 总地点 '+placeCount()+'/36'],
+             ['#FDE68A','贝壳 '+shellGot+'/12'],['#2DD4BF','拍照点 '+photoGot+'/5'],
+             ['#7DD3FC','钓鱼点'],['#818CF8','你的位置 · 街坊 '+NPC_DEFS.length]];
+  g.fillStyle='rgba(15,23,42,.82)';
+  g.beginPath();g.roundRect(14,14,404,leg.length/2*24+16,12);g.fill();
   leg.forEach((it,i)=>{
-    g.fillStyle=it[0];g.beginPath();g.arc(38,40+i*25,7,0,6.29);g.fill();
-    g.fillStyle='#F1F5F9';g.fillText(it[1],54,41+i*25);});
+    const col=i%2,row=Math.floor(i/2),lx=32+col*198,ly=32+row*24;
+    g.fillStyle=it[0];g.beginPath();g.arc(lx,ly,6,0,6.29);g.fill();
+    g.fillStyle='#F1F5F9';g.fillText(it[1],lx+14,ly+1);});
   g.strokeStyle='rgba(253,230,138,.5)';g.lineWidth=3;g.strokeRect(4,4,mw-8,mh-8);
 }
 
@@ -1615,6 +1750,7 @@ function toggleBike(){
   if(state!=='playing'||dialogOpen||fishing||mapOpen||shopOpen||albumOpen)return;
   bikeOn=!bikeOn;
   toast(bikeOn?'骑上自行车：速度 ×1.9，按 B 下车':'下车步行：按 B 随时骑车');
+  if(bikeOn&&window.QD_ATLAS)QD_ATLAS.onVehicle('bike');
   beep(bikeOn?740:520,.12,'triangle');
   burst(player.x,player.y+12,bikeOn?'#FDE68A':'#94A3B8',12);
   updateHUD();saveProgress();
@@ -1746,7 +1882,12 @@ document.getElementById('mapCanvas').addEventListener('pointerdown',e=>{
     waypoint={x:best.x,y:best.y,name:best.name};
     updateTracker();
     toast('当前目标已设：'+best.name+'，跟随金色箭头');beep(880,.12);toggleWorldMap(false);}
-  else toast('点击一座地标来设定路标');
+  else{
+    let mb=null,md=110;
+    MICRO_PLACES.forEach(m=>{const d=Math.hypot(wx-m.x,wy-m.y);if(d<md){md=d;mb=m;}});
+    if(mb){waypoint={x:mb.x,y:mb.y,name:mb.name};toast('已设路标：'+mb.name+'（微地点）');beep(880,.12);toggleWorldMap(false);}
+    else toast('点击一座地标或微地点来设定路标');
+  }
 });
 
 /* ================= Interact ================= */
@@ -1814,12 +1955,13 @@ function interact(){
   if(hit.type==='landmark'){
     if(!visited.has(o.id)){
       visited.add(o.id);
+      if(window.QD_ATLAS)QD_ATLAS.pushCheckin(o.id);
       const pts=addScore(200,true);gainCoins(20);gainXP(60);
       beep(880,.18);beep(1174,.22);burst(o.x,o.y-40,'#F59E0B',36);burst(o.x,o.y-90,'#FDE68A',24);
-      toast('点亮灯火：'+o.name+'（'+visited.size+'/6）+'+pts+' 分 · +20 海币');sfxInteract();
+      toast('点亮灯火：'+o.name+'（'+visited.size+'/12）+'+pts+' 分 · +20 海币');sfxInteract();
       ensureObjective(true);updateTracker();
       unlockAch('first');
-      if(visited.size>=6)unlockAch('marks');
+      if(visited.size>=12)unlockAch('marks');
       if(!memories.has(o.id)){memories.add(o.id);showMemoryCard(o.id);}
       saveProgress();
       checkWin();
@@ -1830,6 +1972,7 @@ function interact(){
     if(!talkQuestNpc(o))showNpcChoices(o);
   }else if(hit.type==='ferry'){
     sfxSplash();burst(player.x,player.y,'#7DD3FC',26);
+    if(window.QD_ATLAS)QD_ATLAS.onVehicle('ferry');
     player.x=330;player.y=1210;moveTarget=null;movePath=null;
     cam.x=clamp(player.x-W/2,0,Math.max(0,WORLD.w-W));cam.y=clamp(player.y-H/2,0,Math.max(0,WORLD.h-H));
     const pts=addScore(80,true);gainXP(20);
@@ -2012,7 +2155,7 @@ function takePhoto(fromHold){
 
 /* ================= Win / grade ================= */
 function checkWin(){
-  if(state!=='playing'||won||visited.size<6||shellGot<12)return;
+  if(state!=='playing'||won||visited.size<12||shellGot<12)return;
   state='win';won=true;moveTarget=null;movePath=null;
   const timeBonus=Math.max(0,600-Math.floor(elapsed)*2);
   score+=timeBonus;
@@ -2023,9 +2166,9 @@ function checkWin(){
   document.getElementById('gradeBig').textContent=grade;
   document.getElementById('gradeLabel').textContent={S:'完美之夜',A:'青岛通',B:'海滨旅人',C:'初来乍到'}[grade];
   const stats=[   // 12 stat tiles + 1 big final-score tile = 13-stat breakdown
-    ['用时',fmtTime(elapsed)],['时间奖励','+'+timeBonus],['地点',placeCount()+' / 18'],['贝壳','12 / 12'],
-    ['金海星',starGot+' / 6'],['相册照片',photoGot+' / 5'],['渔获',fishGot+' 条'],['街坊任务',questsDone()+' / 3'],
-    ['成就',achGot.size+' / '+ACH_DEFS.length],['等级','Lv.'+level],['海币',coins],['赶走螃蟹',crabsShooed+' 只']
+    ['用时',fmtTime(elapsed)],['时间奖励','+'+timeBonus],['地点',placeCount()+' / 36'],['灯火',visited.size+' / 12'],
+    ['贝壳',shellGot+' / 12'],['金海星',starGot+' / 6'],['相册照片',photoGot+' / 5'],['街坊任务',questsDone()+' / 3'],
+    ['委托',(SYS.commDone||0)+' / 60'],['成就',achGot.size+' / '+ACH_DEFS.length],['等级','Lv.'+level],['海币',coins]
   ];
   document.getElementById('winStats').innerHTML=
     stats.map(r=>'<div class="winStat"><div class="v">'+r[1]+'</div><div class="k">'+r[0]+'</div></div>').join('')+
@@ -2062,11 +2205,11 @@ function updateHUD(){
   if(shellGot!==prevShell){if(prevShell>=0)popNum('shellCount');prevShell=shellGot;}
   if(visited.size!==prevMark){if(prevMark>=0)popNum('markCount');prevMark=visited.size;}
   hudText('shellCount',shellGot+' / 12');
-  hudText('markCount',visited.size+' / 6');
+  hudText('markCount',visited.size+' / 12');
   hudText('starCount',starGot+' / 6');
   hudText('photoCount',photoGot+' / 5');
   hudText('fishCount',fishGot);
-  hudText('placeCount',placeCount()+' / 18');
+  hudText('placeCount',placeCount()+' / 36');
   const tide=currentTide();
   hudText('tideState',tide.name+tide.remaining+'s'+(tide.bonus?'·+50%':''));
   hudText('bikeState',bikeOn?'骑行×1.9·B下车':'步行·B骑车');
@@ -2082,12 +2225,12 @@ function updateHUD(){
   /* objective banner: one glance = where + how far + what to press + progress */
   const o=(typeof shells!=='undefined'&&shells.length)?getObjective():null;
   let html;
-  if(!o)html='<span class="objK">灯火完成</span>继续打卡微地点 · 地点 '+placeCount()+'/18';
+  if(!o)html='<span class="objK">灯火完成</span>继续打卡微地点 · 地点 '+placeCount()+'/36';
   else{
     const act=o.kind==='landmark'?(o.dist<=9?'就在眼前 · 按 <b>E</b> 点亮灯火':'跟随光柱前往 · 按 <b>E</b> 点亮')
                                :(o.dist<=4?'就在脚边 · 走过去拾取':'跟随金色箭头拾取');
     html='<span class="objK">当前目标</span>前往 <b>'+o.name+'</b> <span class="objDist">'+o.dist+'m</span> · '+act+
-      '<span class="objProg">地点 '+placeCount()+'/18 · 贝壳 '+shellGot+'/12</span>';
+      '<span class="objProg">地点 '+placeCount()+'/36 · 贝壳 '+shellGot+'/12</span>';
   }
   if(html!==prevObj){
     const obj=hudEl('objective');obj.innerHTML=html;
@@ -2435,10 +2578,12 @@ function update(dt){
   MICRO_PLACES.forEach(m=>{
     if(!microGot.has(m.id)&&Math.hypot(player.x-m.x,player.y-m.y)<58){
       microGot.add(m.id);
+      if(window.QD_ATLAS)QD_ATLAS.pushCheckin(m.id);
       const pts=addScore(80,true);gainCoins(8);gainXP(15);
       burst(m.x,m.y-24,m.color,24);beep(1174,.14,'triangle');
       setTimeout(()=>beep(1568,.16,'triangle'),90);
-      toast('微地点打卡：'+m.name+' · 地点 '+placeCount()+'/18（微地点 '+microGot.size+'/12）+'+pts+' 分');
+      toast('微地点打卡：'+m.name+' · 地点 '+placeCount()+'/36（微地点 '+microGot.size+'/24）+'+pts+' 分');
+      if(window.QD_ATLAS)QD_ATLAS.checkAch();
       updateTracker();saveProgress();updateHUD();
     }
   });
@@ -3970,7 +4115,8 @@ function drawMicroPlaces(){
     ctx.strokeStyle='#8A6D4B';ctx.lineWidth=5;ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(0,14);ctx.lineTo(0,-28+bob);ctx.stroke();
     ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    const label=(got?'✓ ':'')+m.name,tw=ctx.measureText(label).width+30;
+    const seq=window.QD_ATLAS?QD_ATLAS.checkinSeq(m.id):0;
+    const label=(got?'✓ #'+seq+' ':'')+m.name,tw=ctx.measureText(label).width+30;
     ctx.fillStyle=got?'rgba(6,78,59,.92)':'rgba(15,23,42,.88)';
     roundRect(-tw/2,-58+bob,tw,30,15);ctx.fill();
     ctx.strokeStyle=got?'#34D399':m.color;ctx.lineWidth=1.8;
@@ -4043,7 +4189,8 @@ function drawLandmarkPins(){
     ctx.fillStyle=done?'rgba(52,211,153,.92)':'rgba(245,158,11,.95)';ctx.fill();
     ctx.font='bold 15px sans-serif';
     const isObjPin=objPin&&objPin.kind==='landmark'&&objPin.id===l.id;
-    const pinLabel=isObjPin?l.name+' · '+objPin.dist+'m':l.name;
+    const seq=window.QD_ATLAS?QD_ATLAS.checkinSeq(l.id):0;
+    const pinLabel=isObjPin?l.name+' · '+objPin.dist+'m':(l.name+(done?' · 打卡 #'+seq+' · 灯火已亮':' · 灯火未亮'));
     const tw=ctx.measureText(pinLabel).width+20;
     ctx.fillStyle=isObjPin?'rgba(69,42,4,.88)':'rgba(15,23,42,.78)';roundRect(-tw/2,-52,tw,26,13);ctx.fill();
     if(isObjPin){ctx.strokeStyle='rgba(245,158,11,.9)';ctx.lineWidth=1.6;roundRect(-tw/2,-52,tw,26,13);ctx.stroke();}
@@ -4210,19 +4357,22 @@ function draw(){
     f:()=>drawPerson(npc.x,npc.y,npc.color,npc.dir,0,npc.name,false,
       {id:npc.id,phase:npc.walkP||0,moving:!!npc.moving})});});
   render.push({y:player.y+20,
-    f:()=>{drawBicycle();drawPerson(player.x,player.y,'#6366F1',player.dir,0,
+    f:()=>{drawBicycle();drawPerson(player.x,player.y-(window.QD_LIFT||0),'#6366F1',player.dir,0,
       bikeOn?'你 · 骑行中':'你',true,
-      {id:'player',phase:player.walkP,moving:player.moving,faceY:Math.sin(player.face)});}});
+      {id:'player',phase:player.walkP,moving:player.moving&&!(window.QD_LIFT>8),faceY:Math.sin(player.face)});}});
   render.sort((a,b)=>a.y-b.y);
   render.forEach(r=>r.f());
   /* NPC nameplates always on top: walking behind a building/tree must not
      read as the streetfolk disappearing. */
   npcs.forEach(npc=>{if(!inView(npc.x,npc.y,80))return;
-    const label=npc.name,tw=ctx.measureText(label).width+54;
-    ctx.save();ctx.translate(npc.x,npc.y-62+Math.sin(tGlobal*2.4+npc.phase)*1.5);
-    ctx.fillStyle='rgba(8,15,30,.72)';roundRect(-tw/2,-11,tw,20,10);ctx.fill();
-    ctx.strokeStyle=npc.color;ctx.lineWidth=1.2;roundRect(-tw/2,-11,tw,20,10);ctx.stroke();
-    ctx.fillStyle='#F8FAFC';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const fav=(typeof SYS!=='undefined'&&SYS&&SYS.favor)?(SYS.favor[npc.id]||0):0;
+    const label=npc.name+' · '+(npc.job||'街坊')+(fav>0?' ♥'+fav:'')+(window.QD_SHOW?'':' · E');
+    ctx.font='bold 11px sans-serif';
+    const tw=ctx.measureText(label).width+22;
+    ctx.save();ctx.translate(npc.x,npc.y-64+Math.sin(tGlobal*2.4+npc.phase)*1.5);
+    ctx.fillStyle='rgba(8,15,30,.8)';roundRect(-tw/2,-13,tw,24,12);ctx.fill();
+    ctx.strokeStyle=npc.color;ctx.lineWidth=1.6;roundRect(-tw/2,-13,tw,24,12);ctx.stroke();
+    ctx.fillStyle='#F8FAFC';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText((npc.moving?'● ':'○ ')+label,0,0);ctx.restore();});
 
   /* passing cloud shadows */
@@ -4670,9 +4820,9 @@ const RECIPES=[
  {id:'beerclam',name:'啤酒蛤蜊锅',need:{fish:1,shell:1},desc:'鱼×1+壳×1 → 食物+2，食用精力+30',kind:'food',out:2},
  {id:'shellframe',name:'贝壳相框',need:{shell:2},desc:'壳×2 → 工艺品+1，市集高价卖',kind:'craft'}];
 const BUS_STOPS=[{name:'栈桥站',x:520,y:980},{name:'八大关站',x:950,y:700},{name:'五四广场站',x:1650,y:920},{name:'啤酒街站',x:2050,y:560}];
-const SETS=[{id:'shellset',name:'贝壳套装',test:()=>shellGot>=12},{id:'starset',name:'金海星套装',test:()=>starGot>=6},{id:'photoset',name:'暮色相册套装',test:()=>photoGot>=5},{id:'placeset',name:'十八地点套装',test:()=>placeCount()>=18}];
+const SETS=[{id:'shellset',name:'贝壳套装',test:()=>shellGot>=12},{id:'starset',name:'金海星套装',test:()=>starGot>=6},{id:'photoset',name:'暮色相册套装',test:()=>photoGot>=5},{id:'placeset',name:'三十六地点套装',test:()=>placeCount()>=36}];
 let SYS=null;
-function freshSys(){return {weather:0,weatherSeen:[0],prices:GOODS.map(g=>g.base),favor:{},inv:{fish:0,shell:0,food:0,craft:0},photoScore:0,photoGrades:[],trades:0,crafted:0,kiteWins:0,busRides:0,setsDone:[],lastFish:0,lastShell:0,lastPhoto:0,talkCd:{}};}
+function freshSys(){return {weather:0,weatherSeen:[0],prices:GOODS.map(g=>g.base),favor:{},inv:{fish:0,shell:0,food:0,craft:0},photoScore:0,photoGrades:[],trades:0,crafted:0,kiteWins:0,busRides:0,setsDone:[],lastFish:0,lastShell:0,lastPhoto:0,talkCd:{},gifts:0,commDone:0,commNum:1,commBase:0,fishSeen:[],metNpcs:[],craftedRecipes:[],checkinLog:[],vehicleRides:{bike:0,ferry:0,bus:0,tram:0,cable:0,glider:0,jetski:0,balloon:0}};}
 function saveSys(){try{localStorage.setItem('qingdaoDuskSys',JSON.stringify(SYS));}catch(e){}}
 function loadSys(){try{const d=JSON.parse(localStorage.getItem('qingdaoDuskSys')||'null');if(d&&d.inv&&d.prices)return Object.assign(freshSys(),d);}catch(e){}return freshSys();}
 SYS=loadSys();
@@ -4683,11 +4833,11 @@ function sysAch(id){if(typeof unlockAch==='function')unlockAch(id);}
 function renderSysHUD(){
   const set=(id,v)=>{const e=document.getElementById(id);if(e&&e.textContent!==String(v))e.textContent=v;};
   set('weatherState',sysWeather().name);set('dayPhase',dayPhaseName());
-  set('favorTotal',favorTotal()+'/60');
+  set('favorTotal',favorTotal()+'/480');
   set('invState','鱼'+SYS.inv.fish+'·壳'+SYS.inv.shell+'·食'+SYS.inv.food+'·艺'+SYS.inv.craft);
   set('photoScore',SYS.photoScore);set('setState',SYS.setsDone.length+'/4');
   const t=document.getElementById('sysTicker');
-  if(t)t.textContent='天气 '+sysWeather().name+'（钓鱼×'+sysWeather().fish+'）· '+currentTide().name+' · 市集 鲜鱼'+SYS.prices[0]+' 工艺品'+SYS.prices[1]+' 蛤蜊'+SYS.prices[3]+' · 好感'+favorTotal()+' · 套装'+SYS.setsDone.length+'/4 · L日志 K制作 G风筝 V巴士 X复制 U档案 H帮助';
+  if(t)t.textContent='天气 '+sysWeather().name+'（钓鱼×'+sysWeather().fish+'）· '+currentTide().name+' · 市集 鲜鱼'+SYS.prices[0]+' 工艺品'+SYS.prices[1]+' 蛤蜊'+SYS.prices[3]+' · 好感'+favorTotal()+'/480 · 套装'+SYS.setsDone.length+'/4 · 委托 '+(SYS.commDone||0)+'/60 · 8载具 · L日志 K制作 G风筝 V巴士 X复制 U档案 H帮助';
 }
 const _updateHUD=updateHUD;updateHUD=function(){_updateHUD();renderSysHUD();};
 const _reset=reset;reset=function(rd){_reset(rd);if(!rd){SYS=freshSys();saveSys();}else{SYS=loadSys();SYS.lastFish=fishGot;SYS.lastShell=shellGot;SYS.lastPhoto=photoGot;}renderSysHUD();};
@@ -4702,7 +4852,7 @@ function renderJournal(){
   const prices=GOODS.map((g,i)=>'<div>'+g.name+' '+SYS.prices[i]+' 海币 '+(SYS.prices[i]>=g.base?'▲':'▼')+'</div>').join('');
   document.getElementById('journalBody').innerHTML='<div class="sysGrid">'
    +'<div class="sysCard"><h4>8章海岸主线</h4>'+chapters+'</div>'
-   +'<div class="sysCard"><h4>街坊好感（聊天/送礼提升）</h4>'+favors+'</div>'
+   +'<div class="sysCard"><h4>街坊好感 48位（聊天/送礼提升）</h4>'+favors+'</div>'
    +'<div class="sysCard"><h4>收藏套装 4套</h4>'+sets+'<div>摄影评分 '+SYS.photoScore+' 分 · '+SYS.photoGrades.join(' ')+'</div></div>'
    +'<div class="sysCard"><h4>市集行情（30秒波动）· '+sysWeather().name+' · '+dayPhaseName()+'</h4>'+prices+'<div>观光巴士 V：4站互通，5海币/次（已乘'+SYS.busRides+'次）</div></div></div>';
 }
@@ -4730,6 +4880,7 @@ function rideBus(){if(coins<5){toast('观光巴士5海币，海币不够');retur
   const cur=BUS_STOPS.map((s,i)=>({s,i,d:Math.hypot(player.x-s.x,player.y-s.y)})).sort((a,b)=>a.d-b.d)[0];
   const next=BUS_STOPS[(cur.i+1)%BUS_STOPS.length];coins-=5;player.x=next.x;player.y=next.y;
   moveTarget=null;movePath=null;SYS.busRides++;toast('观光巴士 → '+next.name+'（-5海币）');
+  if(window.QD_ATLAS)QD_ATLAS.onVehicle('bus');
   if(SYS.busRides>=2)sysAch('bus');saveSys();updateHUD();}
 function renderCraft(){
   document.getElementById('craftBody').innerHTML='<div class="sysGrid"><div class="sysCard"><h4>制作烹饪 '+RECIPES.length+'道（背包 鱼'+SYS.inv.fish+' 壳'+SYS.inv.shell+' 食'+SYS.inv.food+' 艺'+SYS.inv.craft+'）</h4>'
@@ -4905,7 +5056,7 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
 <div id="helpPanel" class="qdWrap">
   <div class="qdPanel">
     <h3>帮助 · 操作指南</h3>
-    <div class="qdSub">青岛暮色 v3.0 完全版</div>
+    <div class="qdSub">青岛暮色 ATLAS 7.0 · 36 地点 / 60 委托 / 48 街坊 / 184 图鉴 / 8 载具 / 30 成就</div>
     <div class="qdCard">
       <h4>⌨️ 键盘</h4>
       <div class="qdKeys">
@@ -4913,11 +5064,13 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
         <div><kbd>Shift</kbd> 疾跑（耗体力）</div>
         <div><kbd>E</kbd> / <kbd>空格</kbd> 互动 · 钓鱼提竿 · 赶螃蟹</div>
         <div><kbd>F</kbd> 在拍照点拍照</div>
-        <div><kbd>B</kbd> 上 / 下自行车（速度×1.9）</div>
+        <div><kbd>B</kbd> 自行车 ×1.9 · <kbd>V</kbd> 巴士 5 · <kbd>T</kbd> 电车 4 · <kbd>R</kbd> 缆车 6</div>
+        <div><kbd>Q</kbd> 滑翔伞 12 · <kbd>Z</kbd> 摩托艇 10 · <kbd>O</kbd> 热气球 18</div>
+        <div><kbd>0</kbd> 展示模式（一键高密度）</div>
         <div><kbd>M</kbd> 世界地图（点地标设路标）</div>
         <div><kbd>Tab</kbd> 成就 · <kbd>C</kbd> 收藏册</div>
         <div><kbd>L</kbd> 任务日志 · <kbd>K</kbd> 制作市集</div>
-        <div><kbd>G</kbd> 放风筝 · <kbd>V</kbd> 观光巴士</div>
+        <div><kbd>G</kbd> 放风筝 · <kbd>J</kbd> 委托 60 · <kbd>N</kbd> 图鉴 184</div>
         <div><kbd>P</kbd> 净屏截图模式</div>
         <div><kbd>X</kbd> 复制中心 · <kbd>U</kbd> 个人档案</div>
         <div><kbd>H</kbd> 帮助 · <kbd>Y</kbd> 下载截图</div>
@@ -5030,7 +5183,7 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
     var info=$('cpSaveInfo');if(!info)return;
     var raw=null;try{raw=JSON.parse(localStorage.getItem('qingdaoDuskSave')||'null');}catch(e){}
     var s=stats();
-    info.innerHTML='当前：'+s.time+' · '+s.score+' 分 · Lv.'+s.level+' · 地点 '+s.places+'/18 · 成就 '+s.ach+'/'+s.achTotal+
+    info.innerHTML='当前：'+s.time+' · '+s.score+' 分 · Lv.'+s.level+' · 地点 '+s.places+'/36 · 成就 '+s.ach+'/'+s.achTotal+
       (raw&&raw.savedAt?'<br>上次自动保存：'+new Date(raw.savedAt).toLocaleString():'<br>尚未自动保存（每 8 秒保存一次）');
   }
   function copySaveCode(){
@@ -5045,7 +5198,7 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
 
   function shareText(){
     var s=stats();
-    return '我在《青岛暮色 · Qingdao Dusk》里漫游了 '+s.time+'，点亮 '+s.landmarks+'/6 座地标、打卡 '+s.places+'/18 个地点，得分 '+s.score+'，解锁 '+s.ach+'/'+s.achTotal+' 个成就！'+s.weather+' · '+s.tide+' · '+s.phase+' —— 来青岛湾一起看暮色吧。';
+    return '我在《青岛暮色 · Qingdao Dusk ATLAS》里漫游了 '+s.time+'，点亮 '+s.landmarks+'/12 座地标、打卡 '+s.places+'/36 个地点，得分 '+s.score+'，解锁 '+s.ach+'/'+s.achTotal+' 个成就！'+s.weather+' · '+s.tide+' · '+s.phase+' —— 来青岛湾一起看暮色吧。';
   }
   function stateText(){
     var s=stats();
@@ -5053,9 +5206,9 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
       '时间 '+s.time+' · '+s.phase+' · '+s.weather+' · '+s.tide,
       '坐标 ('+Math.round(player.x)+', '+Math.round(player.y)+') · 自行车 '+(bikeOn?'骑行中':'步行'),
       '得分 '+s.score+' · Lv.'+s.level+'（'+xp+'/'+xpNext+' XP）· 海币 '+s.coins,
-      '地点 '+s.places+'/18（地标 '+s.landmarks+'/6 · 微地点 '+s.micro+'/12）',
-      '贝壳 '+s.shells+'/12 · 金海星 '+s.stars+'/6 · 相册 '+s.photos+'/5 · 渔获 '+s.fish+' 条',
-      '成就 '+s.ach+'/'+s.achTotal+' · 套装 '+s.sets+'/4 · 城市记忆 '+s.memories+'/6 · 好感 '+s.favor+'/60 · 街坊任务 '+s.quests+'/3',
+      '地点 '+s.places+'/36（地标 '+s.landmarks+'/12 · 微地点 '+s.micro+'/24）',
+      '贝壳 '+s.shells+'/12 · 金海星 '+s.stars+'/6 · 相册 '+s.photos+'/5 · 渔获 '+s.fish+' 条 · 委托 '+(SYS.commDone||0)+'/60',
+      '成就 '+s.ach+'/'+s.achTotal+' · 套装 '+s.sets+'/4 · 城市记忆 '+s.memories+'/12 · 好感 '+s.favor+'/480 · 街坊任务 '+s.quests+'/3',
       '背包：鱼'+SYS.inv.fish+' 壳'+SYS.inv.shell+' 食'+SYS.inv.food+' 艺'+SYS.inv.craft
     ].join('\n');
   }
@@ -5064,8 +5217,8 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
     var lines=['【青岛暮色 · 完整战报】','生成时间：'+new Date().toLocaleString(),'',
       '◆ 总览','用时 '+s.time+' · 得分 '+s.score+' · Lv.'+s.level+'（'+xp+'/'+xpNext+' XP）· 海币 '+s.coins,
       '天气 '+s.weather+' · 时段 '+s.phase+' · 潮汐 '+s.tide+' · 载具 '+(bikeOn?'自行车':'步行'),
-      '地点 '+s.places+'/18（地标 '+s.landmarks+'/6 · 微地点 '+s.micro+'/12）· 贝壳 '+s.shells+'/12 · 金海星 '+s.stars+'/6 · 相册 '+s.photos+'/5',
-      '成就 '+s.ach+'/'+s.achTotal+' · 套装 '+s.sets+'/4 · 城市记忆 '+s.memories+'/6 · 好感 '+s.favor+'/60 · 街坊任务 '+s.quests+'/3',
+      '地点 '+s.places+'/36（地标 '+s.landmarks+'/12 · 微地点 '+s.micro+'/24）· 贝壳 '+s.shells+'/12 · 金海星 '+s.stars+'/6 · 相册 '+s.photos+'/5 · 委托 '+(SYS.commDone||0)+'/60',
+      '成就 '+s.ach+'/'+s.achTotal+' · 套装 '+s.sets+'/4 · 城市记忆 '+s.memories+'/12 · 好感 '+s.favor+'/480 · 街坊任务 '+s.quests+'/3',
       '渔获 '+s.fish+' 条 · 赶走螃蟹 '+crabsShooed+' 只 · 疾跑 '+Math.floor(sprintTime)+' 秒 · 摄影评分 '+(SYS.photoScore||0)+' 分',
       '市集交易 '+(SYS.trades||0)+' 次 · 制作料理 '+(SYS.crafted||0)+' 道 · 风筝成功 '+(SYS.kiteWins||0)+' 次 · 观光巴士 '+(SYS.busRides||0)+' 次',
       '背包：鱼'+SYS.inv.fish+' 壳'+SYS.inv.shell+' 食'+SYS.inv.food+' 艺'+SYS.inv.craft,'',
@@ -5083,7 +5236,7 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
     return '【青岛暮色 · 成就 '+achGot.size+'/'+ACH_DEFS.length+'】\n'+ACH_DEFS.map(function(a){return (achGot.has(a.id)?'✅ ':'⬜ ')+a.name+' — '+a.desc;}).join('\n');
   }
   function albumText(){
-    var lines=['【青岛暮色 · 收藏册】','地点 '+placeCount()+'/18 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 城市记忆 '+memories.size+'/6 · 拍照 '+photoGot+'/5',''];
+    var lines=['【青岛暮色 · 收藏册】','地点 '+placeCount()+'/36 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 城市记忆 '+memories.size+'/12 · 拍照 '+photoGot+'/5',''];
     lines.push('◆ 城市记忆');
     LANDMARKS.forEach(function(l){var c=MEMORY_CARDS[l.id];lines.push((memories.has(l.id)?'✅ ':'⬜ ')+c.title+(memories.has(l.id)?'：'+c.lines.replace(/\n/g,' '):''));});
     lines.push('','◆ 微地点打卡');
@@ -5143,7 +5296,7 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
     var rows=[
       ['游玩时间',s.time],['得分',s.score],['等级','Lv.'+s.level+' · '+xp+'/'+xpNext+' XP'],['海币',s.coins],
       ['天气',s.weather],['时段',s.phase],['潮汐',s.tide],['街坊任务',s.quests+' / 3'],
-      ['市集交易',(SYS.trades||0)+' 次'],['制作料理',(SYS.crafted||0)+' 道'],['风筝成功',(SYS.kiteWins||0)+' 次'],['观光巴士',(SYS.busRides||0)+' 次'],
+      ['市集交易',(SYS.trades||0)+' 次'],['制作料理',(SYS.crafted||0)+' 道'],['风筝成功',(SYS.kiteWins||0)+' 次'],['观光巴士',(SYS.busRides||0)+' 次'],['链式委托',(SYS.commDone||0)+' / 60'],['载具乘坐',(window.QD_ATLAS?QD_ATLAS.vehiclesRidden():0)+' / 8'],
       ['赶走螃蟹',crabsShooed+' 只'],['疾跑累计',Math.floor(sprintTime)+' 秒'],['渔获',s.fish+' 条'],['摄影评分',(SYS.photoScore||0)+' 分'],
       ['背包','鱼'+SYS.inv.fish+' · 壳'+SYS.inv.shell+' · 食'+SYS.inv.food+' · 艺'+SYS.inv.craft]
     ];
@@ -5152,9 +5305,9 @@ body.cover #toolbox,body.clean #toolbox{opacity:0!important;pointer-events:none!
     var chapters=CHAPTERS.map(function(c,i){var done=i<cs.index||cs.done;return '<div class="qdStat"><span>'+(done?'✅':i===cs.index?'▶':'○')+' 第'+(i+1)+'章 '+c.name+'</span><b>'+Math.min(c.target,c.progress())+'/'+c.target+'</b></div>';}).join('');
     $('profileBody').innerHTML='<div class="qdGrid">'+
       '<div class="qdCard"><h4>📊 收集进度</h4>'+
-        bar('地标灯火',s.landmarks,6)+bar('微地点打卡',s.micro,12)+bar('地点总计',s.places,18)+
+        bar('地标灯火',s.landmarks,12)+bar('微地点打卡',s.micro,24)+bar('地点总计',s.places,36)+
         bar('贝壳',s.shells,12)+bar('金海星',s.stars,6)+bar('相册照片',s.photos,5)+
-        bar('城市记忆',s.memories,6)+bar('成就',s.ach,s.achTotal)+bar('收藏套装',s.sets,4)+bar('街坊好感',s.favor,60)+
+        bar('城市记忆',s.memories,12)+bar('成就',s.ach,s.achTotal)+bar('收藏套装',s.sets,4)+bar('街坊好感',s.favor,480)+
       '</div>'+
       '<div class="qdCard"><h4>🧭 漫游数据</h4>'+rows.map(function(r){return '<div class="qdStat"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('')+'</div>'+
       '<div class="qdCard"><h4>💛 街坊好感</h4>'+favors+'</div>'+
@@ -5292,11 +5445,11 @@ body.clean #sprintHud,body.cover #sprintHud{opacity:0!important}
 
 <div id="commPanel" class="qdWrap">
   <div class="qdPanel">
-    <h3>委托板 <span class="qdBadge">v4.0</span></h3>
-    <div class="qdSub">同时进行 3 个委托 · 完成后自动结算并刷新 · 已完成 <b id="commDoneN">0</b> 个</div>
+    <h3>委托板 · 60 链 <span class="qdBadge">ATLAS 7.0</span></h3>
+    <div class="qdSub">链式编号 #1–#60 · 每完成一个自动解锁下一个 · 已完成 <b id="commDoneN">0</b> / 60</div>
     <div id="commBody"></div>
     <div class="qdFoot">
-      <button class="qdBtn" id="commRefresh">刷新全部委托（10 海币）</button>
+      <button class="qdBtn" id="commRefresh">定位当前委托</button>
       <button class="qdBtn alt" id="commCopy">复制委托清单</button>
       <button class="qdBtn alt" id="commClose">关闭（Esc / J）</button>
     </div>
@@ -5305,8 +5458,9 @@ body.clean #sprintHud,body.cover #sprintHud{opacity:0!important}
 
 <div id="codexPanel" class="qdWrap">
   <div class="qdPanel">
-    <h3>青岛图鉴 <span class="qdBadge">v4.0</span></h3>
+    <h3>青岛图鉴 · 184 条 <span class="qdBadge">ATLAS 7.0</span></h3>
     <div class="qdSub" id="codexSub"></div>
+    <div id="codexCats"></div>
     <div class="qdTabs" id="codexTabs"></div>
     <div id="codexBody"></div>
     <div class="qdFoot">
@@ -5395,158 +5549,282 @@ var QD_CAM_BONUS=0,QD_SPRINT_BONUS=0,QD_ROD_BONUS=0;
     renderShop();updateHUD();
   }
 
-  /* ================= 委托板 ================= */
-  var COMM_DEFS=[
-    {id:'fish',name:'钓上 {n} 条渔获',metric:function(){return fishGot;},n:[1,2,3],reward:{coins:20,xp:30,score:120}},
-    {id:'photo',name:'拍下 {n} 张照片',metric:function(){return photoGot;},n:[1,2],reward:{coins:25,xp:40,score:150}},
-    {id:'crab',name:'赶走 {n} 只沙滩螃蟹',metric:function(){return crabsShooed;},n:[2,3,4],reward:{coins:15,xp:25,score:100}},
-    {id:'shell',name:'捡到 {n} 枚贝壳',metric:function(){return shellGot;},n:[1,2,3],reward:{coins:20,xp:30,score:120}},
-    {id:'micro',name:'打卡 {n} 个微地点',metric:function(){return microGot.size;},n:[1,2],reward:{coins:25,xp:35,score:150}},
-    {id:'craft',name:'制作 {n} 道料理或工艺品',metric:function(){return SYS.crafted||0;},n:[1,2],reward:{coins:20,xp:30,score:120}},
-    {id:'gift',name:'给街坊送礼 {n} 次',metric:function(){return SYS.gifts||0;},n:[1,2],reward:{coins:20,xp:30,score:120}},
-    {id:'kite',name:'放风筝成功 {n} 次',metric:function(){return SYS.kiteWins||0;},n:[1,2],reward:{coins:25,xp:35,score:150}},
-    {id:'bus',name:'乘观光巴士 {n} 次',metric:function(){return SYS.busRides||0;},n:[1,2],reward:{coins:15,xp:20,score:100}},
-    {id:'sell',name:'在市集卖出 {n} 次',metric:function(){return SYS.trades||0;},n:[1,2],reward:{coins:20,xp:25,score:120}},
-    {id:'landmark',name:'点亮 {n} 座地标灯火',metric:function(){return visited.size;},n:[1,2],reward:{coins:30,xp:45,score:200}},
-    {id:'star',name:'找到 {n} 颗金海星',metric:function(){return starGot;},n:[1],reward:{coins:35,xp:50,score:250}}
+  /* ================= 委托板 · 60 链式委托 ================= */
+  var COMM_METRICS={
+    fish:function(){return fishGot;}, photo:function(){return photoGot;}, crab:function(){return crabsShooed;},
+    shell:function(){return shellGot;}, micro:function(){return microGot.size;}, craft:function(){return SYS.crafted||0;},
+    gift:function(){return SYS.gifts||0;}, kite:function(){return SYS.kiteWins||0;}, bus:function(){return SYS.busRides||0;},
+    sell:function(){return SYS.trades||0;}, landmark:function(){return visited.size;}, star:function(){return starGot;},
+    npc:function(){return (SYS.metNpcs||[]).length;}, place:function(){return placeCount();},
+    bike:function(){return (SYS.vehicleRides&&SYS.vehicleRides.bike)||0;},
+    tram:function(){return (SYS.vehicleRides&&SYS.vehicleRides.tram)||0;},
+    cable:function(){return (SYS.vehicleRides&&SYS.vehicleRides.cable)||0;},
+    ferry:function(){return (SYS.vehicleRides&&SYS.vehicleRides.ferry)||0;},
+    glider:function(){return (SYS.vehicleRides&&SYS.vehicleRides.glider)||0;},
+    jetski:function(){return (SYS.vehicleRides&&SYS.vehicleRides.jetski)||0;},
+    balloon:function(){return (SYS.vehicleRides&&SYS.vehicleRides.balloon)||0;},
+    ride:function(){return window.QD_ATLAS?window.QD_ATLAS.vehiclesRidden():0;},
+    photoScore:function(){return SYS.photoScore||0;}, favor:function(){return favorTotal();},
+    codex:function(){return window.QD_ATLAS?window.QD_ATLAS.codexGot():0;}, ach:function(){return achGot.size;}
+  };
+  var COMM_CHAIN=[
+   {title:'初到栈桥',desc:'点亮 1 座地标灯火',metric:'landmark',mode:'delta',t:1,place:'栈桥',x:430,y:1120,coins:20,xp:30,score:120},
+   {title:'老城打卡',desc:'打卡 2 个微地点',metric:'micro',mode:'delta',t:2,place:'回澜阁',x:560,y:980,coins:22,xp:32,score:130},
+   {title:'沙滩拾贝',desc:'捡到 2 枚贝壳',metric:'shell',mode:'delta',t:2,place:'第一海水浴场',x:1250,y:1090,coins:24,xp:34,score:140},
+   {title:'海钓开竿',desc:'钓上 1 条渔获（破靴子不算）',metric:'fish',mode:'delta',t:1,place:'栈桥桥头钓点',x:430,y:1306,coins:25,xp:36,score:150},
+   {title:'暮色快门',desc:'拍下 1 张照片',metric:'photo',mode:'delta',t:1,place:'回澜阁 · 栈桥晚照',x:430,y:1030,coins:26,xp:38,score:160},
+   {title:'赶海小能手',desc:'赶走 2 只沙滩螃蟹',metric:'crab',mode:'delta',t:2,place:'第一海水浴场',x:1250,y:1090,coins:20,xp:28,score:120},
+   {title:'街坊问候',desc:'和 3 位街坊聊天',metric:'npc',mode:'delta',t:3,place:'栈桥',x:430,y:1120,coins:22,xp:30,score:130},
+   {title:'啤酒街干杯',desc:'点亮啤酒街灯火',metric:'landmark',mode:'delta',t:1,place:'啤酒街',x:2150,y:430,coins:30,xp:42,score:190},
+   {title:'八大关漫步',desc:'打卡 4 个微地点',metric:'micro',mode:'delta',t:4,place:'八大关',x:950,y:520,coins:28,xp:38,score:170},
+   {title:'自行车兜风',desc:'骑自行车 1 次',metric:'bike',mode:'delta',t:1,place:'栈桥',x:430,y:1120,coins:20,xp:28,score:120},
+   {title:'观光巴士',desc:'乘观光巴士 1 次',metric:'bus',mode:'delta',t:1,place:'栈桥站',x:520,y:980,coins:22,xp:30,score:130},
+   {title:'海滨电车',desc:'乘海滨电车 1 次',metric:'tram',mode:'delta',t:1,place:'栈桥电车站',x:500,y:1010,coins:24,xp:32,score:140},
+   {title:'信号山缆车',desc:'乘信号山缆车 1 次',metric:'cable',mode:'delta',t:1,place:'信号山缆车下站',x:650,y:760,coins:26,xp:34,score:150},
+   {title:'渔船接驳',desc:'乘渔船去小青岛 1 次',metric:'ferry',mode:'delta',t:1,place:'栈桥渔船码头',x:520,y:1330,coins:22,xp:30,score:130},
+   {title:'贝壳收藏',desc:'捡到 5 枚贝壳',metric:'shell',mode:'total',t:5,place:'第一海水浴场',x:1250,y:1090,coins:30,xp:40,score:180},
+   {title:'金海星',desc:'找到 1 颗金海星',metric:'star',mode:'delta',t:1,place:'栈桥桥头礁石',x:430,y:1322,coins:35,xp:48,score:220},
+   {title:'风筝升空',desc:'放风筝成功 1 次',metric:'kite',mode:'delta',t:1,place:'八大关',x:950,y:520,coins:25,xp:35,score:150},
+   {title:'市集初体验',desc:'在市集卖出 1 次',metric:'sell',mode:'delta',t:1,place:'啤酒街',x:2150,y:430,coins:24,xp:34,score:140},
+   {title:'海边料理',desc:'制作 2 道料理或工艺品',metric:'craft',mode:'delta',t:2,place:'啤酒街',x:2150,y:430,coins:26,xp:36,score:150},
+   {title:'街坊送礼',desc:'给街坊送礼 1 次',metric:'gift',mode:'delta',t:1,place:'栈桥',x:430,y:1120,coins:26,xp:36,score:150},
+   {title:'五四广场',desc:'点亮五四广场灯火',metric:'landmark',mode:'delta',t:1,place:'五四广场',x:1750,y:980,coins:32,xp:44,score:200},
+   {title:'奥帆中心',desc:'打卡 8 个微地点',metric:'micro',mode:'total',t:8,place:'奥帆中心',x:1620,y:930,coins:30,xp:40,score:180},
+   {title:'滑翔伞首飞',desc:'乘滑翔伞飞行 1 次',metric:'glider',mode:'delta',t:1,place:'太平山起飞场',x:1520,y:300,coins:40,xp:55,score:260},
+   {title:'摩托艇破浪',desc:'乘摩托艇航行 1 次',metric:'jetski',mode:'delta',t:1,place:'奥帆中心码头',x:1620,y:1120,coins:40,xp:55,score:260},
+   {title:'热气球升空',desc:'乘热气球升空 1 次',metric:'balloon',mode:'delta',t:1,place:'五四广场升空点',x:1750,y:1050,coins:45,xp:60,score:280},
+   {title:'海钓进阶',desc:'钓上 3 条渔获（破靴子不算）',metric:'fish',mode:'total',t:3,place:'汇泉湾西钓点',x:620,y:1136,coins:34,xp:44,score:200},
+   {title:'相册三连',desc:'拍下 3 张照片',metric:'photo',mode:'total',t:3,place:'五四广场',x:1750,y:1072,coins:36,xp:46,score:210},
+   {title:'螃蟹克星',desc:'赶走 6 只沙滩螃蟹',metric:'crab',mode:'total',t:6,place:'第一海水浴场',x:1250,y:1090,coins:30,xp:40,score:180},
+   {title:'微地点巡游',desc:'打卡 12 个微地点',metric:'micro',mode:'total',t:12,place:'小鱼山',x:1080,y:650,coins:40,xp:52,score:240},
+   {title:'啤酒品鉴',desc:'制作 3 道料理或工艺品',metric:'craft',mode:'total',t:3,place:'啤酒街',x:2150,y:430,coins:34,xp:44,score:200},
+   {title:'小青岛灯塔',desc:'点亮小青岛灯塔灯火',metric:'landmark',mode:'delta',t:1,place:'小青岛灯塔',x:240,y:1280,coins:36,xp:48,score:220},
+   {title:'第一海水浴场',desc:'点亮第一海水浴场灯火',metric:'landmark',mode:'delta',t:1,place:'第一海水浴场',x:1250,y:1090,coins:36,xp:48,score:220},
+   {title:'八大关灯火',desc:'点亮八大关灯火',metric:'landmark',mode:'delta',t:1,place:'八大关',x:950,y:520,coins:38,xp:50,score:230},
+   {title:'金海星猎手',desc:'找到 3 颗金海星',metric:'star',mode:'total',t:3,place:'浮山湾高处',x:1886,y:752,coins:45,xp:58,score:270},
+   {title:'街坊熟人',desc:'和 12 位街坊聊天',metric:'npc',mode:'total',t:12,place:'大学路网红墙',x:760,y:860,coins:36,xp:46,score:210},
+   {title:'市集常客',desc:'在市集卖出 5 次',metric:'sell',mode:'total',t:5,place:'啤酒街',x:2150,y:430,coins:34,xp:44,score:200},
+   {title:'风筝高手',desc:'放风筝成功 3 次',metric:'kite',mode:'total',t:3,place:'八大关',x:950,y:520,coins:36,xp:46,score:210},
+   {title:'摄影总分',desc:'摄影评分达到 200',metric:'photoScore',mode:'total',t:200,place:'五四广场',x:1750,y:1072,coins:40,xp:52,score:240},
+   {title:'街坊之友',desc:'好感总和达到 60',metric:'favor',mode:'total',t:60,place:'栈桥',x:430,y:1120,coins:40,xp:52,score:240},
+   {title:'青岛火车站',desc:'点亮青岛火车站灯火',metric:'landmark',mode:'delta',t:1,place:'青岛火车站',x:170,y:900,coins:40,xp:52,score:240},
+   {title:'中山公园',desc:'点亮中山公园灯火',metric:'landmark',mode:'delta',t:1,place:'中山公园',x:480,y:420,coins:40,xp:52,score:240},
+   {title:'啤酒博物馆',desc:'点亮青岛啤酒博物馆灯火',metric:'landmark',mode:'delta',t:1,place:'青岛啤酒博物馆',x:2320,y:600,coins:42,xp:54,score:250},
+   {title:'太平山电视塔',desc:'点亮太平山电视塔灯火',metric:'landmark',mode:'delta',t:1,place:'太平山电视塔',x:1520,y:210,coins:42,xp:54,score:250},
+   {title:'石老人',desc:'点亮石老人海水浴场灯火',metric:'landmark',mode:'delta',t:1,place:'石老人海水浴场',x:2400,y:700,coins:44,xp:56,score:260},
+   {title:'崂山巨峰',desc:'点亮崂山巨峰灯火',metric:'landmark',mode:'delta',t:1,place:'崂山巨峰',x:2180,y:180,coins:46,xp:58,score:270},
+   {title:'贝壳全套',desc:'捡到 10 枚贝壳',metric:'shell',mode:'total',t:10,place:'燕儿岛',x:2380,y:940,coins:44,xp:56,score:260},
+   {title:'相册全满',desc:'拍满 5 处拍照点',metric:'photo',mode:'total',t:5,place:'啤酒街',x:2150,y:566,coins:48,xp:60,score:280},
+   {title:'海钓达人',desc:'钓上 6 条渔获（破靴子不算）',metric:'fish',mode:'total',t:6,place:'浮山湾钓点',x:1900,y:1076,coins:46,xp:58,score:270},
+   {title:'微地点全勤',desc:'打卡 20 个微地点',metric:'micro',mode:'total',t:20,place:'燕儿岛',x:2380,y:940,coins:50,xp:62,score:300},
+   {title:'街坊满堂',desc:'和 24 位街坊聊天',metric:'npc',mode:'total',t:24,place:'台东步行街',x:1880,y:300,coins:50,xp:62,score:300},
+   {title:'全载具体验',desc:'乘坐全部 8 种载具',metric:'ride',mode:'total',t:8,place:'奥帆中心',x:1620,y:930,coins:60,xp:75,score:360},
+   {title:'十二灯火',desc:'点亮 12 座地标灯火',metric:'landmark',mode:'total',t:12,place:'五四广场',x:1750,y:980,coins:70,xp:90,score:420},
+   {title:'三十六地点',desc:'打卡全部 36 个地点',metric:'place',mode:'total',t:36,place:'崂山巨峰',x:2180,y:180,coins:80,xp:100,score:480},
+   {title:'金海星全收集',desc:'找到全部 6 颗金海星',metric:'star',mode:'total',t:6,place:'石老人海水浴场',x:2400,y:700,coins:60,xp:75,score:360},
+   {title:'市集大亨',desc:'在市集卖出 10 次',metric:'sell',mode:'total',t:10,place:'啤酒街',x:2150,y:430,coins:50,xp:62,score:300},
+   {title:'料理大师',desc:'制作 8 道料理或工艺品',metric:'craft',mode:'total',t:8,place:'啤酒街',x:2150,y:430,coins:50,xp:62,score:300},
+   {title:'摄影大师',desc:'摄影评分达到 400',metric:'photoScore',mode:'total',t:400,place:'小青岛灯塔',x:322,y:1196,coins:55,xp:68,score:330},
+   {title:'街坊挚友',desc:'好感总和达到 200',metric:'favor',mode:'total',t:200,place:'栈桥',x:430,y:1120,coins:60,xp:75,score:360},
+   {title:'图鉴收藏家',desc:'图鉴收集达到 120 条',metric:'codex',mode:'total',t:120,place:'青岛啤酒博物馆',x:2320,y:600,coins:70,xp:90,score:420},
+   {title:'青岛通',desc:'达成 30 个成就',metric:'ach',mode:'total',t:30,place:'五四广场',x:1750,y:980,coins:100,xp:150,score:600}
   ];
-  function commDef(id){return COMM_DEFS.find(function(d){return d.id===id;});}
-  function makeCommission(used){
-    var pool=COMM_DEFS.filter(function(d){return used.indexOf(d.id)<0;});
-    if(!pool.length)pool=COMM_DEFS;
-    var def=pool[Math.floor(Math.random()*pool.length)];
-    var n=def.n[Math.floor(Math.random()*def.n.length)];
-    return {defId:def.id,n:n,base:def.metric(),done:false};
-  }
+  window.QD_COMM_CHAIN=COMM_CHAIN;
+  function commDef(num){return COMM_CHAIN[num-1];}
+  function commMetric(d){var f=COMM_METRICS[d.metric];return f?f():0;}
+  function commProgressNum(d,base){var cur=commMetric(d);return d.mode==='total'?Math.min(d.t,cur):Math.max(0,Math.min(d.t,cur-(base||0)));}
+  function commDoneNow(d,base){var cur=commMetric(d);return d.mode==='total'?cur>=d.t:(cur-(base||0))>=d.t;}
+  function commDist(d){return Math.round(Math.hypot(player.x-d.x,player.y-d.y)/10);}
   function ensureCommissions(){
-    var commBad=!Array.isArray(SYS.commissions)||SYS.commissions.length!==3||
-      SYS.commissions.some(function(c){return !c||!commDef(c.defId)||
-        typeof c.n!=='number'||!(c.n>0)||typeof c.base!=='number'||!isFinite(c.base);});
-    if(commBad){
-      var used=[];SYS.commissions=[];
-      for(var i=0;i<3;i++){var c=makeCommission(used);used.push(c.defId);SYS.commissions.push(c);}
-    }
-    if(typeof SYS.commDone!=='number')SYS.commDone=0;
+    if(typeof SYS.commDone!=='number'||!isFinite(SYS.commDone))SYS.commDone=0;
+    SYS.commDone=Math.max(0,Math.min(COMM_CHAIN.length,Math.floor(SYS.commDone)));
     if(typeof SYS.gifts!=='number')SYS.gifts=0;
     if(!Array.isArray(SYS.fishSeen))SYS.fishSeen=[];
+    if(!Array.isArray(SYS.metNpcs))SYS.metNpcs=[];
+    if(!SYS.vehicleRides||typeof SYS.vehicleRides!=='object')SYS.vehicleRides={};
+    ['bike','ferry','bus','tram','cable','glider','jetski','balloon'].forEach(function(k){if(typeof SYS.vehicleRides[k]!=='number')SYS.vehicleRides[k]=0;});
+    if(!Array.isArray(SYS.craftedRecipes))SYS.craftedRecipes=[];
+    if(SYS.commDone>=COMM_CHAIN.length){SYS.commBase=0;return;}
+    var d=commDef(SYS.commDone+1);
+    if(SYS.commNum!==SYS.commDone+1||typeof SYS.commBase!=='number'||!isFinite(SYS.commBase)){
+      SYS.commNum=SYS.commDone+1;
+      SYS.commBase=d.mode==='total'?0:commMetric(d);
+    }
   }
-  function commProgress(c){var d=commDef(c.defId);if(!d)return 0;return Math.max(0,Math.min(c.n,d.metric()-c.base));}
-  function commName(c){var d=commDef(c.defId);return d?d.name.replace('{n}',c.n):'未知委托';}
+  function commName(d){return d.title;}
+  function commRewardText(d){return d.coins+' 海币 · '+d.xp+' XP · '+d.score+' 分';}
   function renderCommissions(){
     var body=$('commBody');if(!body)return;
     ensureCommissions();
-    $('commDoneN').textContent=SYS.commDone||0;
-    body.innerHTML='<div class="qdGrid" style="grid-template-columns:1fr">'+SYS.commissions.map(function(c,i){
-      var d=commDef(c.defId);if(!d)return '';
-      var p=commProgress(c),pct=Math.round(100*p/c.n);
-      return '<div class="qdCard"><h4>'+(c.done?'✅ ':'📜 ')+esc(commName(c))+'</h4>'+
-        '<div class="qdProg"><div class="lbl"><span>进度</span><b>'+p+' / '+c.n+'</b></div><div class="qdBar"><i style="width:'+pct+'%"></i></div></div>'+
-        '<p style="margin:6px 0 0">奖励：<b style="color:#FDE68A">'+d.reward.coins+' 海币</b> · '+d.reward.xp+' XP · '+d.reward.score+' 分'+(c.done?' · 已结算，2.5 秒后刷新':'')+'</p></div>';
-    }).join('')+'</div>';
+    var done=SYS.commDone||0;
+    $('commDoneN').textContent=done;
+    var html='';
+    var strip='<div class="commStrip">';
+    for(var ci=1;ci<=COMM_CHAIN.length;ci++){
+      var cls=ci<=done?'done':(ci===done+1?'cur':'');
+      strip+='<span class="cs '+cls+'" title="#'+ci+' '+esc(commDef(ci).title)+'">'+ci+'</span>';
+    }
+    strip+='</div>';
+    html+='<div class="qdCard"><h4>委托链进度 <b style="color:#5EEAD4">'+done+' / 60</b> · 当前 #'+(done>=60?60:done+1)+' · 剩余 '+(60-done)+'</h4>'+strip+'</div>';
+    if(done>=COMM_CHAIN.length){
+      html+='<div class="qdCard"><h4>🏆 60 个委托全部完成</h4><p>青岛湾的每一处角落都留下了你的足迹。</p></div>';
+    }else{
+      var d=commDef(done+1),p=commProgressNum(d,SYS.commBase),pct=Math.round(100*p/d.t);
+      html+='<div class="qdCard commNow"><h4>📜 委托 #'+(done+1)+' / 60 · '+esc(d.title)+'</h4>'+
+        '<div class="commMeta"><span>编号 <b>#'+(done+1)+' / 60</b></span><span>距离 <b>'+commDist(d)+'m</b>（'+esc(d.place)+'）</span><span>奖励 <b>'+d.coins+' 海币</b> · '+d.xp+' XP · '+d.score+' 分</span></div>'+
+        '<div class="qdProg"><div class="lbl"><span>'+esc(d.desc)+'</span><b>'+p+' / '+d.t+'</b></div><div class="qdBar"><i style="width:'+pct+'%"></i></div></div>'+
+        '<p style="margin:6px 0 0">目标地点：<b style="color:#FDE68A">'+esc(d.place)+'</b> · 距你 <b style="color:#5EEAD4">'+commDist(d)+'m</b> · 完成奖励 <b style="color:#FDE68A">'+commRewardText(d)+'</b></p></div>';
+      var up='';
+      for(var k=2;k<=4&&done+k<=COMM_CHAIN.length;k++){
+        var nd=commDef(done+k);
+        up+='<div class="commNext"><span class="cn">#'+(done+k)+'</span><span class="ct">'+esc(nd.title)+'</span><span class="cp">'+esc(nd.place)+'</span><span class="cr">'+nd.coins+' 海币 · '+nd.xp+' XP</span></div>';
+      }
+      html+='<div class="qdCard"><h4>接下来</h4>'+up+'</div>';
+    }
+    var recent='';
+    for(var r=Math.max(1,done-3);r<=done;r++){var rd=commDef(r);recent+='<div class="commNext done"><span class="cn">#'+r+'</span><span class="ct">'+esc(rd.title)+'</span><span class="cp">'+esc(rd.place)+'</span><span class="cr">✅ +'+rd.coins+' 海币</span></div>';}
+    if(recent)html+='<div class="qdCard"><h4>最近完成（'+done+' / 60）</h4>'+recent+'</div>';
+    body.innerHTML=html;
   }
   function updateCommLine(){
     var el=$('qdCommLine');if(!el)return;
     ensureCommissions();
-    var c=SYS.commissions.find(function(x){return x&&!x.done;});
-    if(!c){el.innerHTML='📜 委托：全部完成，等待刷新…';return;}
-    var p=commProgress(c);
-    var cd=commDef(c.defId);el.innerHTML='📜 委托：<b>'+esc(commName(c))+'</b> <span class="cd">'+p+'/'+c.n+'</span> · 奖 '+(cd?cd.reward.coins:0)+' 海币 <span style="color:var(--muted)">（J 委托板）</span>';
+    var done=SYS.commDone||0;
+    if(done>=COMM_CHAIN.length){el.innerHTML='📜 委托 <b>60 / 60</b> 全部完成 · <span class="cd">青岛通</span>';return;}
+    var d=commDef(done+1),p=commProgressNum(d,SYS.commBase);
+    el.innerHTML='📜 委托 <b>#'+(done+1)+'/60</b> · '+esc(d.title)+' <span class="cd">'+p+'/'+d.t+'</span> · 距离 <b>'+commDist(d)+'m</b> · 奖 '+d.coins+'海币/'+d.xp+'XP/'+d.score+'分';
   }
   function checkCommissions(){
     if(state!=='playing')return;
     ensureCommissions();
-    var changed=false;
-    for(var i=0;i<3;i++){
-      var c=SYS.commissions[i];if(!c||c.done)continue;
-      var d=commDef(c.defId);if(!d)continue;
-      if(d.metric()-c.base>=c.n){
-        c.done=true;changed=true;
-        SYS.commDone=(SYS.commDone||0)+1;
-        gainCoins(d.reward.coins);gainXP(d.reward.xp);addScore(d.reward.score,true);
-        toast('委托完成：'+commName(c)+' · +'+d.reward.coins+'海币 +'+d.reward.xp+'XP +'+d.reward.score+'分');
-        beep(1046,.12);setTimeout(function(){beep(1318,.14);},90);
-        burst(player.x,player.y-30,'#FDE68A',24);
-        (function(slot){
-          setTimeout(function(){
-            if(!SYS.commissions||!SYS.commissions[slot])return;
-            var used=SYS.commissions.map(function(x){return x&&x.defId;});
-            SYS.commissions[slot]=makeCommission(used);
-            saveSys();renderCommissions();updateCommLine();
-          },2500);
-        })(i);
-      }
+    var finished=[],guard=0;
+    while(SYS.commDone<COMM_CHAIN.length&&guard++<COMM_CHAIN.length){
+      var d=commDef(SYS.commDone+1);
+      if(!commDoneNow(d,SYS.commBase))break;
+      SYS.commDone++;
+      gainCoins(d.coins);gainXP(d.xp);addScore(d.score,true);
+      finished.push('#'+SYS.commDone+' '+d.title);
+      var nd=commDef(SYS.commDone+1);
+      SYS.commNum=SYS.commDone+1;
+      SYS.commBase=nd?(nd.mode==='total'?0:commMetric(nd)):0;
     }
-    if(changed){saveSys();renderCommissions();updateCommLine();updateHUD();}
+    if(finished.length){
+      toast('委托完成 '+finished.join('、')+' · 已完成 '+SYS.commDone+'/60');
+      beep(1046,.12);setTimeout(function(){beep(1318,.14);},90);
+      burst(player.x,player.y-30,'#FDE68A',24);
+      if(window.QD_ATLAS)window.QD_ATLAS.checkAch();
+      saveSys();renderCommissions();updateCommLine();updateHUD();
+    }
   }
   function refreshCommissions(){
-    if(coins<10){toast('刷新委托需要 10 海币');return;}
-    coins-=10;
-    var used=[];SYS.commissions=[];
-    for(var i=0;i<3;i++){var c=makeCommission(used);used.push(c.defId);SYS.commissions.push(c);}
-    saveSys();renderCommissions();updateCommLine();updateHUD();
-    beep(880,.1,'triangle');toast('委托已刷新（-10 海币）');
+    ensureCommissions();
+    if(SYS.commDone>=COMM_CHAIN.length){toast('60 个委托已全部完成');return;}
+    var d=commDef(SYS.commDone+1);
+    waypoint={x:d.x,y:d.y,name:'委托 #'+(SYS.commDone+1)+' · '+d.place};
+    toast('已定位委托 #'+(SYS.commDone+1)+'：'+d.place+'（'+commDist(d)+'m）');
+    beep(880,.1,'triangle');
+    if(typeof mapOpen!=='undefined'&&mapOpen)toggleWorldMap(false);
   }
   function commText(){
     ensureCommissions();
-    var lines=['【青岛暮色 · 委托板】','已完成委托：'+(SYS.commDone||0)+' 个',''];
-    SYS.commissions.forEach(function(c,i){
-      var d=commDef(c.defId);if(!d)return;
-      lines.push((i+1)+'. '+(c.done?'✅ ':'⬜ ')+commName(c)+'（'+commProgress(c)+'/'+c.n+'）· 奖励 '+d.reward.coins+' 海币 / '+d.reward.xp+' XP / '+d.reward.score+' 分');
-    });
+    var lines=['【青岛暮色 · 委托板 60 链】','已完成：'+(SYS.commDone||0)+' / 60',''];
+    for(var i=1;i<=COMM_CHAIN.length;i++){
+      var d=commDef(i),done=i<=SYS.commDone,cur=(i===SYS.commDone+1);
+      lines.push((done?'✅':cur?'▶':'⬜')+' #'+i+' '+d.title+'（'+d.place+'）· 奖励 '+d.coins+' 海币 / '+d.xp+' XP / '+d.score+' 分'+(cur?' · 当前 '+commProgressNum(d,SYS.commBase)+'/'+d.t+' · 距离 '+commDist(d)+'m':''));
+    }
     return lines.join('\n');
   }
 
-  /* ================= 图鉴 ================= */
+  /* ================= 图鉴 · 184 条 ================= */
   var CODEX_TAB='landmarks';
-  var CODEX_TABS=[['landmarks','地标 6'],['micro','微地点 12'],['fish','渔获 5'],['shells','贝壳 12'],['stars','金海星 6'],['memories','城市记忆 6'],['recipes','料理 8'],['npcs','街坊 6'],['ach','成就 22']];
   function entry(icon,name,desc,got,status){
     return '<div class="qdEntry'+(got?' got':' locked')+'"><div class="qi">'+(got?icon:'？')+'</div><div><div class="qn">'+esc(name)+(status?'<span class="qs">'+esc(status)+'</span>':'')+'</div><div class="qd">'+esc(desc)+'</div></div></div>';
   }
-  function codexSummary(){
-    ensureCommissions();
+  function codexCats(){
     var fishSeen=(SYS.fishSeen||[]).length;
-    var recipesGot=RECIPES.filter(function(r){return canCraft(r);}).length;
-    return '地标 '+visited.size+'/6 · 微地点 '+microGot.size+'/12 · 渔获 '+fishSeen+'/5 · 贝壳 '+shellGot+'/12 · 金海星 '+starGot+'/6 · 记忆 '+memories.size+'/6 · 料理 '+recipesGot+'/8 · 街坊 '+NPC_DEFS.filter(function(n){return (SYS.favor[n.id]||0)>0;}).length+'/6 · 成就 '+achGot.size+'/'+ACH_DEFS.length;
+    var shellSp=SHELL_SPECIES.filter(function(sp,i){return shells.some(function(s){return s.sp===i&&s.got;});}).length;
+    var starSp=starfish.filter(function(s){return s.got;}).length;
+    var recipesGot=RECIPES.filter(function(r){return (SYS.craftedRecipes||[]).indexOf(r.id)>=0;}).length;
+    var npcGot=NPC_DEFS.filter(function(n){return (SYS.metNpcs||[]).indexOf(n.id)>=0;}).length;
+    var vehGot=window.QD_ATLAS?window.QD_ATLAS.vehiclesRidden():0;
+    return [
+      {key:'landmarks',name:'地标',icon:'标',total:LANDMARKS.length,got:visited.size},
+      {key:'micro',name:'微地点',icon:'点',total:MICRO_PLACES.length,got:microGot.size},
+      {key:'species',name:'物种',icon:'鱼',total:FISH_TABLE.length+SHELL_SPECIES.length+STAR_SPECIES.length,got:fishSeen+shellSp+starSp},
+      {key:'shells',name:'贝壳',icon:'贝',total:shells.length,got:shellGot},
+      {key:'stars',name:'金海星',icon:'星',total:starfish.length,got:starGot},
+      {key:'memories',name:'城市记忆',icon:'忆',total:LANDMARKS.length,got:memories.size},
+      {key:'recipes',name:'料理',icon:'食',total:RECIPES.length,got:recipesGot},
+      {key:'npcs',name:'街坊',icon:'坊',total:NPC_DEFS.length,got:npcGot},
+      {key:'vehicles',name:'载具',icon:'车',total:VEHICLE_DEFS.length,got:vehGot},
+      {key:'ach',name:'成就',icon:'成',total:ACH_DEFS.length,got:achGot.size}
+    ];
+  }
+  function codexTotals(){var cats=codexCats();return {total:cats.reduce(function(a,c){return a+c.total;},0),got:cats.reduce(function(a,c){return a+c.got;},0),cats:cats};}
+  function codexSummary(){
+    var t=codexTotals();
+    return '图鉴共 '+t.total+' 条 · 已收集 '+t.got+' / '+t.total+' · '+t.cats.map(function(c){return c.name+' '+c.got+'/'+c.total;}).join(' · ');
   }
   function renderCodex(){
     var body=$('codexBody');if(!body)return;
-    $('codexSub').textContent=codexSummary();
-    $('codexTabs').innerHTML=CODEX_TABS.map(function(t){return '<button class="qdTab'+(CODEX_TAB===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('');
-    var html='';
+    var t=codexTotals();
+    $('codexSub').textContent='图鉴共 '+t.total+' 条 · 已收集 '+t.got+' / '+t.total+' · 10 大分类';
+    $('codexCats').innerHTML=t.cats.map(function(c){
+      var pct=c.total?Math.round(100*c.got/c.total):0;
+      return '<button class="qdCat'+(CODEX_TAB===c.key?' on':'')+'" data-tab="'+c.key+'"><span class="qcIc">'+c.icon+'</span><span class="qcTx"><b>'+c.name+'</b><span>'+c.got+' / '+c.total+'</span></span><span class="qcBar"><i style="width:'+pct+'%"></i></span></button>';
+    }).join('');
+    $('codexTabs').innerHTML=t.cats.map(function(c){return '<button class="qdTab'+(CODEX_TAB===c.key?' on':'')+'" data-tab="'+c.key+'">'+c.name+' '+c.total+'</button>';}).join('');
+    var cat=t.cats.filter(function(c){return c.key===CODEX_TAB;})[0]||t.cats[0];
+    var html='<div class="codexHead"><span>'+cat.icon+' '+cat.name+'</span><b>已收集 '+cat.got+' / '+cat.total+'</b></div>';
     if(CODEX_TAB==='landmarks'){
-      html='<div class="qdList">'+LANDMARKS.map(function(l){return entry(l.icon,l.name,l.text,visited.has(l.id),visited.has(l.id)?'已点亮':'未点亮');}).join('')+'</div>';
+      html+='<div class="qdList">'+LANDMARKS.map(function(l){return entry(l.icon,l.name,l.text,visited.has(l.id),visited.has(l.id)?'已点亮':'未点亮');}).join('')+'</div>';
     }else if(CODEX_TAB==='micro'){
-      html='<div class="qdList">'+MICRO_PLACES.map(function(m){return entry(m.icon,m.name,'青岛湾微地点 · 走近标识牌自动打卡',microGot.has(m.id),microGot.has(m.id)?'已打卡':'未打卡');}).join('')+'</div>';
-    }else if(CODEX_TAB==='fish'){
+      html+='<div class="qdList">'+MICRO_PLACES.map(function(m){return entry(m.icon,m.name,'青岛湾微地点 · 走近标识牌自动打卡',microGot.has(m.id),microGot.has(m.id)?'已打卡':'未打卡');}).join('')+'</div>';
+    }else if(CODEX_TAB==='species'){
       var seen=SYS.fishSeen||[];
-      html='<div class="qdList">'+FISH_TABLE.map(function(f){var got=seen.indexOf(f.name)>=0;return entry(f.name[0],f.name,f.desc+'（'+f.pts+' 分）',got,got?'已钓到':'未钓到');}).join('')+'</div>';
+      var fishGotN=seen.length;
+      var shellSpGot=SHELL_SPECIES.filter(function(sp,i){return shells.some(function(s){return s.sp===i&&s.got;});}).length;
+      var starSpGot=starfish.filter(function(s){return s.got;}).length;
+      html+='<div class="codexSubHead">🐟 鱼类 <b>'+fishGotN+' / '+FISH_TABLE.length+'</b></div><div class="qdList">'+
+        FISH_TABLE.map(function(f){var got=seen.indexOf(f.name)>=0;return entry(f.name[0],f.name,f.desc+'（'+f.pts+' 分）',got,got?'已钓到':'未钓到');}).join('')+'</div>';
+      html+='<div class="codexSubHead">🐚 贝类 <b>'+shellSpGot+' / '+SHELL_SPECIES.length+'</b></div><div class="qdList">'+
+        SHELL_SPECIES.map(function(sp,i){var got=shells.some(function(s){return s.sp===i&&s.got;});return entry('贝',sp.name,sp.desc,got,got?'已收集':'未找到');}).join('')+'</div>';
+      html+='<div class="codexSubHead">⭐ 海星 <b>'+starSpGot+' / '+STAR_SPECIES.length+'</b></div><div class="qdList">'+
+        STAR_SPECIES.map(function(sp,i){var got=starfish[i]&&starfish[i].got;return entry('星',sp.name,sp.desc,got,got?'已找到':'未找到');}).join('')+'</div>';
     }else if(CODEX_TAB==='shells'){
-      html='<div class="qdList">'+shells.map(function(s,i){return entry('贝','贝壳 '+(i+1),SHELL_HINTS[i],s.got,s.got?'已收入风铃':'未找到');}).join('')+'</div>';
+      html+='<div class="qdList">'+shells.map(function(s,i){var sp=SHELL_SPECIES[s.sp];return entry('贝',(sp?sp.name:'贝壳')+' · 第'+(i+1)+'枚',SHELL_HINTS[i],s.got,s.got?'已收入风铃':'未找到');}).join('')+'</div>';
     }else if(CODEX_TAB==='stars'){
-      html='<div class="qdList">'+starfish.map(function(s,i){return entry('星','金海星 '+(i+1),STAR_HINTS[i],s.got,s.got?'已找到':'未找到');}).join('')+'</div>';
+      html+='<div class="qdList">'+starfish.map(function(s,i){var sp=STAR_SPECIES[s.sp];return entry('星',(sp?sp.name:'金海星')+' · 第'+(i+1)+'颗',STAR_HINTS[i],s.got,s.got?'已找到':'未找到');}).join('')+'</div>';
     }else if(CODEX_TAB==='memories'){
-      html='<div class="qdList">'+LANDMARKS.map(function(l){var c=MEMORY_CARDS[l.id],got=memories.has(l.id);return entry(l.icon,c.title,got?c.lines.replace(/\n/g,' '):'点亮'+l.name+'的灯火后解锁城市记忆',got,got?'已收集':'未解锁');}).join('')+'</div>';
+      html+='<div class="qdList">'+LANDMARKS.map(function(l){var c=MEMORY_CARDS[l.id],got=memories.has(l.id);return entry(l.icon,c.title,got?c.lines.replace(/\n/g,' '):'点亮'+l.name+'的灯火后解锁城市记忆',got,got?'已收集':'未解锁');}).join('')+'</div>';
     }else if(CODEX_TAB==='recipes'){
-      html='<div class="qdList">'+RECIPES.map(function(r){var ok=canCraft(r);return entry('食',r.name,r.desc,ok,ok?'材料充足':'材料不足');}).join('')+'</div>';
+      html+='<div class="qdList">'+RECIPES.map(function(r){var ok=(SYS.craftedRecipes||[]).indexOf(r.id)>=0;return entry('食',r.name,r.desc,ok,ok?'已制作':'未制作');}).join('')+'</div>';
     }else if(CODEX_TAB==='npcs'){
-      html='<div class="qdList">'+NPC_DEFS.map(function(n){var v=SYS.favor[n.id]||0;return entry(n.name[0],n.name,'「'+n.lines[0]+'」 好感 '+v+'/10',v>0,v>0?('好感 '+v+'/10'):'还没聊过');}).join('')+'</div>';
+      html+='<div class="qdList">'+NPC_DEFS.map(function(n){var met=(SYS.metNpcs||[]).indexOf(n.id)>=0,v=SYS.favor[n.id]||0;return entry(n.name[0],n.name+' · '+n.job,'「'+n.lines[0]+'」 好感 '+v+'/10',met,met?('已认识 · 好感 '+v+'/10'):'还没聊过');}).join('')+'</div>';
+    }else if(CODEX_TAB==='vehicles'){
+      html+='<div class="qdList">'+VEHICLE_DEFS.map(function(v){var got=((SYS.vehicleRides&&SYS.vehicleRides[v.id])||0)>0;return entry(v.icon,v.name+' · '+v.key+'键',v.desc+' 票价 '+v.fare+' 海币 · 速度 '+v.speed+' · 站点：'+v.stations,got,got?'已乘坐 '+SYS.vehicleRides[v.id]+' 次':'未乘坐');}).join('')+'</div>';
     }else if(CODEX_TAB==='ach'){
-      html='<div class="qdList">'+ACH_DEFS.map(function(a){var got=achGot.has(a.id);return entry(a.medal,a.name,a.desc,got,got?'已解锁':'未解锁');}).join('')+'</div>';
+      html+='<div class="qdList">'+ACH_DEFS.map(function(a){var got=achGot.has(a.id);return entry(a.medal,a.name,a.desc,got,got?'已解锁':'未解锁');}).join('')+'</div>';
     }
     body.innerHTML=html;
-    document.querySelectorAll('#codexTabs .qdTab').forEach(function(b){b.onclick=function(){CODEX_TAB=b.getAttribute('data-tab');renderCodex();};});
+    document.querySelectorAll('#codexTabs .qdTab,#codexCats .qdCat').forEach(function(b){b.onclick=function(){CODEX_TAB=b.getAttribute('data-tab');renderCodex();};});
   }
   function codexText(){
-    var lines=['【青岛暮色 · 青岛图鉴】',codexSummary(),'','◆ 地标'];
+    var t=codexTotals();
+    var lines=['【青岛暮色 · 青岛图鉴】','共 '+t.total+' 条 · 已收集 '+t.got+' / '+t.total,''];
+    t.cats.forEach(function(c){lines.push('◆ '+c.name+' '+c.got+' / '+c.total);});
+    lines.push('','◆ 地标');
     LANDMARKS.forEach(function(l){lines.push((visited.has(l.id)?'✅ ':'⬜ ')+l.name);});
     lines.push('','◆ 微地点');
     MICRO_PLACES.forEach(function(m){lines.push((microGot.has(m.id)?'✅ ':'⬜ ')+m.name);});
-    lines.push('','◆ 渔获');
+    lines.push('','◆ 物种');
     FISH_TABLE.forEach(function(f){lines.push(((SYS.fishSeen||[]).indexOf(f.name)>=0?'✅ ':'⬜ ')+f.name);});
-    lines.push('','◆ 城市记忆');
-    LANDMARKS.forEach(function(l){lines.push((memories.has(l.id)?'✅ ':'⬜ ')+MEMORY_CARDS[l.id].title);});
-    lines.push('','◆ 料理');
-    RECIPES.forEach(function(r){lines.push((canCraft(r)?'✅ ':'⬜ ')+r.name+' — '+r.desc);});
+    SHELL_SPECIES.forEach(function(sp,i){var got=shells.some(function(s){return s.sp===i&&s.got;});lines.push((got?'✅ ':'⬜ ')+sp.name);});
+    STAR_SPECIES.forEach(function(sp,i){lines.push((starfish[i]&&starfish[i].got?'✅ ':'⬜ ')+sp.name);});
+    lines.push('','◆ 载具');
+    VEHICLE_DEFS.forEach(function(v){var got=((SYS.vehicleRides&&SYS.vehicleRides[v.id])||0)>0;lines.push((got?'✅ ':'⬜ ')+v.name+'（'+v.key+' · '+v.fare+' 海币 · '+v.speed+'）');});
+    lines.push('','◆ 街坊');
+    NPC_DEFS.forEach(function(n){lines.push(((SYS.metNpcs||[]).indexOf(n.id)>=0?'✅ ':'⬜ ')+n.name+' · '+n.job);});
     return lines.join('\n');
   }
 
@@ -5781,7 +6059,7 @@ var QD_CAM_BONUS=0,QD_SPRINT_BONUS=0,QD_ROD_BONUS=0;
   function renderSprintBest(){
     var el=$('sprintBest');if(!el)return;
     var a=loadSprintBest();
-    el.innerHTML=a.length?('⏱ 冲刺最佳：<b>'+fmtTime(a[0].time)+'</b> · '+a[0].score+' 分'+(a[1]?' · 第 2 名 '+fmtTime(a[1].time):'')):'⏱ 冲刺最佳：还没有纪录，来挑战 8 分钟点亮六座灯火';
+    el.innerHTML=a.length?('⏱ 冲刺最佳：<b>'+fmtTime(a[0].time)+'</b> · '+a[0].score+' 分'+(a[1]?' · 第 2 名 '+fmtTime(a[1].time):'')):'⏱ 冲刺最佳：还没有纪录，来挑战 8 分钟点亮十二座灯火';
   }
   function startSprint(){
     initAudio();document.body.classList.remove('cover');
@@ -5790,7 +6068,7 @@ var QD_CAM_BONUS=0,QD_SPRINT_BONUS=0,QD_ROD_BONUS=0;
     QD_SPRINT.active=true;
     $('sprintHud').classList.add('show');
     beep(660,.12);setTimeout(function(){beep(880,.14);},110);
-    toast('暮色冲刺开始！8 分钟内点亮 6 座地标 + 集齐 12 枚贝壳');
+    toast('暮色冲刺开始！8 分钟内点亮 12 座地标 + 集齐 12 枚贝壳');
     updateSprint();
   }
   function updateSprint(){
@@ -5799,7 +6077,7 @@ var QD_CAM_BONUS=0,QD_SPRINT_BONUS=0,QD_ROD_BONUS=0;
     var rem=QD_SPRINT.limit-elapsed;
     if(rem<=0){sprintFail();return;}
     el.classList.toggle('warn',rem<=60);
-    el.innerHTML='⏱ 暮色冲刺 · 剩余 <b>'+fmtTime(rem)+'</b> · 地标 '+visited.size+'/6 · 贝壳 '+shellGot+'/12';
+    el.innerHTML='⏱ 暮色冲刺 · 剩余 <b>'+fmtTime(rem)+'</b> · 地标 '+visited.size+'/12 · 贝壳 '+shellGot+'/12';
   }
   function sprintFail(){
     QD_SPRINT.active=false;
@@ -5809,7 +6087,7 @@ var QD_CAM_BONUS=0,QD_SPRINT_BONUS=0,QD_ROD_BONUS=0;
       '<div class="qdCard"><h4>本局成绩</h4>'+
         '<div class="qdStat"><span>用时</span><b>'+fmtTime(elapsed)+'</b></div>'+
         '<div class="qdStat"><span>得分</span><b>'+score+'</b></div>'+
-        '<div class="qdStat"><span>地标</span><b>'+visited.size+' / 6</b></div>'+
+        '<div class="qdStat"><span>地标</span><b>'+visited.size+' / 12</b></div>'+
         '<div class="qdStat"><span>贝壳</span><b>'+shellGot+' / 12</b></div>'+
       '</div>'+
       '<div class="qdCard"><h4>最佳纪录</h4>'+sprintBestHtml()+'</div></div>';
@@ -5903,7 +6181,7 @@ var QD_CAM_BONUS=0,QD_SPRINT_BONUS=0,QD_ROD_BONUS=0;
     if(hp&&!$('helpV4')){
       var foot=hp.querySelector('.qdFoot');
       var card=document.createElement('div');card.id='helpV4';card.className='qdCard';card.style.marginTop='12px';
-      card.innerHTML='<h4>🏆 v4.0 冠军版新增</h4><p>· <b>委托板</b>（J）：同时 3 个轮换委托，完成后自动结算并刷新，奖励海币 / 经验 / 得分。<br>· <b>青岛图鉴</b>（N）：地标、微地点、渔获、贝壳、金海星、城市记忆、料理、街坊、成就 9 大分类，可复制图鉴进度。<br>· <b>装备升级</b>：商店内用海币升级钓竿 / 相机 / 自行车 / 跑鞋（各 3 级，永久生效）。<br>· <b>程序化配乐</b>：随昼夜变化的五声音阶旋律 + 雨声 / 风声环境音，暂停页可开关。<br>· <b>天气特效</b>：晴天暖光、云层压暗、海雾流动、阵雨雨丝、夜间流星、通关烟花。<br>· <b>暮色冲刺</b>：8 分钟计时挑战，本地最佳纪录前 5 名。</p>';
+      card.innerHTML='<h4>🏆 v4.0 冠军版（ATLAS 7.0 已扩容）</h4><p>· <b>委托板</b>（J）：60 个链式委托 #1–#60，任务卡显示编号 / 距离 m / 奖励 / 进度，完成后自动解锁下一个。<br>· <b>青岛图鉴</b>（N）：184 条、10 大分类（地标 12 / 微地点 24 / 物种 24 / 贝壳 12 / 金海星 6 / 记忆 12 / 料理 8 / 街坊 48 / 载具 8 / 成就 30），面板顶部展示分类计数。<br>· <b>装备升级</b>：商店内用海币升级钓竿 / 相机 / 自行车 / 跑鞋（各 3 级，永久生效）。<br>· <b>程序化配乐</b>：随昼夜变化的五声音阶旋律 + 雨声 / 风声环境音，暂停页可开关。<br>· <b>天气特效</b>：晴天暖光、云层压暗、海雾流动、阵雨雨丝、夜间流星、通关烟花。<br>· <b>暮色冲刺</b>：8 分钟计时挑战，本地最佳纪录前 5 名。</p>';
       if(foot)hp.insertBefore(card,foot);else hp.appendChild(card);
     }
     var sb=$('sprintBtn');
@@ -6272,9 +6550,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 #npcChip{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:55;padding:7px 13px;border-radius:999px;background:rgba(8,15,30,.72);color:#BAE6FD;font-size:12px;font-weight:700;pointer-events:none;backdrop-filter:blur(8px)}
 @media(max-width:640px){#npcRadarBtn{bottom:118px}#npcChip{display:none}}
 </style>
-<button id="npcRadarBtn" type="button">街坊雷达 N · 6/6</button>
-<section id="npcRadar" aria-label="街坊雷达"><h3>街坊雷达 · 永不消失</h3><p>6 位街坊实时位置、距离、好感与状态。点任意一位设置粉色路标；走近可打招呼。</p><div id="npcRadarList"></div></section>
-<div id="npcChip">街坊 6/6 在线</div>
+<button id="npcRadarBtn" type="button">街坊雷达 N · 48/48</button>
+<section id="npcRadar" aria-label="街坊雷达"><h3>街坊雷达 · 48 位街坊</h3><p>48 位街坊实时位置、职业、距离、好感与状态。点任意一位设置粉色路标；走近按 E 聊天记入图鉴。</p><div id="npcRadarList"></div></section>
+<div id="npcChip">街坊 48/48 在线</div>
 <script>
 (function(){
  var btn=document.getElementById('npcRadarBtn'),panel=document.getElementById('npcRadar'),list=document.getElementById('npcRadarList'),chip=document.getElementById('npcChip'),greeted={};
@@ -6285,7 +6563,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   npcs.forEach(function(n){ensureNpcValid(n);var dx=n.x-player.x,dy=n.y-player.y,d=Math.hypot(dx,dy);if(d<260)near++;
    var fav=(typeof SYS!=='undefined'&&SYS&&SYS.favor)?(SYS.favor[n.id]||0):0;
    html+='<button class="npcRow" data-npc="'+n.id+'"><b>'+n.name+'</b><span>'+Math.round(d/10)+'m '+dirName(dx,dy)+'</span><small>'+(n.moving?'正在巡游':'停留闲聊')+' · 好感 '+fav+'/10 · '+(d<90?'就在附近，按 E 聊天':'点击定位追踪')+'</small></button>';});
-  list.innerHTML=html;btn.textContent='街坊雷达 N · 6/6';chip.textContent='街坊 6/6 在线 · 附近 '+near+' 位 · 按 N 查看位置';
+  list.innerHTML=html;btn.textContent='街坊雷达 N · '+NPC_DEFS.length+'/'+NPC_DEFS.length;chip.textContent='街坊 '+NPC_DEFS.length+'/'+NPC_DEFS.length+' 在线 · 附近 '+near+' 位 · 按 N 查看位置';
   list.querySelectorAll('[data-npc]').forEach(function(el){el.onclick=function(){var n=npcById(el.getAttribute('data-npc'));if(n){waypoint={x:n.x,y:n.y,name:n.name};toast('已定位街坊：'+n.name);};};});
   npcs.forEach(function(n){var d=Math.hypot(n.x-player.x,n.y-player.y);
    if(state==='playing'&&d<76&&!greeted[n.id]){greeted[n.id]=1;toast(n.name+'：'+n.lines[0]);if(typeof gainXP==='function')gainXP(3);}});
@@ -6462,6 +6740,857 @@ addEventListener('keydown',function(e){
 setInterval(watchdog,500);
 watchdog();
 window.QD_QUEST_FIX={repairQuests:repairQuests,sideQuestLines:sideQuestLines,commissionLines:commissionLines,mainLine:mainLine,openFallback:openFallback,watchdog:watchdog};
+})();
+</script>
+
+<style>#questTracker{top:404px!important;max-height:calc(100vh - 512px)!important}#hud .row{margin:2.5px 0!important}</style>
+<script>
+/* ultra6 graft: tram + cable-car fast travel, x/y HUD counters (own code) */
+(function(){
+  var TRAM=VEHICLE_STATIONS.tram;
+  var CABLE=VEHICLE_STATIONS.cable;
+  function nearest(list){var best=0,bd=1e12;
+    for(var i=0;i<list.length;i++){var d=Math.hypot(player.x-list[i].x,player.y-list[i].y);
+      if(d<bd){bd=d;best=i;}}return best;}
+  function ride(list,label,cost,icon,vehId){
+    if(typeof state!=='undefined'&&state!=='playing')return;
+    if(coins<cost){toast(label+cost+'海币，海币不够');return;}
+    var cur=nearest(list),next=list[(cur+1)%list.length];
+    coins-=cost;player.x=next.x;player.y=next.y;
+    if(typeof moveTarget!=='undefined')moveTarget=null;
+    if(typeof movePath!=='undefined')movePath=null;
+    if(window.QD_ATLAS&&vehId)QD_ATLAS.onVehicle(vehId);
+    toast(icon+' '+label+' → '+next.name+'（-'+cost+'海币）');
+    if(typeof updateHUD==='function')updateHUD();
+  }
+  function rideTram(){ride(TRAM,'海滨电车',4,'🚋','tram');}
+  function rideCable(){ride(CABLE,'信号山缆车',6,'🚡','cable');}
+  var bt=document.getElementById('actTram');if(bt)bt.onclick=rideTram;
+  var bc=document.getElementById('actCable');if(bc)bc.onclick=rideCable;
+  addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(k==='t'&&!e.repeat)rideTram();
+    if(k==='r'&&!e.repeat)rideCable();
+  });
+  function codexGot(){
+    if(window.QD_ATLAS)return QD_ATLAS.codexGot();
+    return 0;
+  }
+  function tick(){
+    try{
+      var done=(typeof SYS!=='undefined'&&SYS&&typeof SYS.commDone==='number')?SYS.commDone:0;
+      var ach=(typeof achGot!=='undefined')?achGot.size:0;
+      var bc2=(typeof visited!=='undefined')?visited.size:0;
+      var cx=codexGot();
+      var veh=window.QD_ATLAS?QD_ATLAS.vehiclesRidden():0;
+      var e1=document.getElementById('qd6Comm');if(e1)e1.textContent=done+' / 60';
+      var e2=document.getElementById('qd6Ach');if(e2)e2.textContent=ach+' / 30';
+      var e3=document.getElementById('qd6Codex');if(e3)e3.textContent=cx+' / 184';
+      var e4=document.getElementById('qd6Beacon');if(e4)e4.textContent=bc2+' / 12';
+      var e6=document.getElementById('qd6Veh');if(e6)e6.textContent=veh+' / 8';
+      var e5=document.getElementById('qd6QuestMeta');
+      if(e5)e5.textContent='委托 '+done+' / 60（J） · 成就 '+ach+'/30 · 图鉴 '+cx+'/184（N） · 载具 '+veh+'/8 · 灯火 '+bc2+'/12';
+    }catch(e){}
+  }
+  setInterval(tick,600);tick();
+  window.QD6={rideTram:rideTram,rideCable:rideCable,tramStops:TRAM,cableStops:CABLE};
+})();
+</script>
+<style>
+/* ============================================================
+   v7.0 ATLAS — 36 places / 60 quests / 48 NPCs / 24 species /
+   8 vehicles / 30 achievements / 12 beacons / showcase mode
+   Layout pass for 1280x800: left column (HUD + quest card + toolbox)
+   never overlaps; bottom English key row; right minimap stack.
+   ============================================================ */
+#hud{top:12px!important;left:12px!important;min-width:340px!important;max-width:340px!important;padding:9px 13px 8px!important;border-radius:16px!important}
+#hud .row{margin:2px 0!important;font-size:12px!important;gap:5px!important;line-height:1.35}
+#hud .label{width:40px!important;font-size:11px!important}
+#hud .label2{font-size:10.5px!important;margin-left:4px!important}
+#hud .num{font-size:12px!important}
+#hud .bar{height:9px!important}
+#hud .row:nth-child(3),#hud .row:nth-child(8){padding-top:5px!important;margin-top:5px!important}
+#score{font-size:16px!important}
+#levelBadge{padding:1px 7px!important;font-size:11px!important}
+#hud .round2Row{font-size:11.5px!important}
+#hud .round2Row .label{width:32px!important}
+#hud .round2Row .label2{margin-left:4px!important}
+#questTracker{top:280px!important;left:12px!important;width:340px!important;max-height:calc(100vh - 280px - 150px)!important;padding:10px 13px!important;border-radius:16px!important;overflow-y:auto!important}
+#questTracker .qt{font-size:12.5px!important}
+#questTracker .beacons{gap:4px!important;margin:5px 0 2px!important;flex-wrap:wrap}
+#questTracker .beacon{width:21px!important;height:21px!important;font-size:10px!important}
+#questTracker .qo{font-size:12px!important;line-height:1.55!important;margin:4px 0 2px!important}
+#questLine{margin-top:6px!important;padding-top:6px!important;font-size:11.5px!important;line-height:1.55!important}
+#qdCommLine{margin-top:6px!important;padding-top:6px!important;font-size:11.5px!important;line-height:1.5!important}
+#qd6QuestMeta{font-size:11px!important;margin-top:5px!important;padding-top:5px!important}
+#toolbox{left:12px!important;bottom:12px!important;gap:5px!important;grid-template-columns:1fr 1fr!important;width:196px}
+.tbBtn{padding:5px 7px!important;font-size:11px!important;border-radius:10px!important;gap:4px!important}
+.tbBtn .ic{width:14px!important;height:14px!important}
+.tbBtn kbd{font-size:9px!important;padding:0 4px!important}
+#actionBar{bottom:12px!important;gap:4px!important;padding:6px 8px!important;border-radius:18px!important}
+.actBtn{width:52px!important;height:50px!important;padding:3px 0 1px!important;font-size:10px!important;border-radius:12px!important;line-height:1.15!important}
+.actBtn .ic{width:24px!important;height:24px!important;font-size:13px!important;margin-bottom:1px!important;border-radius:8px!important}
+.actBtn .kk{font-size:8.5px!important}
+#qd6Keybar{bottom:80px!important;font-size:10.5px!important;line-height:1.55!important;padding:5px 12px!important;width:900px!important;max-width:92vw!important;white-space:normal!important;border-radius:14px!important}
+#sysTicker{top:108px!important;bottom:auto!important;font-size:11px!important;padding:5px 14px!important;max-width:min(860px,92vw);overflow:hidden;text-overflow:ellipsis;border-radius:99px!important;z-index:4!important}
+#npcChip{bottom:146px!important;font-size:11px!important;padding:5px 12px!important;z-index:4!important}
+#minimapWrap{top:12px!important;right:12px!important;padding:9px!important;border-radius:18px!important}
+#minimapWrap .cap{font-size:10.5px!important;margin-top:4px!important}
+.skillBox{margin-top:6px!important;padding:7px 9px!important;font-size:10.5px!important;line-height:1.55!important;border-radius:12px!important}
+.skillBox .t{font-size:10px!important}
+#muteBtn{right:12px!important;bottom:12px!important;padding:7px 14px!important;font-size:12px!important}
+#achBtn{right:12px!important;bottom:52px!important;padding:7px 14px!important;font-size:12px!important}
+#tapBtn{right:12px!important;bottom:92px!important;width:62px!important;height:62px!important;font-size:13px!important}
+#npcRadarBtn{right:12px!important;bottom:162px!important;padding:7px 12px!important;font-size:12px!important}
+#npcRadar{right:12px!important;bottom:202px!important;max-height:54vh!important}
+#questDock{display:none!important}
+#objective{top:60px!important;font-size:13px!important;padding:8px 20px!important;max-width:730px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#compassWrap{top:8px!important;padding:3px 10px 1px!important}
+#toast{top:138px!important;font-size:13px!important;padding:9px 22px!important}
+#startScreen .card{width:min(660px,94vw)!important;padding:20px 30px 16px!important;max-height:96vh!important;overflow:auto!important}
+#startScreen .card h1{font-size:clamp(42px,5.4vw,62px)!important;letter-spacing:.16em!important;margin:0 0 6px!important}
+#startScreen .card h2{font-size:10.5px!important;letter-spacing:.16em!important;line-height:1.6!important}
+#startScreen .rule{margin:9px 0 10px!important}
+#startScreen .card p{font-size:12.5px!important;line-height:1.62!important}
+#startScreen .chips{gap:4px!important;margin:7px 0 2px!important}
+#startScreen .chip{font-size:10.5px!important;padding:2px 8px!important}
+#startScreen .keys{gap:4px 12px!important;margin:8px 0 10px!important;font-size:11px!important}
+#startScreen .keys kbd{font-size:10px!important;padding:1px 5px!important}
+#startRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:4px}
+#startRow #startBtn{padding:11px 34px!important;font-size:17px!important;margin:0!important}
+#startRow #sprintBtn{padding:9px 14px!important;font-size:12px!important;margin:0!important}
+#showcaseBtn{padding:9px 14px!important;font-size:12px!important;border-radius:99px!important}
+#startScreen .bestLine{margin-top:6px!important;font-size:11.5px!important}
+#sprintBest{font-size:11.5px!important;margin-top:4px!important}
+body.cover #toolbox,body.cover #npcRadarBtn,body.cover #npcChip,body.cover #sysTicker,body.cover #questDock,body.cover #qd6Keybar,body.cover #achPopup,body.cover #npcRadar,
+body.clean #toolbox,body.clean #npcRadarBtn,body.clean #npcChip,body.clean #sysTicker,body.clean #questDock,body.clean #qd6Keybar,body.clean #achPopup,body.clean #npcRadar{display:none!important}
+/* --- achievement popup --- */
+#achPopup{position:fixed;right:12px;top:332px;width:304px;z-index:5;padding:10px 12px;display:none;border-radius:16px;border:1px solid rgba(253,230,138,.55)!important;background:linear-gradient(160deg,rgba(42,32,12,.95),rgba(12,18,34,.96))!important;box-shadow:0 18px 46px rgba(0,0,0,.6),0 0 26px rgba(245,165,36,.25)!important}
+#achPopup.show{display:block;animation:achPop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes achPop{from{opacity:0;transform:translateX(26px) scale(.96)}}
+#achPopup .apHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#achPopup .apBadge{font-size:11px;font-weight:800;letter-spacing:.16em;color:#241503;background:linear-gradient(92deg,#FDE68A,#F5A524);padding:2px 10px;border-radius:99px}
+#achPopup #achPopupCount{font-size:12px;font-weight:800;color:#FDE68A;font-variant-numeric:tabular-nums}
+.apItem{display:flex;align-items:center;gap:8px;padding:6px 7px;margin-top:5px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(253,230,138,.22)}
+.apMedal{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#0F172A;background:radial-gradient(circle at 35% 28%,#FFF7D6,#F5A524 62%,#B45309);box-shadow:0 4px 12px rgba(217,119,6,.45)}
+.apTx{flex:1;min-width:0;line-height:1.3}
+.apTx b{display:block;font-size:12.5px;color:#FFF3D6}
+.apTx small{display:block;font-size:10.5px;color:#C9D6E8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apOk{flex:none;font-size:10px;font-weight:800;color:#5EEAD4}
+/* --- commission board --- */
+.commNow{border-color:rgba(253,230,138,.5)!important;background:linear-gradient(160deg,rgba(245,165,36,.16),rgba(45,212,191,.06))!important}
+.commMeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#CBD5E1;margin:4px 0 8px}
+.commMeta b{color:#FDE68A}
+.commNext{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:12px}
+.commNext .cn{flex:none;font-weight:800;color:#FDE68A;min-width:34px}
+.commNext .ct{flex:1;color:#F1F5F9;font-weight:700}
+.commNext .cp{flex:none;color:#93C5FD;font-size:11px}
+.commNext .cr{flex:none;color:#5EEAD4;font-size:11px;font-weight:700}
+.commNext.done{opacity:.82}
+.commNext.done .cr{color:#86EFAC}
+.commStrip{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:4px}
+.commStrip .cs{display:flex;align-items:center;justify-content:center;height:20px;border-radius:5px;font-size:9px;font-weight:800;color:#64748B;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-variant-numeric:tabular-nums}
+.commStrip .cs.done{color:#0F172A;background:linear-gradient(160deg,#FDE68A,#F5A524);border-color:#FDE68A}
+.commStrip .cs.cur{color:#FFF;background:rgba(45,212,191,.35);border-color:#2DD4BF;box-shadow:0 0 10px rgba(45,212,191,.6)}
+/* --- codex category grid --- */
+#codexPanel .qdPanel{width:min(940px,96vw)!important;max-height:92vh!important}
+#commPanel .qdPanel{padding:16px 22px 12px!important}
+#commPanel .qdSub{margin-bottom:8px!important}
+#commPanel .qdCard{padding:9px 12px!important;margin-bottom:6px}
+#commPanel .qdCard h4{margin-bottom:5px!important}
+#commPanel .commNext{padding:4px 8px!important;margin:3px 0!important}
+#commPanel .commStrip .cs{height:18px!important}
+#commPanel .qdFoot{margin-top:8px!important}
+#codexCats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:2px 0 10px}
+.qdCat{display:flex;flex-direction:column;gap:3px;align-items:stretch;padding:7px 8px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);cursor:pointer;font-family:var(--font);text-align:left;color:#CBD5E1}
+.qdCat:hover{border-color:rgba(253,230,138,.55);background:rgba(245,165,36,.12)}
+.qdCat.on{border-color:rgba(253,230,138,.8);background:linear-gradient(160deg,rgba(245,165,36,.24),rgba(45,212,191,.08))}
+.qdCat .qcIc{display:none}
+.qdCat .qcTx{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.qdCat .qcTx b{font-size:12px;color:#FDE68A}
+.qdCat .qcTx span{font-size:11px;font-weight:800;color:#5EEAD4;font-variant-numeric:tabular-nums}
+.qdCat .qcBar{display:block;height:4px;border-radius:99px;background:rgba(2,6,18,.65);overflow:hidden}
+.qdCat .qcBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#B45309,#F5A524,#FDE68A)}
+.codexHead{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px;padding:6px 10px;border-radius:10px;background:rgba(245,165,36,.12);border:1px solid rgba(253,230,138,.28);font-size:13px;color:#FDE68A;font-weight:800}
+.codexHead b{color:#5EEAD4;font-variant-numeric:tabular-nums}
+.codexSubHead{margin:10px 0 6px;font-size:12.5px;font-weight:800;color:#FDE68A;letter-spacing:.08em}
+.codexSubHead b{color:#5EEAD4}
+#codexTabs{gap:4px!important;margin-bottom:8px!important}
+#codexTabs .qdTab{padding:4px 10px!important;font-size:11px!important}
+@media (max-width:1100px){#codexCats{grid-template-columns:repeat(3,1fr)}}
+</style>
+<div id="achPopup" class="panel">
+  <div class="apHead"><span class="apBadge">成就解锁</span><span id="achPopupCount">0 / 30</span></div>
+  <div id="achPopupList"></div>
+</div>
+<script>
+/* ============================================================
+   v7.0 ATLAS — 8 vehicles (paraglider / jet ski / hot-air balloon),
+   showcase mode, achievement popup, NPC looks/routes, met tracking,
+   atlas HUD hooks. All data is live game state; no fake counters.
+   ============================================================ */
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var VEH_IDS=['bike','ferry','bus','tram','cable','glider','jetski','balloon'];
+var ST=VEHICLE_STATIONS;
+var veh={glider:null,jetski:null,balloon:null};
+var SHOW={on:false,night:false,popupTimer:null};
+var LIFT=0;
+window.QD_LIFT=0;window.QD_SHOW=false;
+var STATION_STYLE={
+ glider:{icon:'伞',color:'#A78BFA',label:'滑翔伞起飞场',key:'Q',fare:12},
+ jetski:{icon:'艇',color:'#38BDF8',label:'摩托艇码头',key:'Z',fare:10},
+ balloon:{icon:'球',color:'#FB7185',label:'热气球升空点',key:'O',fare:18},
+ bus:{icon:'巴',color:'#F59E0B',label:'观光巴士站',key:'V',fare:5},
+ tram:{icon:'电',color:'#2DD4BF',label:'海滨电车站',key:'T',fare:4},
+ cable:{icon:'缆',color:'#FDE68A',label:'信号山缆车站',key:'R',fare:6},
+ ferry:{icon:'船',color:'#7DD3FC',label:'渔船码头',key:'E',fare:0}
+};
+var SHOW_POS={
+ player:{x:700,y:935},
+ ferry:{x:960,y:1185,s:1.0,c:'#7C3A2D',sail:'#F4EFE6',p:1.2,light:'#7DD3FC'},
+ bus:{x:930,y:770},tram:{x:880,y:930},cable:{x:650,y:760},
+ glider:{x:820,y:830},jetski:{x:1060,y:1185},balloon:{x:900,y:960}
+};
+
+/* ---------- system data guards ---------- */
+function ensureVehSys(){
+  if(!SYS.vehicleRides||typeof SYS.vehicleRides!=='object')SYS.vehicleRides={};
+  VEH_IDS.forEach(function(k){if(typeof SYS.vehicleRides[k]!=='number')SYS.vehicleRides[k]=0;});
+  if(!Array.isArray(SYS.metNpcs))SYS.metNpcs=[];
+  if(!Array.isArray(SYS.craftedRecipes))SYS.craftedRecipes=[];
+  if(!Array.isArray(SYS.checkinLog))SYS.checkinLog=[];
+  if(!Array.isArray(SYS.fishSeen))SYS.fishSeen=[];
+}
+function vehiclesRidden(){ensureVehSys();return VEH_IDS.filter(function(k){return SYS.vehicleRides[k]>0;}).length;}
+function codexGot(){
+  ensureVehSys();
+  var fishSeen=(SYS.fishSeen||[]).length;
+  var shellSp=SHELL_SPECIES.filter(function(sp,i){return shells.some(function(s){return s.sp===i&&s.got;});}).length;
+  var starSp=starfish.filter(function(s){return s.got;}).length;
+  var recipesGot=RECIPES.filter(function(r){return (SYS.craftedRecipes||[]).indexOf(r.id)>=0;}).length;
+  var npcGot=NPC_DEFS.filter(function(n){return (SYS.metNpcs||[]).indexOf(n.id)>=0;}).length;
+  return visited.size+microGot.size+fishSeen+shellSp+starSp+shellGot+starGot+memories.size+recipesGot+npcGot+vehiclesRidden()+achGot.size;
+}
+function checkinSeq(id){
+  ensureVehSys();
+  var i=SYS.checkinLog.indexOf(id);
+  return i>=0?i+1:0;
+}
+function pushCheckin(id){
+  ensureVehSys();
+  if(SYS.checkinLog.indexOf(id)<0)SYS.checkinLog.push(id);
+}
+
+/* ---------- saveSys guard during showcase ---------- */
+var _saveSys=saveSys;
+saveSys=function(){if(SHOW.on)return;_saveSys();};
+
+/* ---------- achievements ---------- */
+function showAchPopup(defs,pinned){
+  var el=$('achPopup');if(!el)return;
+  var list=$('achPopupList'),cnt=$('achPopupCount');
+  if(cnt)cnt.textContent=achGot.size+' / '+ACH_DEFS.length;
+  if(list)list.innerHTML=defs.map(function(d){
+    return '<div class="apItem"><span class="apMedal">'+d.medal+'</span><span class="apTx"><b>'+d.name+'</b><small>'+d.desc+'</small></span><span class="apOk">已解锁</span></div>';
+  }).join('');
+  el.classList.add('show');
+  el.classList.toggle('pinned',!!pinned);
+  clearTimeout(SHOW.popupTimer);
+  if(!pinned)SHOW.popupTimer=setTimeout(function(){if(!SHOW.on)el.classList.remove('show');},4500);
+}
+function checkAch(){
+  try{
+    if(visited.size>=12)unlockAch('marks');
+    if(placeCount()>=36)unlockAch('places36');
+    if((SYS.commDone||0)>=18)unlockAch('comm18');
+    if((SYS.metNpcs||[]).length>=24)unlockAch('npc24');
+    if(codexGot()>=120)unlockAch('codex120');
+    if(vehiclesRidden()>=8)unlockAch('allvehicles');
+    if((SYS.vehicleRides.glider||0)>0)unlockAch('glider');
+    if((SYS.vehicleRides.jetski||0)>0)unlockAch('jetski');
+    if((SYS.vehicleRides.balloon||0)>0)unlockAch('balloon');
+  }catch(e){}
+}
+var _unlockAch=unlockAch;
+unlockAch=function(id){
+  var had=achGot.has(id);
+  _unlockAch(id);
+  if(!had){
+    var def=ACH_DEFS.filter(function(a){return a.id===id;})[0];
+    if(def&&!SHOW.on)showAchPopup([def],false);
+    checkAch();
+  }
+};
+function onVehicle(id){
+  ensureVehSys();
+  if(VEH_IDS.indexOf(id)<0)return;
+  SYS.vehicleRides[id]=(SYS.vehicleRides[id]||0)+1;
+  saveSys();
+  if(SYS.vehicleRides[id]===1){
+    var def=VEHICLE_DEFS.filter(function(v){return v.id===id;})[0];
+    if(def)toast('首次乘坐：'+def.name+'（'+def.key+'）· 载具 '+vehiclesRidden()+'/8');
+  }
+  checkAch();
+  updateHUD();
+}
+
+/* ---------- NPC looks / routes / met tracking ---------- */
+var STYLES=['cap','bun','ponytail','flatcap','bucket','curly','sunhat','short'];
+var PATTERNS=['tee','jacket','stripe','vest','tank','apron','floral'];
+var SKINS=['#F2C49B','#E8AE7E','#D9A066','#F6CFA8','#C98F5A','#F0BE96'];
+var HAIRS=['#2B2118','#3A2A20','#1C1410','#4A3728','#5B3A24','#17110D'];
+NPC_DEFS.forEach(function(n,i){
+  if(CHAR_LOOKS[n.id])return;
+  CHAR_LOOKS[n.id]={skin:SKINS[i%SKINS.length],hair:HAIRS[(i*2)%HAIRS.length],style:STYLES[i%STYLES.length],top:n.color,
+    pants:['#26304D','#3B2F2F','#1F2937','#334155','#3F4A3A','#4C1D95'][i%6],
+    shoes:['#F1F5F9','#F97316','#334155','#7F1D3D'][i%4],
+    accent:['#FDE68A','#F59E0B','#2DD4BF','#F472B6'][i%4],
+    pattern:PATTERNS[(i*3+1)%PATTERNS.length],scale:.94+(i%5)*.02,wide:.9+(i%4)*.06,seed:i*1.7+2.3,
+    glasses:i%7===0,beard:i%9===0,shorts:i%5===0,dress:i%11===0};
+});
+var NEW_ROUTES={
+ captain:[[360,1010],[430,1040],[330,1060]],barista:[[330,820],[380,840],[300,860]],
+ photographer:[[1450,880],[1550,900],[1380,920]],guide:[[1760,900],[1700,950],[1820,940]],
+ vendor:[[1820,360],[1880,380],[1780,390]],guitarist:[[1960,620],[2020,640],[1920,650]],
+ dancer:[[1720,860],[1660,880],[1780,880]],runner2:[[1850,900],[1750,930],[1950,920]],
+ keeper:[[220,1170],[250,1150],[200,1190]],fisherman:[[2300,1000],[2350,1020],[2260,1030]],
+ medic:[[1380,1120],[1300,1110],[1450,1110]],postman:[[240,700],[300,720],[200,740]]
+};
+npcs.forEach(function(n){if(NEW_ROUTES[n.id]){n.route=NEW_ROUTES[n.id];n.routeIdx=0;}});
+function markMet(n){
+  if(!n||!n.id)return;
+  ensureVehSys();
+  if(SYS.metNpcs.indexOf(n.id)<0){
+    SYS.metNpcs.push(n.id);
+    saveSys();
+    if(SYS.metNpcs.length===1||SYS.metNpcs.length%6===0)toast('街坊图鉴：已认识 '+SYS.metNpcs.length+' / '+NPC_DEFS.length+' 位');
+    checkAch();
+  }
+}
+var _showNpcChoices=showNpcChoices;
+showNpcChoices=function(n){markMet(n);_showNpcChoices(n);};
+var _talkQuestNpc=talkQuestNpc;
+talkQuestNpc=function(n){var r=_talkQuestNpc(n);if(r)markMet(n);return r;};
+var _doCraft=doCraft;
+doCraft=function(id){
+  var before=SYS.crafted||0;
+  _doCraft(id);
+  if((SYS.crafted||0)>before){
+    ensureVehSys();
+    if(SYS.craftedRecipes.indexOf(id)<0){SYS.craftedRecipes.push(id);saveSys();}
+    checkAch();
+  }
+};
+
+/* ---------- new vehicles: paraglider / jet ski / hot-air balloon ---------- */
+function nearestStation(list){
+  var best=null,bd=1e9;
+  list.forEach(function(s){var d=Math.hypot(player.x-s.x,player.y-s.y);if(d<bd){bd=d;best=s;}});
+  return {s:best,d:bd};
+}
+function startGlider(){
+  if(state!=='playing'||dialogOpen||fishing||mapOpen||shopOpen||albumOpen)return;
+  if(veh.glider){endGlider(true);return;}
+  if(veh.jetski||veh.balloon)return;
+  var n=nearestStation(ST.glider);
+  if(n.d>120){waypoint={x:n.s.x,y:n.s.y,name:n.s.name};toast('滑翔伞起飞点：'+n.s.name+'（'+Math.round(n.d/10)+'m）· 已设路标 · 票价 12 海币');return;}
+  if(coins<12){toast('滑翔伞票价 12 海币，海币不够');return;}
+  coins-=12;bikeOn=false;
+  veh.glider={t:0,dur:14,stop:n.s};
+  onVehicle('glider');
+  toast('滑翔伞起飞！速度 ×2.6 · 滞空 14 秒 · WASD 控制方向 · 再按 Q 提前降落');
+  beep(880,.14,'triangle');updateHUD();
+}
+function endGlider(manual){
+  if(!veh.glider)return;
+  veh.glider=null;LIFT=0;window.QD_LIFT=0;
+  if(collide(player.x,player.y,player.r,true)){
+    var c=nearestNpcClear(player.x,player.y);
+    if(c){player.x=c.x;player.y=c.y;}
+  }
+  addScore(manual?40:80,true);
+  toast('滑翔伞安全降落'+(manual?'':' · 滞空奖励 +80 分'));
+  updateHUD();
+}
+function startJetski(){
+  if(state!=='playing'||dialogOpen||fishing||mapOpen||shopOpen||albumOpen)return;
+  if(veh.jetski){endJetski(true);return;}
+  if(veh.glider||veh.balloon)return;
+  var n=nearestStation(ST.jetski);
+  if(n.d>120){waypoint={x:n.s.x,y:n.s.y,name:n.s.name};toast('摩托艇码头：'+n.s.name+'（'+Math.round(n.d/10)+'m）· 已设路标 · 票价 10 海币');return;}
+  if(coins<10){toast('摩托艇票价 10 海币，海币不够');return;}
+  coins-=10;bikeOn=false;
+  veh.jetski={t:0,dur:20,dock:n.s};
+  onVehicle('jetski');
+  toast('摩托艇出发！速度 ×2.2 · 20 秒 · 可在水面自由驰骋 · 再按 Z 返回码头');
+  beep(740,.14,'triangle');updateHUD();
+}
+function endJetski(manual){
+  if(!veh.jetski)return;
+  veh.jetski=null;
+  var n=nearestStation(ST.jetski);
+  player.x=n.s.x;player.y=n.s.y;moveTarget=null;movePath=null;
+  addScore(manual?30:60,true);
+  toast('摩托艇靠岸：'+n.s.name+(manual?'':' · 航行奖励 +60 分'));
+  updateHUD();
+}
+function startBalloon(){
+  if(state!=='playing'||dialogOpen||fishing||mapOpen||shopOpen||albumOpen)return;
+  if(veh.balloon){endBalloon(true);return;}
+  if(veh.glider||veh.jetski)return;
+  var n=nearestStation(ST.balloon);
+  if(n.d>120){waypoint={x:n.s.x,y:n.s.y,name:n.s.name};toast('热气球升空点：'+n.s.name+'（'+Math.round(n.d/10)+'m）· 已设路标 · 票价 18 海币');return;}
+  if(coins<18){toast('热气球票价 18 海币，海币不够');return;}
+  coins-=18;bikeOn=false;
+  veh.balloon={t:0,dur:25,pad:n.s};
+  onVehicle('balloon');
+  toast('热气球升空！速度 ×1.8 · 25 秒 · 高度 120m · 再按 O 提前降落');
+  beep(988,.14,'triangle');updateHUD();
+}
+function endBalloon(manual){
+  if(!veh.balloon)return;
+  veh.balloon=null;LIFT=0;window.QD_LIFT=0;
+  if(collide(player.x,player.y,player.r,true)){
+    var c=nearestNpcClear(player.x,player.y);
+    if(c){player.x=c.x;player.y=c.y;}
+  }
+  addScore(manual?50:100,true);
+  toast('热气球降落'+(manual?'':' · 升空奖励 +100 分'));
+  updateHUD();
+}
+
+/* ---------- update / collide hooks ---------- */
+var _update=update;
+update=function(dt){
+  var active=veh.glider||veh.jetski||veh.balloon;
+  var oldSpeed=player?player.speed:215,oldShift=keys['shift'];
+  if(active&&player){
+    if(veh.glider)player.speed=215*2.6;
+    else if(veh.jetski)player.speed=215*2.2;
+    else if(veh.balloon)player.speed=215*1.8;
+    keys['shift']=false;
+  }
+  _update(dt);
+  if(player)player.speed=oldSpeed;
+  keys['shift']=oldShift;
+  if(state==='playing'&&!mapOpen&&!shopOpen&&!albumOpen){
+    if(veh.glider){veh.glider.t+=dt;if(veh.glider.t>=veh.glider.dur)endGlider(false);}
+    if(veh.jetski){veh.jetski.t+=dt;if(veh.jetski.t>=veh.jetski.dur)endJetski(false);}
+    if(veh.balloon){veh.balloon.t+=dt;if(veh.balloon.t>=veh.balloon.dur)endBalloon(false);}
+  }
+  var targetLift=veh.balloon?Math.min(110,veh.balloon.t*22+20):veh.glider?46:0;
+  LIFT+=(targetLift-LIFT)*Math.min(1,dt*3.2);
+  window.QD_LIFT=LIFT;
+};
+var _collide=collide;
+collide=function(x,y,r,skipNpc){
+  if(r>=15&&(veh.glider||veh.balloon)){
+    return x<r+8||x>WORLD.w-r-8||y<r+8||y>WORLD.h-r-8;
+  }
+  if(r>=15&&veh.jetski){
+    if(x<r+8||x>WORLD.w-r-8||y<r+8||y>WORLD.h-r-8)return true;
+    if(y>shoreY(x)+10)return false;
+    var nearDock=ST.jetski.some(function(s){return Math.hypot(x-s.x,y-s.y)<78;});
+    return !nearDock;
+  }
+  return _collide(x,y,r,skipNpc);
+};
+var _resolveNpcOverlap=resolveNpcOverlap;
+resolveNpcOverlap=function(){if(veh.glider||veh.balloon||veh.jetski)return;_resolveNpcOverlap();};
+
+/* ---------- drawing helpers ---------- */
+function drawPill(x,y,text,bg,fg,border){
+  ctx.font='bold 11px sans-serif';
+  var tw=ctx.measureText(text).width+16;
+  ctx.fillStyle=bg||'rgba(15,23,42,.86)';
+  roundRect(x-tw/2,y-11,tw,22,11);ctx.fill();
+  if(border){ctx.strokeStyle=border;ctx.lineWidth=1.4;roundRect(x-tw/2,y-11,tw,22,11);ctx.stroke();}
+  ctx.fillStyle=fg||'#F8FAFC';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(text,x,y+.5);
+  return tw;
+}
+function drawStations(){
+  Object.keys(STATION_STYLE).forEach(function(k){
+    var st=STATION_STYLE[k];
+    ST[k].forEach(function(s){
+      if(s.x<cam.x-160||s.x>cam.x+W+160||s.y<cam.y-160||s.y>cam.y+H+160)return;
+      var bob=Math.sin(tGlobal*2.4+s.x*.02)*2;
+      ctx.save();ctx.translate(s.x,s.y);
+      drawGlow(0,-18+bob,30,st.color,.4);
+      ctx.strokeStyle=st.color;ctx.lineWidth=2;ctx.globalAlpha=.85;
+      ctx.beginPath();ctx.ellipse(0,10,24,8,0,0,6.29);ctx.stroke();ctx.globalAlpha=1;
+      ctx.fillStyle='rgba(15,23,42,.92)';ctx.beginPath();ctx.arc(0,-18+bob,12,0,6.29);ctx.fill();
+      ctx.strokeStyle=st.color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-18+bob,12,0,6.29);ctx.stroke();
+      ctx.fillStyle=st.color;ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(st.icon,0,-17+bob);
+      drawPill(0,26+bob,st.icon+' '+st.key+' · '+(st.fare?st.fare+'币':'免费'),'rgba(15,23,42,.86)',st.color,'rgba(253,230,138,.35)');
+      ctx.restore();
+    });
+  });
+}
+function routePos(stops,phase){
+  var n=stops.length,total=0,segs=[];
+  for(var i=0;i<n;i++){var a=stops[i],b=stops[(i+1)%n],d=Math.hypot(b.x-a.x,b.y-a.y);segs.push(d);total+=d;}
+  var t=((phase%1)+1)%1,target=t*total,acc=0;
+  for(var j=0;j<n;j++){
+    if(acc+segs[j]>=target){var u=(target-acc)/(segs[j]||1),a2=stops[j],b2=stops[(j+1)%n];
+      return {x:a2.x+(b2.x-a2.x)*u,y:a2.y+(b2.y-a2.y)*u};}
+    acc+=segs[j];
+  }
+  return {x:stops[0].x,y:stops[0].y};
+}
+function drawBus(x,y,ang,label){
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,16,46,8,0,0,6.29);ctx.fill();
+  ctx.fillStyle='#F59E0B';roundRect(-42,-22,84,36,9);ctx.fill();
+  ctx.fillStyle='#FDE68A';roundRect(-42,-22,84,9,5);ctx.fill();
+  ctx.fillStyle='#0F172A';roundRect(-34,-12,20,12,3);ctx.fill();roundRect(-10,-12,20,12,3);ctx.fill();roundRect(14,-12,20,12,3);ctx.fill();
+  ctx.fillStyle='#1E293B';ctx.beginPath();ctx.arc(-26,14,8,0,6.29);ctx.fill();ctx.beginPath();ctx.arc(26,14,8,0,6.29);ctx.fill();
+  ctx.fillStyle='#94A3B8';ctx.beginPath();ctx.arc(-26,14,3,0,6.29);ctx.fill();ctx.beginPath();ctx.arc(26,14,3,0,6.29);ctx.fill();
+  ctx.fillStyle='#FDE68A';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('观光巴士',0,-4);
+  if(label)drawPill(0,-40,label,'rgba(15,23,42,.9)','#FDE68A','rgba(245,158,11,.6)');
+  ctx.restore();
+}
+function drawTram(x,y,label){
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,16,44,8,0,0,6.29);ctx.fill();
+  ctx.fillStyle='#0F766E';roundRect(-38,-24,76,38,8);ctx.fill();
+  ctx.fillStyle='#2DD4BF';roundRect(-38,-24,76,8,4);ctx.fill();
+  ctx.fillStyle='#CCFBF1';roundRect(-30,-13,16,13,3);ctx.fill();roundRect(-10,-13,16,13,3);ctx.fill();roundRect(10,-13,16,13,3);ctx.fill();
+  ctx.strokeStyle='#FDE68A';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-10,-24);ctx.lineTo(0,-38);ctx.lineTo(10,-24);ctx.stroke();
+  ctx.fillStyle='#1E293B';ctx.beginPath();ctx.arc(-22,15,7,0,6.29);ctx.fill();ctx.beginPath();ctx.arc(22,15,7,0,6.29);ctx.fill();
+  ctx.fillStyle='#FDE68A';ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('海滨电车',0,-3);
+  if(label)drawPill(0,-52,label,'rgba(15,23,42,.9)','#5EEAD4','rgba(45,212,191,.6)');
+  ctx.restore();
+}
+function drawCableLine(){
+  var a=ST.cable[0],b=ST.cable[1];
+  if(a.x<cam.x-220||a.x>cam.x+W+220)return;
+  ctx.save();
+  ctx.strokeStyle='rgba(226,232,240,.55)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(a.x,a.y-40);ctx.lineTo(b.x,b.y-40);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(a.x,a.y-30);ctx.lineTo(b.x,b.y-30);ctx.stroke();
+  ctx.restore();
+}
+function drawCableCabin(x,y,label){
+  ctx.save();ctx.translate(x,y);
+  ctx.strokeStyle='#CBD5E1';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(0,-40);ctx.lineTo(0,-18);ctx.stroke();
+  ctx.fillStyle='#F59E0B';roundRect(-18,-18,36,30,7);ctx.fill();
+  ctx.fillStyle='#FDE68A';roundRect(-13,-13,26,12,3);ctx.fill();
+  ctx.fillStyle='#0F172A';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('缆车',0,6);
+  if(label)drawPill(0,-56,label,'rgba(15,23,42,.9)','#FDE68A','rgba(245,158,11,.6)');
+  ctx.restore();
+}
+function drawGlider(x,y,lift,label){
+  var sway=Math.sin(tGlobal*2.2)*6;
+  ctx.save();ctx.translate(x+sway*0.4,y-lift);
+  ctx.fillStyle='#A78BFA';
+  ctx.beginPath();ctx.moveTo(-62,-78);ctx.quadraticCurveTo(0,-112,62,-78);ctx.quadraticCurveTo(0,-92,-62,-78);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#FDE68A';
+  ctx.beginPath();ctx.moveTo(-22,-84);ctx.quadraticCurveTo(0,-108,22,-84);ctx.quadraticCurveTo(0,-92,-22,-84);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(244,239,230,.85)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(-54,-80);ctx.lineTo(-8,-18);ctx.moveTo(54,-80);ctx.lineTo(8,-18);ctx.moveTo(-28,-88);ctx.lineTo(-4,-18);ctx.moveTo(28,-88);ctx.lineTo(4,-18);ctx.stroke();
+  ctx.strokeStyle='#F59E0B';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-10,-20);ctx.lineTo(10,-20);ctx.stroke();
+  if(label)drawPill(0,-126,label,'rgba(30,27,75,.92)','#DDD6FE','rgba(167,139,250,.75)');
+  ctx.restore();
+}
+function drawJetski(x,y,label){
+  var bob=Math.sin(tGlobal*3.2)*2;
+  ctx.save();ctx.translate(x,y+bob);
+  ctx.strokeStyle='rgba(186,230,253,.55)';ctx.lineWidth=2.4;
+  for(var i=0;i<3;i++){var r=18+i*12+((tGlobal*40+i*14)%18);ctx.globalAlpha=.5-i*.12;ctx.beginPath();ctx.ellipse(0,14,r*1.5,r*.42,0,0,6.29);ctx.stroke();}
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#0EA5E9';ctx.beginPath();ctx.moveTo(-34,6);ctx.quadraticCurveTo(-26,-8,0,-8);ctx.quadraticCurveTo(28,-8,38,4);ctx.quadraticCurveTo(20,16,-20,16);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#FDE68A';ctx.beginPath();ctx.moveTo(-34,6);ctx.quadraticCurveTo(-26,-8,0,-8);ctx.lineTo(0,2);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#0F172A';roundRect(-8,-14,16,8,3);ctx.fill();
+  if(label)drawPill(0,-34,label,'rgba(8,47,73,.92)','#BAE6FD','rgba(56,189,248,.75)');
+  ctx.restore();
+}
+function drawBalloon(x,y,lift,label){
+  var sway=Math.sin(tGlobal*1.6)*5;
+  ctx.save();ctx.translate(x+sway,y-lift);
+  var g=ctx.createRadialGradient(-14,-128,6,0,-112,58);
+  g.addColorStop(0,'#FDE68A');g.addColorStop(.55,'#FB7185');g.addColorStop(1,'#9D174D');
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,-112,44,50,0,0,6.29);ctx.fill();
+  ctx.fillStyle='rgba(253,230,138,.85)';ctx.beginPath();ctx.ellipse(0,-112,12,48,0,0,6.29);ctx.fill();
+  ctx.strokeStyle='rgba(244,239,230,.8)';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(-26,-74);ctx.lineTo(-12,-18);ctx.moveTo(26,-74);ctx.lineTo(12,-18);ctx.moveTo(0,-62);ctx.lineTo(0,-18);ctx.stroke();
+  ctx.fillStyle='#92400E';roundRect(-16,-20,32,20,5);ctx.fill();
+  ctx.strokeStyle='#FDE68A';ctx.lineWidth=2;roundRect(-16,-20,32,20,5);ctx.stroke();
+  if(label)drawPill(0,-178,label,'rgba(76,5,25,.92)','#FECDD3','rgba(251,113,133,.75)');
+  ctx.restore();
+}
+function drawNewLandmarkArt(){
+  LANDMARKS.forEach(function(l){
+    if(l.id==='zhanqiao'||l.id==='wusi'||l.id==='badaguan'||l.id==='beach'||l.id==='lighthouse'||l.id==='beer')return;
+    if(l.x<cam.x-160||l.x>cam.x+W+160||l.y<cam.y-200||l.y>cam.y+H+200)return;
+    var lit=visited.has(l.id);
+    ctx.save();ctx.translate(l.x,l.y+16);
+    if(l.id==='station'){
+      ctx.fillStyle='#8A5A2B';roundRect(-34,-52,68,52,4);ctx.fill();
+      ctx.fillStyle='#B45309';ctx.beginPath();ctx.moveTo(-40,-52);ctx.lineTo(0,-76);ctx.lineTo(40,-52);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#FDE68A';ctx.beginPath();ctx.arc(0,-44,10,0,6.29);ctx.fill();
+      ctx.strokeStyle='#78350F';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-44);ctx.lineTo(0,-50);ctx.moveTo(0,-44);ctx.lineTo(5,-42);ctx.stroke();
+      ctx.fillStyle='#1E293B';roundRect(-9,-26,18,26,3);ctx.fill();
+    }else if(l.id==='zhongshan'){
+      ctx.fillStyle='#7C2D12';ctx.fillRect(-4,-34,8,34);
+      ctx.fillStyle='#F472B6';[[-26,-40,16],[0,-52,20],[26,-40,16]].forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],p[2],0,6.29);ctx.fill();});
+      ctx.fillStyle='#FBCFE8';[[-18,-46,8],[8,-58,9],[30,-46,7]].forEach(function(p){ctx.beginPath();ctx.arc(p[0],p[1],p[2],0,6.29);ctx.fill();});
+    }else if(l.id==='museum'){
+      ctx.fillStyle='#7C2D12';roundRect(-38,-46,76,46,4);ctx.fill();
+      ctx.fillStyle='#B45309';ctx.beginPath();ctx.moveTo(-42,-46);ctx.lineTo(0,-66);ctx.lineTo(42,-46);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#FDE68A';roundRect(-12,-34,24,24,4);ctx.fill();
+      ctx.fillStyle='#B45309';roundRect(-6,-30,12,20,3);ctx.fill();
+      ctx.fillStyle='#FDE68A';roundRect(-6,-36,12,5,2);ctx.fill();
+    }else if(l.id==='tv'){
+      ctx.fillStyle='#64748B';ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-4,-74);ctx.lineTo(4,-74);ctx.lineTo(8,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#A78BFA';ctx.beginPath();ctx.ellipse(0,-78,18,10,0,0,6.29);ctx.fill();
+      ctx.strokeStyle='#E2E8F0';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(0,-88);ctx.lineTo(0,-118);ctx.stroke();
+      ctx.fillStyle='#F87171';ctx.beginPath();ctx.arc(0,-120,3.4,0,6.29);ctx.fill();
+    }else if(l.id==='shilaoren'){
+      ctx.fillStyle='#64748B';ctx.beginPath();ctx.moveTo(-26,0);ctx.quadraticCurveTo(-30,-42,-8,-54);ctx.quadraticCurveTo(10,-62,22,-40);ctx.quadraticCurveTo(32,-18,26,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#94A3B8';ctx.beginPath();ctx.ellipse(-4,-44,10,12,0,0,6.29);ctx.fill();
+      ctx.fillStyle='rgba(186,230,253,.75)';ctx.beginPath();ctx.ellipse(0,4,38,8,0,0,6.29);ctx.fill();
+    }else if(l.id==='laoshan'){
+      ctx.fillStyle='#1E3A5F';ctx.beginPath();ctx.moveTo(-54,0);ctx.lineTo(-18,-58);ctx.lineTo(4,-38);ctx.lineTo(24,-72);ctx.lineTo(56,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#34D399';ctx.beginPath();ctx.moveTo(-18,-58);ctx.lineTo(4,-38);ctx.lineTo(24,-72);ctx.lineTo(12,-36);ctx.lineTo(-6,-30);ctx.closePath();ctx.fill();
+      ctx.fillStyle='rgba(241,245,249,.8)';ctx.beginPath();ctx.ellipse(24,-72,10,5,0,0,6.29);ctx.fill();
+    }
+    if(lit)drawGlow(0,-30,46,'#FDE68A',.35);
+    ctx.restore();
+  });
+}
+function drawShowcaseScene(){
+  var P=SHOW_POS;
+  drawBoat(P.ferry);
+  drawPill(P.ferry.x,P.ferry.y-104,'② 渔船接驳 · 免费 · E','rgba(8,47,73,.92)','#BAE6FD','rgba(125,211,252,.7)');
+  drawBus(P.bus.x,P.bus.y,0,'③ 观光巴士 · 5海币 · V');
+  drawTram(P.tram.x,P.tram.y,'④ 海滨电车 · 4海币 · T');
+  drawCableLine();
+  drawCableCabin(P.cable.x,P.cable.y,'⑤ 信号山缆车 · 6海币 · R');
+  drawGlider(P.glider.x,P.glider.y,0,'⑥ 滑翔伞 · 12海币 · ×2.6 · Q');
+  drawJetski(P.jetski.x,P.jetski.y,'⑦ 摩托艇 · 10海币 · ×2.2 · Z');
+  drawBalloon(P.balloon.x,P.balloon.y,0,'⑧ 热气球 · 18海币 · ×1.8 · O');
+  drawPill(player.x,player.y-100,'① 自行车 · ×1.9 · B','rgba(69,42,4,.92)','#FDE68A','rgba(245,158,11,.75)');
+}
+function drawAtlasWorld(){
+  if(!ctx||W<1||H<1||!player)return;
+  ctx.save();ctx.translate(-cam.x,-cam.y);
+  drawNewLandmarkArt();
+  drawStations();
+  if(SHOW.on){
+    drawShowcaseScene();
+  }else{
+    var bp=routePos(ST.bus,(tGlobal/48)%1);
+    if(bp.x>cam.x-120&&bp.x<cam.x+W+120&&bp.y>cam.y-120&&bp.y<cam.y+H+120)drawBus(bp.x,bp.y-6,0,null);
+    var tp=routePos(ST.tram,(tGlobal/36+.35)%1);
+    if(tp.x>cam.x-120&&tp.x<cam.x+W+120&&tp.y>cam.y-120&&tp.y<cam.y+H+120)drawTram(tp.x,tp.y-6,null);
+    drawCableLine();
+    var cp=0.5+0.5*Math.sin(tGlobal*.35),ca=ST.cable[0],cb=ST.cable[1];
+    drawCableCabin(ca.x+(cb.x-ca.x)*cp,ca.y+(cb.y-ca.y)*cp-40,null);
+    if(veh.glider)drawGlider(player.x,player.y,LIFT,'滑翔伞 ×2.6 · '+Math.max(0,veh.glider.dur-veh.glider.t).toFixed(1)+'s · Q 降落');
+    if(veh.jetski)drawJetski(player.x,player.y+2,'摩托艇 ×2.2 · '+Math.max(0,veh.jetski.dur-veh.jetski.t).toFixed(1)+'s · Z 靠岸');
+    if(veh.balloon)drawBalloon(player.x,player.y,LIFT,'热气球 ×1.8 · 高度 '+Math.round(LIFT*1.1)+'m · '+Math.max(0,veh.balloon.dur-veh.balloon.t).toFixed(1)+'s');
+  }
+  ctx.restore();
+}
+var _draw=draw;
+draw=function(){_draw();drawAtlasWorld();};
+
+/* ---------- minimap / world map / HUD hooks ---------- */
+var _drawMinimap=drawMinimap;
+drawMinimap=function(){
+  _drawMinimap();
+  try{
+    var mw=190,mh=128,sx=mw/WORLD.w,sy=mh/WORLD.h;
+    Object.keys(STATION_STYLE).forEach(function(k){
+      var st=STATION_STYLE[k];
+      ST[k].forEach(function(s){mmx.fillStyle=st.color;mmx.fillRect(s.x*sx-1.6,s.y*sy-1.6,3.2,3.2);});
+    });
+    if(SHOW.on){mmx.strokeStyle='#FDE68A';mmx.lineWidth=1.4;mmx.strokeRect(1,1,mw-2,mh-2);}
+  }catch(e){}
+};
+function commTarget(){
+  try{
+    if(typeof SYS==='undefined'||!SYS)return null;
+    var done=SYS.commDone||0;
+    if(done>=60)return null;
+    var chain=window.QD_COMM_CHAIN||[];
+    var d=chain[done];
+    if(!d)return null;
+    return {num:done+1,title:d.title,x:d.x,y:d.y,dist:Math.round(Math.hypot(player.x-d.x,player.y-d.y)/10)};
+  }catch(e){return null;}
+}
+var _drawWorldMap2=drawWorldMap;
+drawWorldMap=function(){
+  _drawWorldMap2();
+  try{
+    var c=$('mapCanvas'),g=c.getContext('2d'),mw=c.width,mh=c.height,sx=mw/WORLD.w,sy=mh/WORLD.h;
+    Object.keys(STATION_STYLE).forEach(function(k){
+      var st=STATION_STYLE[k];
+      ST[k].forEach(function(s){
+        var x=s.x*sx,y=s.y*sy+14;
+        g.fillStyle='rgba(15,23,42,.9)';g.beginPath();g.arc(x,y,7,0,6.29);g.fill();
+        g.strokeStyle=st.color;g.lineWidth=1.8;g.beginPath();g.arc(x,y,7,0,6.29);g.stroke();
+        g.fillStyle=st.color;g.font='bold 8px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(st.icon,x,y+.5);
+      });
+    });
+    var ct=commTarget();
+    if(ct){
+      var cx=ct.x*sx,cy=ct.y*sy;
+      g.strokeStyle='#F472B6';g.lineWidth=3;g.setLineDash([6,4]);
+      g.beginPath();g.arc(cx,cy,22,0,6.29);g.stroke();g.setLineDash([]);
+      var label='委托 #'+ct.num+'/60 · '+ct.title+' · '+ct.dist+'m';
+      g.font='bold 12px sans-serif';g.textAlign='center';g.textBaseline='middle';
+      var tw=g.measureText(label).width+16;
+      g.fillStyle='rgba(80,7,36,.92)';g.beginPath();g.roundRect(clamp(cx-tw/2,6,mw-tw-6),cy+48,tw,22,11);g.fill();
+      g.fillStyle='#FBCFE8';g.fillText(label,clamp(cx,6+tw/2,mw-6-tw/2),cy+59.5);
+    }
+    g.fillStyle='rgba(10,20,35,.9)';g.fillRect(14,mh-70,600,26);
+    g.fillStyle='#FDE68A';g.font='12px sans-serif';g.textAlign='left';g.textBaseline='middle';
+    g.fillText('载具站点 21 · 街坊 '+NPC_DEFS.length+' 位 · 委托 '+(SYS.commDone||0)+'/60 · 图鉴 '+codexGot()+'/184 · 灯火 '+visited.size+'/12',24,mh-57);
+  }catch(e){}
+};
+var _updateHUD2=updateHUD;
+updateHUD=function(){
+  _updateHUD2();
+  try{
+    var el=$('bikeState');
+    if(el){
+      var txt;
+      if(veh.glider)txt='滑翔伞×2.6·'+Math.max(0,Math.ceil(veh.glider.dur-veh.glider.t))+'s';
+      else if(veh.jetski)txt='摩托艇×2.2·'+Math.max(0,Math.ceil(veh.jetski.dur-veh.jetski.t))+'s';
+      else if(veh.balloon)txt='热气球×1.8·'+Math.max(0,Math.ceil(veh.balloon.dur-veh.balloon.t))+'s';
+      else if(bikeOn)txt='自行车×1.9·B下车';
+      else txt='步行·B车';
+      if(el.textContent!==txt)el.textContent=txt;
+    }
+  }catch(e){}
+};
+
+/* ---------- showcase mode ---------- */
+function anyPanelOpen(){
+  var ids=['commPanel','codexPanel','copyPanel','profilePanel','helpPanel','sprintFail','worldMap','shopPanel','achPanel','albumPanel','journalPanel','craftPanel','questFallback'];
+  for(var i=0;i<ids.length;i++){var e=$(ids[i]);if(e&&e.classList.contains('show'))return true;}
+  return false;
+}
+function enterShowcase(opts){
+  opts=opts||{};
+  try{
+    var backup={save:null,sys:null};
+    try{backup.save=localStorage.getItem('qingdaoDuskSave');backup.sys=localStorage.getItem('qingdaoDuskSys');}catch(e){}
+    document.body.classList.remove('cover','clean');
+    $('startScreen').classList.add('hidden');
+    $('winScreen').classList.add('hidden');
+    $('pauseScreen').classList.add('hidden');
+    ['commPanel','codexPanel','copyPanel','profilePanel','helpPanel','sprintFail','worldMap','shopPanel','achPanel','albumPanel','journalPanel','craftPanel','questFallback'].forEach(function(id){var e=$(id);if(e)e.classList.remove('show');});
+    reset();
+    try{
+      if(backup.save!==null)localStorage.setItem('qingdaoDuskSave',backup.save);else localStorage.removeItem('qingdaoDuskSave');
+      if(backup.sys!==null)localStorage.setItem('qingdaoDuskSys',backup.sys);else localStorage.removeItem('qingdaoDuskSys');
+    }catch(e){}
+    saveDisabled=true;
+    SHOW.on=true;SHOW.night=!!opts.night;window.QD_SHOW=true;
+    veh.glider=null;veh.jetski=null;veh.balloon=null;LIFT=0;window.QD_LIFT=0;
+    ensureVehSys();
+    player.x=SHOW_POS.player.x;player.y=SHOW_POS.player.y;player.dir=1;player.face=-0.35;player.moving=false;
+    bikeOn=true;
+    elapsed=opts.night?300:150;startTime=performance.now()-elapsed*1000;night=opts.night?1:0.5;
+    visited=new Set(LANDMARKS.map(function(l){return l.id;}));
+    microGot=new Set(MICRO_PLACES.map(function(m){return m.id;}));
+    memories=new Set(LANDMARKS.map(function(l){return l.id;}));
+    SYS.checkinLog=LANDMARKS.map(function(l){return l.id;}).concat(MICRO_PLACES.map(function(m){return m.id;}));
+    shells.forEach(function(s,i){s.got=i<9;});
+    shellGot=shells.filter(function(s){return s.got;}).length;
+    starfish.forEach(function(s,i){s.got=i<3;});
+    starGot=starfish.filter(function(s){return s.got;}).length;
+    PHOTO_SPOTS.forEach(function(p,i){p.taken=i<3;});
+    photoGot=PHOTO_SPOTS.filter(function(p){return p.taken;}).length;
+    fishGot=5;
+    SYS.fishSeen=FISH_TABLE.slice(0,5).map(function(f){return f.name;});
+    SYS.crafted=3;SYS.craftedRecipes=RECIPES.slice(0,3).map(function(r){return r.id;});
+    SYS.trades=6;SYS.busRides=3;SYS.kiteWins=2;SYS.gifts=3;SYS.photoScore=420;SYS.photoGrades=['S','A','S','A','B'];
+    SYS.lastPhoto=3;SYS.lastFish=5;SYS.lastShell=9;SYS.talkCd={};
+    SYS.setsDone=['shellset','photoset'];SYS.weather=0;SYS.weatherSeen=[0,1,2];
+    SYS.inv={fish:3,shell:5,food:2,craft:1};
+    SYS.favor={};NPC_DEFS.forEach(function(n,i){SYS.favor[n.id]=2+((i*3)%7);});
+    SYS.metNpcs=NPC_DEFS.slice(0,12).map(function(n){return n.id;});
+    SYS.vehicleRides={bike:12,ferry:2,bus:3,tram:2,cable:2,glider:1,jetski:1,balloon:1};
+    SYS.commDone=18;SYS.commNum=19;SYS.commBase=2;
+    quests={shells:{stage:'done'},kite:{stage:'done'},beer:{stage:'done'}};
+    kiteGot=false;hasBeer=false;
+    achGot=new Set(['first','marks','shells','stars','fisher','photo','helper','night','runner','weather','market','chef','friend','lens','sets','glider','jetski','balloon','places36','comm18','codex120','allvehicles']);
+    coins=680;score=4820;level=6;xp=40;xpNext=420;crabsShooed=5;sprintTime=14;won=false;
+    objective=null;lastObjectiveKey='';waypoint=null;
+    ensureObjective(false);
+    cam.x=clamp(player.x-W/2,0,Math.max(0,WORLD.w-W));cam.y=clamp(player.y-H/2,0,Math.max(0,WORLD.h-H));
+    camLook.x=0;camLook.y=0;
+    updateHUD();updateTracker();updateQuestLine();renderSysHUD();renderAchievements();
+    showAchPopup(ACH_DEFS.filter(function(a){return ['comm18','allvehicles','codex120'].indexOf(a.id)>=0;}),true);
+    toast('展示模式：中局高密度状态（委托 18/60 · 地点 36/36 · 成就 22/30 · 载具 8/8）');
+  }catch(e){console.error(e);}
+}
+function exitShowcase(){
+  SHOW.on=false;SHOW.night=false;window.QD_SHOW=false;
+  $('achPopup').classList.remove('show');
+  saveDisabled=false;
+  reset();
+  state='start';
+  document.body.classList.add('cover');
+  $('startScreen').classList.remove('hidden');
+  $('winScreen').classList.add('hidden');
+  cam.x=clamp(player.x-W/2,0,Math.max(0,WORLD.w-W));cam.y=clamp(player.y-H/2,0,Math.max(0,WORLD.h-H));
+  try{if(loadSave())$('continueBtn').classList.remove('hidden');}catch(e){}
+  updateHUD();
+}
+
+/* ---------- wiring ---------- */
+function wire(){
+  var sb=$('showcaseBtn');if(sb)sb.onclick=function(){enterShowcase();};
+  var tb=$('toolbox');
+  if(tb&&!$('tbShow')){
+    var b=document.createElement('button');b.className='tbBtn';b.id='tbShow';b.title='展示模式（0）';
+    b.innerHTML='<span class="ic">🎬</span><span class="lbl">展示模式</span><kbd>0</kbd>';
+    tb.insertBefore(b,tb.firstChild);
+    b.onclick=function(){if(SHOW.on)exitShowcase();else enterShowcase();};
+  }
+  var ag=$('actGlider');if(ag)ag.onclick=function(){startGlider();};
+  var aj=$('actJetski');if(aj)aj.onclick=function(){startJetski();};
+  var ab=$('actBalloon');if(ab)ab.onclick=function(){startBalloon();};
+  var hp=document.querySelector('#helpPanel .qdPanel');
+  if(hp&&!$('helpV7')){
+    var foot=hp.querySelector('.qdFoot');
+    var card=document.createElement('div');card.id='helpV7';card.className='qdCard';card.style.marginTop='12px';
+    card.innerHTML='<h4>🧭 v7.0 ATLAS 新增</h4><p>· <b>36 个地点</b>：12 座地标灯火 + 24 个微地点，每个都有名字牌与打卡编号（#1–#36）。<br>· <b>60 链式委托</b>（J）：编号 #1–#60，任务卡显示编号、距离 m、奖励与进度。<br>· <b>48 位街坊</b>：全部有姓名 + 职业标签，走近按 E 聊天记入图鉴。<br>· <b>184 条图鉴</b>（N）：地标 12 / 微地点 24 / 物种 24 / 贝壳 12 / 金海星 6 / 记忆 12 / 料理 8 / 街坊 48 / 载具 8 / 成就 30。<br>· <b>8 种载具</b>：自行车 B、渔船 E、巴士 V、电车 T、缆车 R、滑翔伞 Q（12 海币 ×2.6）、摩托艇 Z（10 海币 ×2.2）、热气球 O（18 海币 ×1.8）。<br>· <b>30 个成就</b> + 成就解锁弹窗；<b>12 座灯火</b>。<br>· <b>展示模式（0）</b>：一键进入中局高密度状态，方便拍截图。</p>';
+    if(foot)hp.insertBefore(card,foot);else hp.appendChild(card);
+  }
+}
+addEventListener('keydown',function(e){
+  var t=e.target||{},tag=(t.tagName||'').toUpperCase();
+  if(tag==='TEXTAREA'||tag==='INPUT')return;
+  var k=(e.key||'').toLowerCase();
+  if(k==='0'&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();if(SHOW.on)exitShowcase();else enterShowcase();return;}
+  if(SHOW.on&&k==='escape'&&!anyPanelOpen()){e.preventDefault();e.stopImmediatePropagation();exitShowcase();return;}
+  if(state!=='playing')return;
+  if(anyPanelOpen())return;
+  if(k==='q'&&!e.repeat){startGlider();e.preventDefault();}
+  else if(k==='z'&&!e.repeat){startJetski();e.preventDefault();}
+  else if(k==='o'&&!e.repeat){startBalloon();e.preventDefault();}
+},true);
+setInterval(function(){if(state==='playing'||state==='paused')checkAch();},1000);
+
+window.QD_ATLAS={
+  enterShowcase:enterShowcase,exitShowcase:exitShowcase,showcase:enterShowcase,
+  onVehicle:onVehicle,checkAch:checkAch,codexGot:codexGot,vehiclesRidden:vehiclesRidden,
+  commTarget:commTarget,checkinSeq:checkinSeq,pushCheckin:pushCheckin,
+  startGlider:startGlider,startJetski:startJetski,startBalloon:startBalloon,
+  veh:veh,show:SHOW,stations:ST,stationStyle:STATION_STYLE
+};
+ensureVehSys();
+wire();
 })();
 </script>
 </body>
